@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  SHAY GOODING: PORTFOLIO SITE (www.shaygooding.com)
+  ================================================================
+  This whole site is this one file. The styles (colors, fonts,
+  spacing) are in the <style> block below. The page content starts
+  at <body>.
+
+  HOW TO UPDATE
+  - Change text: find the section (search for "SECTION:"), edit
+    the words between the tags, save, and push to GitHub.
+  - Add a project: search for "PROJECT CARD TEMPLATE", copy the
+    block, paste it where you want the card, and fill it in.
+  - Resume: upload your PDF to the repo named exactly resume.pdf.
+    To use a different name, change href="resume.pdf" below.
+  ================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Browser tab title and the summary search engines show -->
+  <title>Shay Gooding | Product and Behavior Analytics</title>
+  <meta name="description" content="Shay Gooding uses data to understand why people do what they do: customers, users, and employees. Product analytics, people analytics, and strategy.">
+
+  <!-- Preview shown when the link is shared on LinkedIn or in messages -->
+  <meta property="og:title" content="Shay Gooding | Product and Behavior Analytics">
+  <meta property="og:description" content="I use data to understand why people do what they do: customers, users, and employees.">
+  <meta property="og:url" content="https://www.shaygooding.com/">
+  <meta property="og:type" content="website">
+
+  <style>
+    /* ============================================================
+       COLORS AND FONTS
+       Change a color once here and it updates everywhere.
+       ============================================================ */
+    :root {
+      /* Matches the brand doc: near-black text, grays, white space,
+         serif headings over sans-serif body text. One quiet accent. */
+      --text: #1a1a1a;        /* main text (near-black) */
+      --muted: #5f6368;       /* secondary text (dates, labels) */
+      --accent: #2f5d62;      /* links and small accents (muted slate teal) */
+      --bg: #ffffff;          /* page background */
+      --card-bg: #f8f8f6;     /* project card background (warm off-white) */
+      --border: #e2e2de;      /* thin lines around cards */
+      --max-width: 820px;     /* how wide the content can get */
+
+      /* Fonts: built into every computer and phone, so nothing to download */
+      --serif: Georgia, "Times New Roman", serif;   /* headings */
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* body */
+    }
+
+    /* Headings use the serif font, like the brand doc */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+
+    /* Basic reset so every browser starts the same */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Keeps all content in a centered column */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    a { color: var(--accent); }
+    a:hover { text-decoration: none; }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 0 0 16px;
+    }
+
+    section { padding: 36px 0; }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    header {
+      padding: 56px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 2.6rem; margin: 0; line-height: 1.2; }
+    .role { font-size: 1.1rem; color: var(--muted); margin: 6px 0 14px; }
+    .tagline { font-size: 1.2rem; margin: 0 0 20px; max-width: 640px; }
+
+    /* Row of links under the name (LinkedIn, GitHub, Resume, Email) */
+    .links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;   /* wraps to a second line on small phones */
+      gap: 10px;
+    }
+    .links a {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .links a:hover { background: var(--accent); color: #fff; }
+
+    /* ============================================================
+       PROJECT CARDS
+       Two columns on wide screens, one column on phones.
+       ============================================================ */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 4px; font-size: 1.1rem; line-height: 1.35; }
+    .card .meta { margin: 0 0 12px; font-size: 0.85rem; color: var(--muted); }
+    .card dl { margin: 0; }
+    .card dt {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+    .card dd { margin: 2px 0 0; font-size: 0.95rem; }
+    .card .card-link { display: inline-block; margin-top: 14px; font-size: 0.95rem; }
+    .card .note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+
+    /* ============================================================
+       EXPERIENCE
+       ============================================================ */
+    .org { margin: 0 0 4px; font-weight: 600; }
+    .roles { list-style: none; padding: 0; margin: 0 0 18px; }
+    .roles li { padding: 3px 0; }
+    .roles .dates { color: var(--muted); font-size: 0.9rem; }
+    .results { padding-left: 20px; margin: 0; }
+    .results li { margin-bottom: 8px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 40px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================================================
+       SECTION: HEADER (name, positioning, links)
+       ============================================================== -->
+  <header>
+    <div class="container">
+      <h1>Shay Gooding</h1>
+      <p class="role">Product and behavior analytics &middot; Strategy</p>
+      <p class="tagline">I use data to understand why people do what they do: customers, users, and employees.</p>
+
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/shaygooding/">LinkedIn</a></li>
+        <li><a href="https://github.com/shaygooding">GitHub</a></li>
+        <!-- Upload your resume to the repo as resume.pdf -->
+        <li><a href="resume.pdf" download>Resume (PDF)</a></li>
+        <!-- Change the email address here and in the Contact section -->
+        <li><a href="mailto:shaynana@umich.edu">Email</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION: ABOUT
+         ============================================================ -->
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>
+          I have always been curious about why people make the choices they do.
+          That started with an economics degree from San Diego State and became my
+          job at Southwest Regional Maintenance Center, a US Navy maintenance command,
+          where I worked for 12 years. For most of the last nine, I led analytics and
+          strategy work. I measured what drove satisfaction for 1,000+ employees,
+          tracked how 70 people adopted a new internal platform, and co-led strategic
+          planning with the executive team. When I found a problem, I built the fix,
+          including an innovation program that implemented 700+ employee ideas.
+        </p>
+        <p>
+          I am completing a Master of Applied Data Science at the University of
+          Michigan (December 2026). My projects there focus on human behavior, such
+          as how people talk online and why they move.
+        </p>
+        <p>
+          I am looking for product data science and analytics roles, with strategy
+          as a second strength. Open to remote work or the Houston area.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: PROJECTS
+         Cards show in the order they appear here.
+         ============================================================ -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <!--
+          ----------------------------------------------------------
+          PROJECT CARD TEMPLATE: copy everything from <article> to
+          </article>, paste it inside <div class="cards">, and fill
+          in the text. Delete the link line if there is no link.
+
+          <article class="card">
+            <h3>Project title</h3>
+            <p class="meta">Type of project &middot; Year</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>What were you trying to find out?</dd>
+              <dt>Methods</dt>
+              <dd>Data, tools, and methods you used.</dd>
+              <dt>Result</dt>
+              <dd>What you found, with a number if you have one.</dd>
+              <dt>Decision</dt>
+              <dd>Optional: what someone should do because of it. Delete these two lines if not needed.</dd>
+            </dl>
+            <a class="card-link" href="https://github.com/shaygooding/REPO-NAME">View code &rarr;</a>
+          </article>
+          ----------------------------------------------------------
+        -->
+
+        <div class="cards">
+
+          <!-- CARD: Narrative reframing (MADS Milestone 2) -->
+          <article class="card">
+            <h3>Detecting narrative shifts on X in the 2024 U.S. election</h3>
+            <p class="meta">NLP &middot; University of Michigan &middot; Team of 3</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>When people on X talk about political issues, can we detect when the story itself changes from week to week, such as a shift in who gets blamed?</dd>
+              <dt>Methods</dt>
+              <dd>465K X posts. A large language model (LLM) labeling pipeline using Narrative Policy Framework categories, then supervised models trained on those labels. I proposed the project, designed the method, and led the supervised modeling.</dd>
+              <dt>Result</dt>
+              <dd>Supervised models beat the baselines: PR-AUC of 0.38 vs 0.18 (precision-recall area under the curve, a score suited to rare events).</dd>
+            </dl>
+            <!-- TODO: replace with the project repo or write-up link -->
+            <a class="card-link" href="https://github.com/shaygooding">View on GitHub &rarr;</a>
+          </article>
+
+          <!-- CARD: Workforce analytics case study (Navy, general terms only) -->
+          <article class="card">
+            <h3>What drives employee engagement</h3>
+            <p class="meta">People analytics &middot; US Navy case study</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>Across 1,000+ employees in 7 divisions, what drives engagement and satisfaction, and where is performance falling short?</dd>
+              <dt>Methods</dt>
+              <dd>Employee segmentation, correlation analysis, and importance-performance mapping (finding which factors matter most to employees and where performance lags).</dd>
+              <dt>Decision</dt>
+              <dd>Findings shaped action plans across all 7 divisions. I also led a retention study on why people stay or leave, presented to a Navy admiral.</dd>
+              <dt>Result</dt>
+              <dd>During the program, satisfaction rose 10% in year one and eNPS (employee Net Promoter Score) rose 16 points over 3 years.</dd>
+            </dl>
+            <p class="note">Described in general terms. No internal data is shared.</p>
+          </article>
+
+          <!-- CARD: Community health and migration (MADS Milestone 1) -->
+          <article class="card">
+            <h3>Does community health predict where people move?</h3>
+            <p class="meta">Statistical analysis &middot; University of Michigan &middot; Team of 3</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>Do county health conditions explain why people move into or out of a county?</dd>
+              <dt>Methods</dt>
+              <dd>Python pipeline joining 480,000+ U.S. migration records with County Health Rankings. ANOVA, correlation, and LassoCV and OLS regression.</dd>
+              <dt>Result</dt>
+              <dd>A weak signal overall, but a stronger poverty-trap pattern in who moves out.</dd>
+            </dl>
+            <!-- TODO: replace with the project repo link -->
+            <a class="card-link" href="https://github.com/shaygooding">View on GitHub &rarr;</a>
+          </article>
+
+          <!-- CARD: Agentic Analytics Workbench (personal project) -->
+          <article class="card">
+            <h3>Agentic Analytics Workbench</h3>
+            <p class="meta">Personal project &middot; In progress</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>How can AI agents help with analytics work while keeping answers tied to trusted data and a person in control?</dd>
+              <dt>Methods</dt>
+              <dd>A 10-agent analytics system built in Claude Code, grounded in a Microsoft Fabric semantic model (a shared layer of business definitions and metrics), with human approval gates before key steps.</dd>
+              <dt>Status</dt>
+              <dd>Working system in progress. Write-up coming.</dd>
+            </dl>
+            <!-- TODO: replace with the project repo link -->
+            <a class="card-link" href="https://github.com/shaygooding">View on GitHub &rarr;</a>
+          </article>
+
+          <!--
+            DRAFT CARDS: hidden until details are filled in.
+            To show one, fill in the TODO lines and delete the
+            comment markers around it.
+
+          <article class="card">
+            <h3>Measuring hiring discrimination</h3>
+            <p class="meta">Causal inference &middot; University of Michigan</p>
+            <dl>
+              <dt>Question</dt>
+              <dd>TODO</dd>
+              <dt>Methods</dt>
+              <dd>10K+ records from observational survey data and a randomized resume experiment. Hypothesis tests and covariate balance checks in Python.</dd>
+              <dt>Result</dt>
+              <dd>TODO: main finding</dd>
+            </dl>
+            <a class="card-link" href="TODO">View code &rarr;</a>
+          </article>
+
+          <article class="card">
+            <h3>TODO: Experimentation and Design project</h3>
+            <p class="meta">Experimentation &middot; University of Michigan</p>
+            <dl>
+              <dt>Question</dt><dd>TODO</dd>
+              <dt>Methods</dt><dd>TODO</dd>
+              <dt>Result</dt><dd>TODO</dd>
+            </dl>
+            <a class="card-link" href="TODO">View code &rarr;</a>
+          </article>
+
+          <article class="card">
+            <h3>TODO: Capstone (kids' YouTube channel performance)</h3>
+            <p class="meta">Capstone &middot; University of Michigan</p>
+            <dl>
+              <dt>Question</dt><dd>TODO</dd>
+              <dt>Methods</dt><dd>TODO</dd>
+              <dt>Result</dt><dd>TODO</dd>
+            </dl>
+            <a class="card-link" href="TODO">View code &rarr;</a>
+          </article>
+          -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: EXPERIENCE (highlights only, not a full resume)
+         ============================================================ -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <p class="org">Southwest Regional Maintenance Center (SWRMC), US Navy &middot; 2013 to 2025</p>
+        <ul class="roles">
+          <li>Strategy &amp; Analytics Lead, Executive Office <span class="dates">&middot; Jun 2022 to Nov 2025</span></li>
+          <li>Product Analytics Lead, Digital Transformation <span class="dates">&middot; Feb 2020 to Jun 2022</span></li>
+          <li>Strategy &amp; People Analytics Lead <span class="dates">&middot; Feb 2017 to Feb 2020</span></li>
+        </ul>
+
+        <p class="org">Selected results</p>
+        <ul class="results">
+          <li>Built a department's first workforce analytics program for 1,000+ employees. During the program, satisfaction rose 10% in year one and eNPS rose 16 points over 3 years.</li>
+          <li>Led the team that built a Jira/Confluence platform for 70 users, replacing 15 manual trackers, and tracked adoption with funnel and feature usage analytics.</li>
+          <li>Built a department's first strategic plan and co-led strategic planning with the executive command team. The Balanced Scorecard was adopted by all 7 divisions.</li>
+          <li>Led an innovation program with 700+ ideas implemented and a 75% implementation rate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: CONTACT
+         ============================================================ -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>
+          Email: <a href="mailto:shaynana@umich.edu">shaynana@umich.edu</a><br>
+          LinkedIn: <a href="https://www.linkedin.com/in/shaygooding/">linkedin.com/in/shaygooding</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Shay Gooding
+    </div>
+  </footer>
+
+</body>
+</html>
