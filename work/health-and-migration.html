@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Does community health predict where people move?
+  Source: Milestone I final report (Freya Van de Motter, Ransom MacLeith,
+  Shay Gooding). Styles live in ../css/site.css. Keep team credit as written.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community health and U.S. migration | Shay Gooding</title>
+  <meta name="description" content="A University of Michigan project testing whether county health conditions explain why people move into or out of U.S. counties.">
+  <meta property="og:title" content="Does community health predict where people move?">
+  <meta property="og:description" content="Census migration flows joined with County Health Rankings for 3,080 U.S. counties.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>Does community health predict where people move?</h1>
+    <p class="when">University of Michigan, Master of Applied Data Science. Team of 3.</p>
+    <p class="lede">We joined U.S. Census migration data with county health measures to see whether people move toward healthier places and away from unhealthy ones. Overall health barely explained migration. But the least healthy counties lost the most residents, and the data hinted at a poverty trap: in the hardest-hit places, worse conditions came with fewer people leaving.</p>
+    <ul class="tags">
+      <li><b>3,080</b>counties</li>
+      <li><b>480K+</b>migration records</li>
+      <li><b>74</b>county health measures</li>
+    </ul>
+    <p class="links"><a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: MY ROLE
+         ============================================================ -->
+    <section>
+      <h2>My role</h2>
+      <div class="role-box">
+        <p>I led problem formulation: the question of why people choose to move. I collected, cleaned, and explored the County Health Rankings data, merged the datasets, and ran the correlation analysis. I split counties into health groups to compare migration within each group. I also designed the report and its charts.</p>
+        <p>Freya Van de Motter led the Census migration data, set up the shared coding environment, and led the regression modeling. Ransom MacLeith found the County Health Rankings data, led the county health metrics dataset, and built the maps.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: THE QUESTION
+         ============================================================ -->
+    <section>
+      <h2>The question</h2>
+      <p>Most research on health and migration asks how moving affects a person's health. We asked the reverse: do a county's health conditions affect whether people move in or out? Fewer moves today are driven by classic life events like a job transfer or buying a first home, which leaves room for other factors, like the health of a community.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: DATA
+         ============================================================ -->
+    <section>
+      <h2>Data</h2>
+      <ul>
+        <li><strong>Migration:</strong> the U.S. Census Bureau's American Community Survey (ACS) 5-year migration flows, 2016 to 2020. About 480,000 records, pulled through the Census API, with 406,348 county-to-county flows after cleaning.</li>
+        <li><strong>Health summary scores:</strong> the 2025 County Health Rankings from the University of Wisconsin. Each county gets a health z-score and a community conditions z-score. I flipped the sign so higher always means healthier.</li>
+        <li><strong>Detailed health measures:</strong> the 2022 County Health Rankings analytic data, chosen because it was gathered over roughly the same years as the migration data. We used 74 measures, like physical inactivity, food insecurity, and broadband access, and filled missing values with an iterative imputer.</li>
+      </ul>
+      <p>We turned migration into rates per 1,000 residents and joined everything on each county's FIPS code, ending with 3,080 counties.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: FINDINGS
+         ============================================================ -->
+    <section>
+      <h2>What we found</h2>
+
+      <h3>1. On its own, health barely explains migration</h3>
+      <p>I tested whether healthier counties have higher net migration. The link was real but tiny: Pearson r = 0.045, so health explained just 0.2% of the variation. Community conditions showed no link at all (p = 0.468). A rank-based test (Spearman) also found nothing at the county or state level.</p>
+      <figure>
+        <img src="../images/reports/mig-health-vs-migration.jpg" alt="Scatter plot of county health z-score against net migration rate per 1,000 residents. The trend line is nearly flat." width="1100" height="463" loading="lazy">
+        <figcaption>Each dot is a county. The trend line is almost flat: healthier counties don't clearly gain more people.</figcaption>
+      </figure>
+
+      <h3>2. The least healthy counties lose the most people</h3>
+      <p>A straight-line test can miss patterns at the edges, so I split counties into 10 health groups (deciles) and compared them. The groups really did differ (ANOVA, p &lt; 0.001). The least healthy 10% of counties lost the most residents, about 7.5 per 1,000 on average. Counties with average health gained the most. The pattern also changed with county size: in suburban counties, migration rose steadily with health, while in big metros the healthiest counties saw people leave again, possibly because of high cost of living.</p>
+      <figure>
+        <img src="../images/reports/mig-health-deciles.jpg" alt="Box plots of net migration rate by health decile, in three panels for rural, suburban, and major metro counties." width="1100" height="467" loading="lazy">
+        <figcaption>Net migration by health decile (D1 is least healthy), split by county size. The clearest drop is in the least healthy metro counties.</figcaption>
+      </figure>
+
+      <h3>3. Moving in and moving out have different drivers</h3>
+      <p>Freya led the regression work. Net migration is the gap between two flows, so it's noisy (a model of it explained 13.6% of the variation). Modeling the two flows separately worked much better: 44.8% for moving in and 24.4% for moving out. The team used LassoCV to pick the most useful measures and then OLS regression to size their effects.</p>
+      <ul>
+        <li><strong>Moving in</strong> tracked infrastructure, opportunity, and cost. Good broadband access drew people in. High unemployment kept them away.</li>
+        <li><strong>Moving out</strong> told a different story. Signs of wealthy areas, like more dentists and doctors per person, predicted more people leaving, which may reflect people being priced out. But as signs of hardship grew, like food insecurity and poor mental health, fewer people left.</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/mig-out-migration-drivers.jpg" alt="Bar chart of the top 10 drivers of out-migration. Dentist density has the largest positive effect; limited English proficiency and food insecurity have the largest negative effects." width="1064" height="439" loading="lazy">
+        <figcaption>Top drivers of out-migration, as change in people leaving per 1,000 residents. Hardship measures on the left are linked to fewer people leaving. Figure from the regression analysis, led by Freya Van de Motter.</figcaption>
+      </figure>
+      <p>That last pattern is the most interesting result to me. It suggests a poverty trap: hard conditions may drain the money and energy people need to move away. This is a pattern in the data, not proof of cause.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: LIMITS
+         ============================================================ -->
+    <section>
+      <h2>Limits</h2>
+      <ul>
+        <li>This is cross-sectional data, a single snapshot, so it shows patterns, not causes.</li>
+        <li>Migration decisions depend on jobs, family, cost, and much more. Health is only one piece.</li>
+        <li>The Census leaves out county pairs with no reported moves, and small counties have noisier estimates.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Team: Freya Van de Motter, Ransom MacLeith, Shay Gooding. University of Michigan, Master of Applied Data Science.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

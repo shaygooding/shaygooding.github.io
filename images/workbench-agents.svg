@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: specialist agents passing work through a human approval gate">
+  <!-- Made-up illustration. Specialist agents feed a human approval gate before the report. -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <!-- trusted data definitions -->
+  <rect x="14" y="48" width="26" height="24" rx="3" fill="none" stroke="#1C2430" stroke-width="1.4"/>
+  <path d="M19 56 H35 M19 61 H35 M19 66 H30" stroke="#1C2430" stroke-width="1"/>
+  <!-- agents -->
+  <g fill="#FBFBFA" stroke="#1C2430" stroke-width="1.4">
+    <circle cx="66" cy="28" r="7"/><circle cx="66" cy="52" r="7"/>
+    <circle cx="66" cy="76" r="7"/><circle cx="66" cy="98" r="7"/>
+  </g>
+  <path d="M40 60 L59 28 M40 60 L59 52 M40 60 L59 76 M40 60 L59 98" stroke="#1C2430" stroke-width="1" opacity=".6" fill="none"/>
+  <path d="M73 28 L100 60 M73 52 L100 60 M73 76 L100 60 M73 98 L100 60" stroke="#1C2430" stroke-width="1" opacity=".6" fill="none"/>
+  <!-- human approval gate -->
+  <rect x="100" y="44" width="10" height="32" rx="2" fill="#2F5D62"/>
+  <circle cx="105" cy="36" r="5" fill="none" stroke="#2F5D62" stroke-width="1.6"/>
+  <!-- report -->
+  <path d="M110 60 H124" stroke="#2F5D62" stroke-width="1.6"/>
+  <rect x="124" y="46" width="22" height="28" rx="2" fill="none" stroke="#1C2430" stroke-width="1.4"/>
+  <path d="M129 54 H141 M129 60 H141 M129 66 H137" stroke="#1C2430" stroke-width="1"/>
+</svg>

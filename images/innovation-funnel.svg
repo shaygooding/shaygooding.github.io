@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: many ideas narrowing to implemented ideas">
+  <!-- Made-up illustration. Ideas come in at the top; most get implemented. -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <g fill="#1C2430" opacity=".6">
+    <circle cx="38" cy="18" r="3"/><circle cx="52" cy="14" r="3"/><circle cx="66" cy="20" r="3"/>
+    <circle cx="80" cy="14" r="3"/><circle cx="94" cy="19" r="3"/><circle cx="108" cy="15" r="3"/><circle cx="122" cy="20" r="3"/>
+  </g>
+  <path d="M28 30 H132 L106 70 V96 H54 V70 Z" fill="#FBFBFA" stroke="#1C2430" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- implemented share fills most of the funnel -->
+  <path d="M41 50 H119 L106 70 V96 H54 V70 Z" fill="#2F5D62"/>
+  <path d="M60 106 H100" stroke="#2F5D62" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
