@@ -65,6 +65,13 @@
       <li><a href="https://github.com/shaygooding">GitHub</a></li>
     </ul>
 
+    <!-- Jump buttons: each one scrolls to a section further down.
+         The href must match the section's id (id="strategy", id="data-ai"). -->
+    <nav class="jump" aria-label="Jump to a section">
+      <a href="#strategy">Strategy &amp; Programs</a>
+      <a href="#data-ai">Data &amp; AI Projects</a>
+    </nav>
+
     <!-- ============================================================
          SECTION: CAREER ARC
          Titles and dates must match the master resume exactly.
@@ -172,6 +179,16 @@
             <li><b>15</b>manual trackers replaced</li>
             <li><b>70</b>users</li>
           </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Jira</li>
+            <li>Confluence</li>
+            <li>Agile</li>
+            <li>Product analytics</li>
+            <li>ETL pipelines</li>
+            <li>JavaScript</li>
+            <li>VBA</li>
+          </ul>
         </div>
       </article>
 
@@ -194,6 +211,13 @@
           <ul class="tags">
             <li><b>700+</b>ideas implemented</li>
             <li><b>75%</b>implementation rate</li>
+          </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Program management</li>
+            <li>Process improvement (Lean)</li>
+            <li>Training</li>
+            <li>Change management</li>
           </ul>
         </div>
       </article>
@@ -218,6 +242,13 @@
             <li><b>7 of 7</b>divisions adopted it</li>
             <li><b>First</b>data-driven department plan</li>
           </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Strategic planning</li>
+            <li>Balanced Scorecard</li>
+            <li>KPI design</li>
+            <li>Facilitation</li>
+          </ul>
         </div>
       </article>
 
@@ -241,6 +272,13 @@
             <li><b>45</b>ship superintendents trained</li>
             <li><b>1</b>shared approach, agreed by experts and supervisors</li>
           </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Program management</li>
+            <li>Curriculum design</li>
+            <li>Stakeholder alignment</li>
+            <li>Training</li>
+          </ul>
         </div>
       </article>
     </section>
@@ -262,6 +300,7 @@
              <ul class="tags">
                <li><b>NUMBER</b>short label</li>
              </ul>
+             <ul class="skills" aria-label="Skills and tools"><li>Tool or method</li></ul>
              <p class="links"><a href="work/PAGE.html">Write-up</a> <a href="URL">Code</a></p>
            </div>
          </article>
@@ -284,6 +323,14 @@
             <li><b>0.77</b>ROC AUC on newest Nick Jr. uploads</li>
             <li><b>2,020</b>videos</li>
           </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Python</li>
+            <li>scikit-learn</li>
+            <li>Logistic regression</li>
+            <li>Bootstrap confidence intervals</li>
+            <li>Time-based validation</li>
+          </ul>
           <!-- LINKS: add the write-up page and repo here when ready -->
           <p class="links">Write-up coming</p>
         </div>
@@ -291,7 +338,7 @@
 
       <!-- CARD: Narrative shift study -->
       <article class="work">
-        <img class="thumb" src="images/narrative-shift.svg" alt="Sample diagram: a weekly line with one week flagged as a shift" width="160" height="120">
+        <img class="thumb" src="images/thumb-narrative-shift.jpg" alt="Part of a heatmap of weekly narrative shift scores by issue" width="160" height="120">
         <div>
           <h3><a href="work/narrative-shift.html">Detecting narrative shifts on X in the 2024 U.S. election</a></h3>
           <p class="when">Aug to Oct 2026. University of Michigan, team of 3.</p>
@@ -302,6 +349,15 @@
           <ul class="tags">
             <li><b>0.38</b>PR-AUC vs. 0.18 chance</li>
             <li><b>465K</b>posts</li>
+          </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Python</li>
+            <li>NLP</li>
+            <li>LLM labeling</li>
+            <li>Gradient-boosted trees</li>
+            <li>PR-AUC</li>
+            <li>Time-series cross-validation</li>
           </ul>
           <!-- LINKS: -->
           <p class="links"><a href="work/narrative-shift.html">Write-up</a> <a href="https://github.com/kimjesse/Detecting-Narrative-Reframing-on-X-in-the-2024-U.S.-Election">Code on GitHub</a></p>
@@ -321,6 +377,14 @@
             <li><b>10</b>specialist agents</li>
             <li><b>Human</b>approval gates</li>
           </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Claude Code</li>
+            <li>AI agents</li>
+            <li>Multi-agent systems</li>
+            <li>Semantic model</li>
+            <li>Git/GitHub</li>
+          </ul>
           <!-- LINKS: add the repo here when ready -->
           <p class="links">Write-up coming</p>
         </div>
@@ -328,7 +392,7 @@
 
       <!-- CARD: Community health and migration (MADS Milestone I) -->
       <article class="work">
-        <img class="thumb" src="images/health-migration.svg" alt="Sample diagram: health groups from low to high with net migration bars" width="160" height="120">
+        <img class="thumb" src="images/thumb-health-migration.jpg" alt="Box plots of net migration by health decile for major metro counties" width="160" height="120">
         <div>
           <h3><a href="work/health-and-migration.html">Does community health predict where people move?</a></h3>
           <p class="when">University of Michigan, team of 3.</p>
@@ -339,6 +403,15 @@
           <ul class="tags">
             <li><b>3,080</b>counties</li>
             <li><b>480K+</b>migration records</li>
+          </ul>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Python</li>
+            <li>pandas</li>
+            <li>Census API</li>
+            <li>Correlation analysis</li>
+            <li>ANOVA</li>
+            <li>Regression</li>
           </ul>
           <!-- LINKS: -->
           <p class="links"><a href="work/health-and-migration.html">Write-up</a> <a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
@@ -359,7 +432,17 @@
             <li><b>+16</b>eNPS over 3 years</li>
             <li><b>1,000+</b>employees</li>
           </ul>
-          <p class="disclosure">Described in general terms. The diagram uses made-up data.</p>
+          <!-- SKILLS: tools and methods used on this project -->
+          <ul class="skills" aria-label="Skills and tools">
+            <li>Survey design</li>
+            <li>Segmentation</li>
+            <li>Regression</li>
+            <li>Driver analysis</li>
+            <li>Tableau</li>
+            <li>Power BI</li>
+          </ul>
+          <!-- STATUS: update or remove when the dashboards are published -->
+          <p class="status"><strong>In progress:</strong> I'm rebuilding examples of this work as Tableau and Power BI dashboards. They use made-up data shaped like the real survey and matched to the overall results above, so I can show the work without sharing any sensitive Navy information.</p>
         </div>
       </article>
     </section>
@@ -370,7 +453,8 @@
        SECTION: FOOTER
        ============================================================== -->
   <footer>
-    <p>B.A. in Economics, San Diego State University (2016). Certificates: Business Intelligence Analysis, UC San Diego (2020); Lean Enterprise, San Diego State University (2017).</p>
+    <p>Master of Applied Data Science, University of Michigan (December 2026). B.A. in Economics, San Diego State University (2016).</p>
+    <p>Certificates: Business Intelligence Analysis, UC San Diego (2020); Lean Enterprise, San Diego State University (2017).</p>
     <p>Updated November 2026.</p>
   </footer>
 

@@ -83,6 +83,32 @@ a:focus-visible, summary:focus-visible {
 }
 .contact li:first-child { color: var(--muted); }
 
+/* Jump buttons under the contact row */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+.jump a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--teal);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.jump a:hover { background: var(--teal); color: var(--paper); }
+
+/* Glide to a section instead of jumping, unless the viewer turned off motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Leave a little space above a section's heading after jumping to it */
+.work-section { scroll-margin-top: 1.5rem; }
+
 /* ================================================================
    HOME PAGE: CAREER ARC
    A line with one stop per role. Across on wide screens,
@@ -238,6 +264,36 @@ a:focus-visible, summary:focus-visible {
   font-size: 0.85rem;
 }
 .tags b { font-weight: 600; color: var(--teal); margin-right: 0.3em; }
+
+/* Real project images (not drawn diagrams) get a thin frame */
+.work .thumb[src$=".jpg"] { border: 1px solid var(--rule); background: #fff; }
+
+/* Skills and tools: outlined chips, quieter than the result tags,
+   so results read first and skills second */
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.skills li {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* "In progress" note on a card */
+.status {
+  margin: 0.85rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--teal);
+  font-size: 0.9rem;
+}
+.status strong { color: var(--teal); }
 
 .links { margin: 0.85rem 0 0; font-size: 0.9rem; color: var(--muted); }
 .links a { margin-right: 1.25rem; }
