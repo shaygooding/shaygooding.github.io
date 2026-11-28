@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: fifteen separate trackers merging into one platform">
+  <!-- Made-up illustration. 15 small trackers (3 x 5) merging into one platform. -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <g fill="#FBFBFA" stroke="#1C2430" stroke-width="1">
+    <rect x="14" y="16" width="12" height="9"/><rect x="30" y="16" width="12" height="9"/><rect x="46" y="16" width="12" height="9"/>
+    <rect x="14" y="34" width="12" height="9"/><rect x="30" y="34" width="12" height="9"/><rect x="46" y="34" width="12" height="9"/>
+    <rect x="14" y="52" width="12" height="9"/><rect x="30" y="52" width="12" height="9"/><rect x="46" y="52" width="12" height="9"/>
+    <rect x="14" y="70" width="12" height="9"/><rect x="30" y="70" width="12" height="9"/><rect x="46" y="70" width="12" height="9"/>
+    <rect x="14" y="88" width="12" height="9"/><rect x="30" y="88" width="12" height="9"/><rect x="46" y="88" width="12" height="9"/>
+  </g>
+  <path d="M60 20 C84 20, 84 52, 100 56 M60 38 C80 38, 84 54, 100 58 M60 57 H100 M60 75 C80 75, 84 62, 100 62 M60 93 C84 93, 84 66, 100 64"
+        stroke="#1C2430" stroke-width="1" fill="none" opacity=".55"/>
+  <rect x="100" y="38" width="46" height="44" rx="4" fill="#2F5D62"/>
+  <path d="M108 50 H138 M108 60 H138 M108 70 H128" stroke="#FBFBFA" stroke-width="1.6"/>
+</svg>

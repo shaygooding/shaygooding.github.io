@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: a blank Balanced Scorecard with four perspectives around a strategy">
+  <!-- Generic Balanced Scorecard layout: four perspectives around the strategy. No real plan content. -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <g fill="#FBFBFA" stroke="#1C2430" stroke-width="1.2">
+    <rect x="14" y="12" width="62" height="42" rx="3"/><rect x="84" y="12" width="62" height="42" rx="3"/>
+    <rect x="14" y="66" width="62" height="42" rx="3"/><rect x="84" y="66" width="62" height="42" rx="3"/>
+  </g>
+  <!-- goal and measure lines in each box -->
+  <g stroke="#1C2430" stroke-width="1" opacity=".55">
+    <path d="M22 24 H60 M22 32 H52 M22 40 H56"/><path d="M92 24 H130 M92 32 H122 M92 40 H126"/>
+    <path d="M22 78 H60 M22 86 H52 M22 94 H56"/><path d="M92 78 H130 M92 86 H122 M92 94 H126"/>
+  </g>
+  <circle cx="80" cy="60" r="13" fill="#2F5D62"/>
+  <circle cx="80" cy="60" r="5" fill="#FBFBFA"/>
+</svg>

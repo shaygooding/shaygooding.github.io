@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Does community health predict where people move?
+  Source: Milestone I final report (Freya Van de Motter, Ransom MacLeith,
+  Shay Gooding). Styles live in ../css/site.css. Keep team credit as written.
+  The page follows the whole project in order: question, data, cleaning,
+  merging, exploring, maps, correlation, health groups, regression, limits.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community health and U.S. migration | Shay Gooding</title>
+  <meta name="description" content="A University of Michigan project testing whether county health conditions explain why people move into or out of U.S. counties.">
+  <meta property="og:title" content="Does community health predict where people move?">
+  <meta property="og:description" content="Census migration flows joined with County Health Rankings for 3,080 U.S. counties.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=5">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>Does community health predict where people move?</h1>
+    <p class="when">Jan–Feb 2026. University of Michigan, Master of Applied Data Science. Team of 3.</p>
+    <p class="lede">This was an exploratory data analysis (EDA) project: the goal was to collect, clean, and combine the data, explore it, and test relationships with statistics. Building a machine learning model was not part of the assignment. We pulled U.S. Census migration data, cleaned and merged it with three county health datasets, and tested whether people move toward healthier places and away from unhealthy ones. Overall health barely explained migration. But the least healthy counties lost the most residents, and the data hinted at a poverty trap: in the hardest-hit places, worse conditions came with fewer people leaving.</p>
+    <ul class="tags">
+      <li><b>3,080</b>counties</li>
+      <li><b>480K+</b>migration records</li>
+      <li><b>74</b>county health measures</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Exploratory data analysis (EDA)</li><li>Python</li><li>pandas</li><li>Census API</li><li>Data cleaning</li><li>Data merging</li><li>seaborn</li><li>Choropleth maps</li><li>Correlation (Pearson, Spearman)</li><li>ANOVA</li><li>LassoCV</li><li>OLS regression</li><li>Deepnote</li>
+    </ul>
+    <p class="links"><a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: MY ROLE
+         ============================================================ -->
+    <section>
+      <div class="role-box">
+        <p><strong>My role:</strong> I framed the research question: why people choose to move. I collected, cleaned, and explored the County Health Rankings data, including what its score distributions mean, and built a shared functions.py module that standardized data loading and cleaning across the team. I then led the statistical analysis: Pearson and Spearman correlation with R-squared, ANOVA across health deciles, and box plots that control for county size.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 1. THE QUESTION
+         ============================================================ -->
+    <section>
+      <h2>1. The question</h2>
+      <p>Fewer moves today are driven by classic life events like a job transfer, buying a first home, or starting a family. That leaves room for other reasons. We focused on one: the health of a community.</p>
+      <p>Most research on health and migration asks how moving affects a person's health. A study of British households found that moving affects health, and that health may also make people want to move. We asked the reverse question for the U.S.: do a county's health conditions affect whether people move in or out? We planned to look at migration by county, region, and state, check for geographic patterns, then use statistics and regression to see how much of the variation health could explain.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 2. DATA
+         ============================================================ -->
+    <section>
+      <h2>2. Data</h2>
+      <p>We used three datasets from two sources:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dataset</th><th>What it has</th><th>How we got it</th></tr></thead>
+          <tbody>
+            <tr><td>ACS migration flows, 2016 to 2020</td><td>Where people lived when surveyed and where they lived a year before. About 480,000 records.</td><td>U.S. Census Bureau API, pulled with Python</td></tr>
+            <tr><td>County Health Rankings, 2025</td><td>A health z-score and a community conditions z-score for each county, built from about 30 measures. About 3,210 rows.</td><td>Excel download, University of Wisconsin</td></tr>
+            <tr><td>County Health Rankings analytic data, 2022</td><td>725 columns of detailed measures, like physical inactivity, food insecurity, and broadband access. 3,196 rows.</td><td>CSV download, University of Wisconsin</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We chose the 2022 analytic data because it was gathered mostly from 2016 to 2020, the same years as the migration data. We chose the 2025 rankings because the summary scores were only created in 2024 and 2025.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 3. CLEANING AND MERGING (ETL)
+         ============================================================ -->
+    <section>
+      <h2>3. Cleaning and merging</h2>
+      <p>Each of us cleaned one dataset, then we joined them on each county's 5-digit FIPS code (a standard county ID).</p>
+      <p>To keep everyone consistent, I built a shared functions.py module with standard functions for loading and cleaning data, so all three of us prepared our datasets the same way.</p>
+      <h3>County Health Rankings (mine)</h3>
+      <ul>
+        <li>Dropped 51 state header rows and 70 rows missing scores.</li>
+        <li>Converted the z-scores to numbers and flipped their sign, so higher always means healthier.</li>
+        <li>Renamed columns to plain names and kept just 5: FIPS, state, county, health score, and community score.</li>
+        <li>Padded FIPS codes to 5 digits as text so they would match the other datasets.</li>
+      </ul>
+      <p>Result: 3,210 rows and 10 columns became 3,089 rows and 5 columns.</p>
+
+      <h3>Census migration flows (Freya)</h3>
+      <ul>
+        <li>Checked for missing values. The Census leaves out county pairs with no reported moves rather than listing them as zero.</li>
+        <li>Removed state and country-level flows by keeping only 5-digit FIPS codes, and renamed generic headers like GEOID1 to clear names.</li>
+      </ul>
+      <p>Result: 480,130 rows became 406,348 county-to-county flows.</p>
+
+      <h3>County health measures (Ransom)</h3>
+      <ul>
+        <li>Used a regular expression (regex) to pick the 74 raw-value measures from 725 columns.</li>
+        <li>Built a config file that maps codes like "v139_rawvalue" to readable names like "food insecurity."</li>
+        <li>Found missing values in 30 of the 74 columns and filled them with an iterative imputer (it predicts each missing value from the other columns).</li>
+      </ul>
+      <p>Result: 3,142 rows and 79 columns.</p>
+
+      <h3>Merging</h3>
+      <p>We grouped the migration flows to one row per county, summed people moving in, out, and net, and turned them into rates per 1,000 residents. An inner join with the rankings gave 3,080 counties. Joining the detailed measures gave the final table: 3,080 rows and 91 columns. We also built a state-level summary, weighting each county's scores by population.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 4. EXPLORING THE DATA (EDA)
+         ============================================================ -->
+    <section>
+      <h2>4. Exploring the data</h2>
+      <p>Before testing anything, I looked at how the two health scores are spread out. I reshaped the data into one long column (a "tidy" format) so both scores could share one density chart.</p>
+      <figure>
+        <img src="../images/reports/mig-score-distributions.jpg" alt="Overlapping histograms of health z-scores and community conditions z-scores across counties. Health is wider with a long left tail; community conditions is narrower." width="700" height="612" loading="lazy">
+        <figcaption>Health scores (orange) spread wider than community scores (blue), with a long tail of very unhealthy counties.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>The health score is wider and lopsided.</strong> Half of it comes from one measure, premature death, so it swings more. The long left tail is counties with very poor health.</li>
+        <li><strong>The community score is narrower.</strong> It averages 24 measures, so extreme values tend to cancel out.</li>
+      </ul>
+      <p>Knowing this mattered for later steps: the two scores don't behave the same way, so a result for one might not hold for the other.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 5. MAPS
+         ============================================================ -->
+    <section>
+      <h2>5. Where it happens: maps</h2>
+      <p>Ransom mapped migration and health by county.</p>
+      <figure>
+        <img src="../images/reports/mig-net-migration-map.jpg" alt="U.S. county map of net migration rate, blue for gains and red for losses, with little clear regional pattern" width="956" height="512" loading="lazy">
+        <figcaption>Net migration by county (blue gains people, red loses people), shown on a square-root scale so small counties are visible. There are a few patterns, like losses in the sparse Great Plains, but mostly a patchwork.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/reports/mig-health-map.jpg" alt="U.S. county map of health z-scores, with poor health concentrated in the Mississippi Delta, Appalachia, and the rural South" width="980" height="511" loading="lazy">
+        <figcaption>Health by county (blue is healthier). Unlike migration, health has clear regions: good health in the upper Midwest, Rockies, and coasts; poor health in the Mississippi Delta, Central Appalachia, and around some Native American reservations.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/reports/mig-health-migration-map.jpg" alt="U.S. county map coloring counties by health group and migration group. Dark red, meaning poor health and low migration, clusters in the rural Southeast." width="749" height="476" loading="lazy">
+        <figcaption>Health and migration together. Each county is split into thirds on both. Dark red is poor health with people leaving; dark blue is good health with people arriving; tan is middle health. Poor health with people leaving clusters in the rural Southeast, while good health with people arriving is scattered.</figcaption>
+      </figure>
+      <p>The maps suggested that health alone doesn't drive migration across the country, but that the link may be stronger in the least healthy places.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 6. CORRELATION
+         ============================================================ -->
+    <section>
+      <h2>6. Is health linked to migration?</h2>
+      <p>I tested this two ways at the county and state level:</p>
+      <ul>
+        <li><strong>Pearson correlation</strong> (a straight-line link): health had a real but tiny link with net migration (r = 0.045, p &lt; 0.05). It explained just 0.2% of the variation. Community conditions showed no link (p = 0.468).</li>
+        <li><strong>Spearman correlation</strong> (does migration rise or fall with rank?): close to 0 for both scores at both levels (p &gt; 0.05).</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/mig-health-vs-migration.jpg" alt="Scatter plot of county health z-score against net migration rate per 1,000 residents. The trend line is nearly flat." width="1100" height="463" loading="lazy">
+        <figcaption>Each dot is a county. The trend line is almost flat: healthier counties don't clearly gain more people.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 7. HEALTH GROUPS
+         ============================================================ -->
+    <section>
+      <h2>7. Looking within health groups</h2>
+      <p>A straight-line test can miss patterns at the edges, so I split counties into 10 equal health groups (deciles, from D1 least healthy to D10 healthiest). A one-way ANOVA showed the groups really did differ (F = 3.28, p &lt; 0.001).</p>
+      <ul>
+        <li>The least healthy 10% lost the most residents, about 7.5 per 1,000 on average.</li>
+        <li>Counties with average health gained the most, about 1.7 to 3.8 per 1,000.</li>
+        <li>The healthiest 10% lost a few, about 0.3 per 1,000.</li>
+      </ul>
+      <p>To control for county size, I split the groups by population and added the individual counties as dots to show sample sizes.</p>
+      <figure>
+        <img src="../images/reports/mig-health-deciles.jpg" alt="Box plots of net migration rate by health decile, in three panels for rural, suburban, and major metro counties." width="1100" height="467" loading="lazy">
+        <figcaption>Net migration by health group, split by county size. In suburban counties, migration rises steadily with health. In big metros, the least healthy lose the most people and the healthiest lose some again, possibly because of high cost of living.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 8. REGRESSION
+         ============================================================ -->
+    <section>
+      <h2>8. What drives moving in and moving out</h2>
+      <p>Freya led the regression work to find which of the 74 health measures drive migration. The steps:</p>
+      <ol>
+        <li>Removed duplicate and nearly identical columns, groups that add up to 100% (like racial shares), and scores built from other columns.</li>
+        <li>Calculated the variance inflation factor (VIF, a check for columns that overlap too much) and removed the worst one at a time until every VIF was under 10.</li>
+        <li>Ran LassoCV (a regression that shrinks unhelpful features to zero) on standardized data to pick the most useful measures.</li>
+        <li>Fed those into an OLS (ordinary least squares) regression and kept only effects that were statistically significant and at least 1 person per 1,000.</li>
+      </ol>
+      <p>Net migration is the gap between two flows, so a small change in either can flip its sign. The net model explained 13.6% of the variation, which is normal for this kind of survey data. Modeling each flow separately worked much better: 44.8% for moving in and 24.4% for moving out.</p>
+      <ul>
+        <li><strong>Moving in</strong> tracked infrastructure, opportunity, and cost. Good broadband access drew people in. High unemployment and lots of owner-occupied housing kept them away.</li>
+        <li><strong>Moving out</strong> told a different story. Signs of wealthy areas, like more dentists and doctors per person, predicted more people leaving, which may reflect people being priced out. But as hardship grew, like food insecurity and poor mental health, fewer people left.</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/mig-out-migration-drivers.jpg" alt="Bar chart of the top 10 drivers of out-migration. Dentist density has the largest positive effect; limited English proficiency and food insecurity have the largest negative effects." width="1064" height="439" loading="lazy">
+        <figcaption>Top drivers of out-migration, as change in people leaving per 1,000 residents. Hardship measures (orange) are linked to fewer people leaving.</figcaption>
+      </figure>
+      <p>That last pattern is the most interesting result to me. It suggests a poverty trap: hard conditions may drain the money and energy people need to move away. This is a pattern in the data, not proof of cause.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 9. LIMITS
+         ============================================================ -->
+    <section>
+      <h2>9. Limits</h2>
+      <ul>
+        <li>This is cross-sectional data, a single snapshot, so it shows patterns, not causes.</li>
+        <li>Migration decisions depend on jobs, family, cost, and much more. Health is only one piece.</li>
+        <li>The Census leaves out county pairs with no reported moves.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Team: Freya Van de Motter, Ransom MacLeith, Shay Gooding. University of Michigan, Master of Applied Data Science.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

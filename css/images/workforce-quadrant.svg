@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: importance-performance grid with made-up points">
+  <!-- Made-up illustration, not real survey results. Importance (up) vs. performance (right). -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <!-- "fix first" quadrant: high importance, low performance -->
+  <rect x="24" y="14" width="58" height="46" fill="#2F5D62" opacity=".14"/>
+  <path d="M24 106 V14 M24 106 H142" stroke="#1C2430" stroke-width="1.2" fill="none"/>
+  <path d="M82 14 V106 M24 60 H142" stroke="#1C2430" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+  <g fill="#1C2430" opacity=".75">
+    <circle cx="104" cy="30" r="3.5"/><circle cx="120" cy="44" r="3.5"/>
+    <circle cx="98" cy="82" r="3.5"/><circle cx="126" cy="90" r="3.5"/>
+    <circle cx="44" cy="88" r="3.5"/><circle cx="62" cy="96" r="3.5"/>
+  </g>
+  <g fill="#2F5D62">
+    <circle cx="46" cy="28" r="4.5"/><circle cx="64" cy="42" r="4.5"/>
+  </g>
+</svg>

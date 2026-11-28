@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Detecting narrative shifts on X in the 2024 U.S. election
+  Source: Team 10 final report (Shay Gooding, Tanisha-Kelly Garrett, Jesse Kim).
+  Styles live in ../css/site.css. Keep team credit exactly as written.
+  Rule: never say the model is significant or production-ready.
+  The page follows the whole project in order, like a story:
+  question, data, cleaning, exploring, measuring, labeling, features,
+  models, results, failures, lessons, and limits.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detecting narrative shifts on X | Shay Gooding</title>
+  <meta name="description" content="A University of Michigan NLP project that tracked how 5 political issues were framed on X each week of the 2024 U.S. election and tried to predict narrative shifts.">
+  <meta property="og:title" content="Detecting narrative shifts on X in the 2024 U.S. election">
+  <meta property="og:description" content="Data processing, topic models, LLM labeling, and supervised models on 465,146 posts across 31 weeks.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=5">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>Detecting narrative shifts on X in the 2024 U.S. election</h1>
+    <p class="when">Aug to Oct 2026. University of Michigan, Master of Applied Data Science. Team of 3.</p>
+    <p class="lede">We took about 46 million posts on X from the 2024 campaign, cleaned and sampled them, found how 5 political issues were framed each week, and tried to predict the weeks when the story changed. The best model beat our baselines on average, but no model was significantly better than chance. This page walks through the whole project, from raw data to what we'd do differently.</p>
+    <ul class="tags">
+      <li><b>465,146</b>posts</li>
+      <li><b>31</b>weeks</li>
+      <li><b>0.38</b>PR-AUC vs. 0.18 chance</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Python</li><li>pandas</li><li>ETL</li><li>NLP</li><li>Topic modeling (LDA, NMF)</li><li>LLM labeling</li><li>scikit-learn</li><li>Gradient-boosted trees</li><li>SVM</li><li>PR-AUC</li><li>Time-series cross-validation</li><li>SHAP</li>
+    </ul>
+    <p class="links"><a href="https://github.com/kimjesse/Detecting-Narrative-Reframing-on-X-in-the-2024-U.S.-Election">Code on GitHub</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: MY ROLE
+         ============================================================ -->
+    <section>
+      <div class="role-box">
+        <p><strong>My role:</strong> I proposed the project, led the first literature review, and designed the method. I led the supervised analysis: LLM labeling and hand checks, the volume and noise-floor features, choosing PR-AUC as the success measure, and model training and evaluation.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 1. THE QUESTION
+         ============================================================ -->
+    <section>
+      <h2>1. The question</h2>
+      <p>Many Americans now get news from social media. On X, people share the news and argue about what it means. The angle they use is a frame. Immigration can be framed as a jobs issue one week and a crime issue the next. When the main frame for an issue changes, we call it a narrative shift.</p>
+      <p>A detector like this could help researchers and journalists see when a political conversation is changing. Shifts that no news event explains matter most, because they can come from slow-building stories or from coordinated accounts pushing a message.</p>
+      <h3>What earlier work did, and what we added</h3>
+      <p>In the literature review, I found that past election studies usually start from a known event, like a debate, and measure the reaction. Others detect topic change without training a classifier, or train classifiers only on post volume. One study tracked narrative shifts in Wall Street Journal articles with a time-aware topic model and an LLM. Another mapped coordinated accounts across platforms before the 2024 election.</p>
+      <p>Our goal was different: track each issue's framing every week of the whole campaign, treat every week the same way whether or not a big event happened, and then train models to predict the labeled shifts.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 2. DATA AND CLEANING (ETL)
+         ============================================================ -->
+    <section>
+      <h2>2. Data and cleaning</h2>
+      <p>We used the public USC 2024 U.S. Election dataset: about 46 million posts on X from May 1 to November 30, 2024, split into 50,000 compressed CSV files. Jesse built the processing pipeline (ETL: extract, transform, load), which went through every file and:</p>
+      <ul>
+        <li>made the column names the same across files</li>
+        <li>removed duplicate posts (using each post's link to get its ID) and retweets</li>
+        <li>kept English posts only</li>
+        <li>cleaned the text: removed @mentions used as tags but kept names used inside a sentence, fixed apostrophes the original scraping dropped, and cleaned up spacing, line breaks, and leftover web code like "amp"</li>
+      </ul>
+      <p>The full dataset was too big to work with directly, and our first sample of 26,000 posts was too small to score each week. So we drew about 15,000 original posts per week across 31 weeks, for 465,146 posts. We saved the clean sample as a Parquet file so everyone on the team worked from the same data.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 3. EXPLORING THE DATA (EDA)
+         ============================================================ -->
+    <section>
+      <h2>3. Exploring the data</h2>
+      <p>Before measuring change, we needed to know whether our 5 issues (immigration, the economy, abortion, democracy, and foreign policy) even showed up in the posts. Tanisha-Kelly compared two topic models (methods that find groups of words that tend to appear together):</p>
+      <ul>
+        <li><strong>LDA</strong> (Latent Dirichlet Allocation) treats each post as a mix of topics, and each topic as a mix of words. It used raw word counts.</li>
+        <li><strong>NMF</strong> (non-negative matrix factorization) splits a table of word weights into topics. It used TF-IDF weights (term frequency-inverse document frequency), which play down very common words.</li>
+      </ul>
+      <p>With 5 topics, both models grouped posts by candidate (Trump, Harris, Biden), not by issue. The issues only appeared after we removed candidate names, party labels, and filler words, and raised the topic count to 20 or 30. That pointed to the biggest finding from exploring: <strong>only about 13% of posts mentioned any of the 5 issues.</strong> Most posts were about the candidates, reactions, and hashtags.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th class="num">Topics</th><th class="num">Coherence</th><th class="num">Diversity</th><th class="num">Issues found (of 5)</th></tr></thead>
+          <tbody>
+            <tr><td>LDA</td><td class="num">5</td><td class="num">0.035</td><td class="num">0.66</td><td class="num">2</td></tr>
+            <tr><td>NMF</td><td class="num">5</td><td class="num">0.076</td><td class="num">0.78</td><td class="num">0</td></tr>
+            <tr class="best"><td>LDA</td><td class="num">20</td><td class="num">0.090</td><td class="num">0.94</td><td class="num">5</td></tr>
+            <tr><td>NMF</td><td class="num">20</td><td class="num">0.107</td><td class="num">0.79</td><td class="num">4</td></tr>
+            <tr><td>LDA</td><td class="num">30</td><td class="num">0.079</td><td class="num">0.92</td><td class="num">4</td></tr>
+            <tr class="best"><td>NMF</td><td class="num">30</td><td class="num">0.110</td><td class="num">0.75</td><td class="num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Coherence measures whether a topic's top words appear in the same posts. Diversity measures how different the topics are from each other. NMF was more coherent at every size, and LDA was more diverse. So the team used LDA (20 topics) to confirm the issues were in the data, and NMF to track each issue week by week, since it's quick and repeatable to refit about 150 times.</p>
+
+      <figure>
+        <img src="../images/reports/ns-lda-issue-topics.jpg" alt="Five small bar charts showing the top words of the LDA topics for foreign policy, economy, immigration, democracy, and abortion" width="1100" height="249" loading="lazy">
+        <figcaption>Top words in the 5 LDA topics that matched our issues. Immigration, economy, and foreign policy are clear. Abortion is mixed with court words, and democracy is weak.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/reports/ns-lda-topic-shares.jpg" alt="Bar chart of the share of posts where each of 20 LDA topics is the strongest. Issue topics each cover only about 4 to 7 percent of posts." width="900" height="553" loading="lazy">
+        <figcaption>Share of posts where each topic is the strongest one. Each issue topic leads for only about 4% to 7% of posts. The rest are candidates, parties, debates, and reactions.</figcaption>
+      </figure>
+
+      <h3>Tagging posts by issue</h3>
+      <p>Topic models find topics, not issues, so the team tagged posts with keyword patterns for each issue. Exploring the tags turned up false matches: "nato" inside "senator" and "roe" inside "heroes." Fixing those with word boundaries cut foreign policy posts by about 9% and abortion by about 8%. A hand check of 100 tagged posts found 85% were really about the issue (95% for immigration and abortion, 70% for foreign policy, where passing mentions like "Russia hoax" caused errors). Healthcare was dropped because it never showed up as a topic.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 4. MEASURING WEEKLY CHANGE
+         ============================================================ -->
+    <section>
+      <h2>4. Measuring how much framing changed</h2>
+      <p>For each issue and week, Tanisha-Kelly fit a small NMF model to find 5 frames, then matched them to the previous week's frames one to one (using cosine similarity and the Hungarian algorithm). Frames that didn't match counted as new. The shift score averages two measures, from 0 (no change) to 1 (complete change):</p>
+      <ul>
+        <li><strong>Content shift:</strong> how much the wording inside matched frames changed.</li>
+        <li><strong>Proportion shift:</strong> how much attention moved between frames (Jensen-Shannon distance).</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/ns-weekly-shift-heatmap.png" alt="Heatmap of weekly narrative shift scores for 5 issues from May to November 2024. Abortion and democracy are darkest overall." width="1190" height="350" loading="lazy">
+        <figcaption>Weekly shift score by issue (darker means more reframing).</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/reports/ns-weekly-shift-lines.jpg" alt="Five line charts of weekly shift score by issue, each with its average and top 3 weeks marked" width="900" height="819" loading="lazy">
+        <figcaption>The same scores as lines, with each issue's top 3 weeks marked. Peaks line up with events like the June 27 debate and Biden leaving the race on July 21, but some, like abortion in October, match no clear event.</figcaption>
+      </figure>
+      <p>What the scores showed:</p>
+      <ul>
+        <li>Abortion had the highest average shift score (0.387), then democracy (0.318). They were also the smallest issues, so some of that may be noise.</li>
+        <li>Content shift was 3 to 4 times bigger than proportion shift. Narratives changed mostly through new wording inside the same frames, not attention moving between frames.</li>
+        <li>Weeks with more posts about an issue were not necessarily the weeks it was framed differently.</li>
+      </ul>
+      <p>To check how much these results depended on our settings, the team reran everything 6 ways (3, 5, or 7 frames, 3 matching thresholds, and 1-week vs. 2-week periods). Abortion and democracy stayed on top every time, so we trusted the big patterns but not small week-to-week changes.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 5. LABELS
+         ============================================================ -->
+    <section>
+      <h2>5. Creating the labels</h2>
+      <p>To train a model, we needed to know which weeks really were shifts, and the data had no such labels. I created them with an LLM (large language model). A script built a packet for each issue and week: up to 30 random posts from last week and 30 from this week. It left out dates, week numbers, and scores, so the labels couldn't copy our features or lean on known news events.</p>
+      <p>I wrote the labeling prompt for Claude Sonnet with clear rules and examples I labeled by hand. A week counted as a shift if about 1 in 4 posts used a new frame, blamed a new target, or told a new story. More posts or angrier posts did not count, and neither did a new event discussed the same old way.</p>
+      <ul>
+        <li>The LLM's answers changed a little between trial runs, so I ran it 3 times and took the majority vote. All 3 runs agreed on 140 of 147 rows.</li>
+        <li>In a blind hand check of 10 packets (5 shifts, 5 not, in random order), I agreed with the LLM on 9.</li>
+        <li>24 of 150 issue-weeks were shifts (16%), so shifts are rare.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 6. FEATURES
+         ============================================================ -->
+    <section>
+      <h2>6. Building the features</h2>
+      <p>The model used 17 features in 4 groups. Eleven came from the weekly shift table. I added 6 more, because a shift score alone can't tell a real narrative shift from a busy week, normal sampling noise, or an issue that always changes a lot.</p>
+      <ul>
+        <li><strong>Volume (3):</strong> every weekly sample was capped at about 15,000 posts, so loud and quiet weeks looked the same. I estimated each issue's real daily post count from the full dataset, adjusted for days with missing data, and took the log to reduce skew.</li>
+        <li><strong>Frame change (7):</strong> the shift scores, plus a noise floor. To measure noise, I split each issue-week's posts in half at random 20 times and scored the change between halves. Subtracting it shows how much a week's change goes beyond normal noise.</li>
+        <li><strong>Topic mix (5):</strong> how much of each issue's talk fell into broad topics like each candidate.</li>
+        <li><strong>Past weeks (2):</strong> the issue's shift scores from 1 and 2 weeks before, plus a score showing how unusual this week is for that issue (capped, since early weeks gave extreme values).</li>
+      </ul>
+      <p>Some rows were missing values: the first 2 weeks have no history, and one abortion week had too few posts to score. Dropping those left 137 rows with 22 shifts. Remaining gaps were filled with the median, fit only on training data.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 7. MODELS AND EVALUATION
+         ============================================================ -->
+    <section>
+      <h2>7. Training and testing the models</h2>
+      <p>With only 137 rows, I chose simple models that are less likely to overfit (memorize the training data). Larger models like LSTMs or transformers would need thousands of examples. Each model learns in a different way:</p>
+      <ul>
+        <li><strong>Logistic regression:</strong> adds up weighted features into a probability. Easy to explain.</li>
+        <li><strong>Gradient-boosted trees:</strong> many small decision trees, each fixing the last one's errors. Can find interactions, like a high shift score only mattering when an issue has enough posts.</li>
+        <li><strong>SVM</strong> (support vector machine): finds the widest boundary between shift and no-shift rows.</li>
+      </ul>
+      <p>All 3 weighted the rare shift rows more, so a model couldn't score well by always saying "no shift." Each was compared with 2 baselines: always guessing "no shift," and ranking weeks by the raw shift score with no learning.</p>
+      <p>How I tested them:</p>
+      <ul>
+        <li><strong>Time-based folds.</strong> 5 folds that always train on earlier weeks and test on later ones, with a 1-week gap, and all 5 issues from a week kept together. Random splits would let the model learn from the future.</li>
+        <li><strong>PR-AUC as the main score.</strong> PR-AUC (precision-recall area under the curve) is better than accuracy when the thing you're looking for is rare. A random guess scores about 0.18 here.</li>
+        <li><strong>A decision rule.</strong> A threshold tuned on training weeks didn't carry over to test weeks, so the model flagged the single top-scoring issue each week.</li>
+        <li><strong>Nested cross-validation</strong> for tuning, so test weeks never helped pick settings.</li>
+        <li><strong>A permutation test.</strong> I shuffled the labels 100 times and reran everything, to see how often chance alone scores as high.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 8. RESULTS
+         ============================================================ -->
+    <section>
+      <h2>8. Results</h2>
+      <p>All 3 models beat both baselines on average. Gradient-boosted trees scored highest, at mean PR-AUC 0.38. But the spread across folds was wide, and about 1 in 6 label shuffles scored as high (p = 0.17). <strong>No model was significantly better than chance.</strong></p>
+
+      <!-- CHART: mean PR-AUC by model with one standard deviation across folds.
+           Values from Table 4 of the final report. Hover a row for its numbers. -->
+      <figure class="chart-wrap">
+        <svg class="chart" viewBox="0 0 640 262" role="img" aria-labelledby="prauc-title prauc-desc">
+          <title id="prauc-title">Mean PR-AUC by model across 5 time-based folds</title>
+          <desc id="prauc-desc">Gradient-boosted trees 0.38, SVM 0.35, logistic regression 0.31, shift-score baseline 0.27, always-no-shift baseline 0.18. Every model's spread overlaps the 0.18 chance level.</desc>
+
+          <g class="grid">
+            <line x1="200" y1="20" x2="200" y2="222"/><line x1="266.7" y1="20" x2="266.7" y2="222"/>
+            <line x1="333.3" y1="20" x2="333.3" y2="222"/><line x1="400" y1="20" x2="400" y2="222"/>
+            <line x1="466.7" y1="20" x2="466.7" y2="222"/><line x1="533.3" y1="20" x2="533.3" y2="222"/>
+            <line x1="600" y1="20" x2="600" y2="222"/>
+          </g>
+          <g class="axis-label" text-anchor="middle">
+            <text x="200" y="240">0</text><text x="266.7" y="240">0.1</text><text x="333.3" y="240">0.2</text>
+            <text x="400" y="240">0.3</text><text x="466.7" y="240">0.4</text><text x="533.3" y="240">0.5</text>
+            <text x="600" y="240">0.6</text>
+            <text x="400" y="258">Mean PR-AUC, with 1 standard deviation across folds</text>
+          </g>
+
+          <line class="chance" x1="320" y1="14" x2="320" y2="222"/>
+          <text class="axis-label" x="324" y="14">Chance 0.18</text>
+
+          <g class="row"><title>Gradient-boosted trees: 0.38 ± 0.16</title>
+            <rect class="hit" x="0" y="26" width="640" height="34"/>
+            <text x="0" y="48" font-size="14" font-weight="600">Gradient-boosted trees</text>
+            <line class="model-whisker" x1="346.7" y1="43" x2="560" y2="43"/>
+            <circle class="model" cx="453.3" cy="43" r="6"/>
+            <text x="572" y="48" font-size="13" font-weight="600">0.38</text>
+          </g>
+          <g class="row"><title>SVM: 0.35 ± 0.17</title>
+            <rect class="hit" x="0" y="64" width="640" height="34"/>
+            <text x="0" y="86" font-size="14">SVM</text>
+            <line class="model-whisker" x1="320" y1="81" x2="546.7" y2="81"/>
+            <circle class="model" cx="433.3" cy="81" r="6"/>
+            <text x="559" y="86" font-size="13">0.35</text>
+          </g>
+          <g class="row"><title>Logistic regression: 0.31 ± 0.22</title>
+            <rect class="hit" x="0" y="102" width="640" height="34"/>
+            <text x="0" y="124" font-size="14">Logistic regression</text>
+            <line class="model-whisker" x1="260" y1="119" x2="553.3" y2="119"/>
+            <circle class="model" cx="406.7" cy="119" r="6"/>
+            <text x="566" y="124" font-size="13">0.31</text>
+          </g>
+          <g class="row"><title>Baseline, shift score only: 0.27 ± 0.15</title>
+            <rect class="hit" x="0" y="140" width="640" height="34"/>
+            <text x="0" y="162" font-size="14">Baseline: shift score</text>
+            <line class="base-whisker" x1="280" y1="157" x2="480" y2="157"/>
+            <circle class="base" cx="380" cy="157" r="6"/>
+            <text x="492" y="162" font-size="13">0.27</text>
+          </g>
+          <g class="row"><title>Baseline, always no shift: 0.18 ± 0.12</title>
+            <rect class="hit" x="0" y="178" width="640" height="34"/>
+            <text x="0" y="200" font-size="14">Baseline: no shift</text>
+            <line class="base-whisker" x1="240" y1="195" x2="400" y2="195"/>
+            <circle class="base" cx="320" cy="195" r="6"/>
+            <text x="412" y="200" font-size="13">0.18</text>
+          </g>
+        </svg>
+        <figcaption>Mean PR-AUC across 5 time-based folds. Models are in teal and baselines in gray. Every model's range crosses the chance line, which is why we call the result uncertain.</figcaption>
+      </figure>
+
+      <details>
+        <summary>Show the full results table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th class="num">PR-AUC (mean ± std)</th><th class="num">F1 (mean ± std)</th><th class="num">Pooled PR-AUC</th><th class="num">Permutation p</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline: always no shift</td><td class="num">0.18 ± 0.12</td><td class="num">0.00 ± 0.00</td><td class="num">0.18</td><td class="num">n/a</td></tr>
+              <tr><td>Baseline: shift score only</td><td class="num">0.27 ± 0.15</td><td class="num">0.20 ± 0.19</td><td class="num">0.20</td><td class="num">0.47</td></tr>
+              <tr><td>Logistic regression</td><td class="num">0.31 ± 0.22</td><td class="num">0.14 ± 0.14</td><td class="num">0.38</td><td class="num">0.28</td></tr>
+              <tr class="best"><td>Gradient-boosted trees</td><td class="num">0.38 ± 0.16</td><td class="num">0.28 ± 0.22</td><td class="num">0.26</td><td class="num">0.17</td></tr>
+              <tr><td>SVM (RBF kernel)</td><td class="num">0.35 ± 0.17</td><td class="num">0.17 ± 0.17</td><td class="num">0.24</td><td class="num">0.12</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3>Digging deeper</h3>
+      <ul>
+        <li><strong>The ranking isn't stable.</strong> Averaging fold scores puts gradient-boosted trees first. Pooling all test rows puts logistic regression first (0.38 vs. 0.26). Logistic regression is also easier to explain, so it's a reasonable choice too.</li>
+        <li><strong>Tuning didn't help.</strong> Nested cross-validation made every model slightly worse, likely because the folds were too small to tell settings apart.</li>
+        <li><strong>The weekly shift features looked helpful, but it's not clear.</strong> In an ablation test (adding feature groups one at a time), they raised mean PR-AUC from 0.32 to 0.41, but most of that came from one test fold with a single shift. Without that fold, the scores were about the same (0.38 vs. 0.39).</li>
+        <li><strong>Frame-change scores mattered most.</strong> In a permutation importance test (shuffling one feature group at a time), they caused the biggest drop in score, but no group was consistent across folds.</li>
+        <li><strong>The noise floor helped a little.</strong> The raw shift score was almost the same in shift and no-shift weeks (0.315 vs. 0.308). After subtracting the noise floor, shift weeks stood out more.</li>
+      </ul>
+
+      <figure>
+        <img src="../images/reports/ns-permutation-importance.png" alt="Bar chart of the drop in PR-AUC when each feature group is shuffled. Frame-change scores have the largest drop, then volume; past weeks and topic mix are near zero. All error bars are wide." width="690" height="340" loading="lazy">
+        <figcaption>How much the score drops when each feature group is shuffled. Frame-change scores matter most, then volume, but every error bar crosses zero, so no group was reliably important across folds.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/reports/ns-gbt-sensitivity.png" alt="Line chart of PR-AUC by test fold for 12 gradient-boosted tree settings in gray and the main model in blue. All lines rise and fall together." width="690" height="390" loading="lazy">
+        <figcaption>Test score by fold for all 12 tuning settings (gray) and the main model (blue). The lines move together, so which weeks were tested mattered as much as the settings. Fold 4's spike comes from a fold with only one shift.</figcaption>
+      </figure>
+
+      <h3>The tradeoff: catching more shifts vs. false alarms</h3>
+      <p>Flagging more issues per week catches more real shifts (recall) but adds false alarms (lower precision). Flagging 2 per week doubled recall from 0.29 to 0.59 with no loss in precision (0.25), the best balance. That's the better choice if missing a shift costs more than an extra false alarm. I kept 1 per week as the main rule because I chose it before seeing these results.</p>
+      <figure>
+        <img src="../images/reports/ns-precision-recall.png" alt="Precision vs. recall for gradient-boosted trees and the shift-score baseline as shifts predicted per week goes from 1 to 5. The model stays above the baseline and the 18 percent shift rate up to 3 per week." width="589" height="390" loading="lazy">
+        <figcaption>Precision and recall as the number of shifts flagged per week goes from 1 to 5. The model (blue) stays above the baseline (gray) and the 18% shift rate up to 3 per week.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 9. FAILURE ANALYSIS
+         ============================================================ -->
+    <section>
+      <h2>9. Why the model missed</h2>
+      <p>Most errors came from the decision rule, not the features. Flagging exactly 1 issue per week caused 20 of the 27 errors (74%). Shifts clustered: some weeks had 4 shifts across 5 issues and others had none, but the rule always picked exactly one. I used SHAP values (a way to split each prediction into the push from each feature group) to explain individual misses:</p>
+      <ul>
+        <li><strong>Too many shifts in one week.</strong> After Election Day, economy posts moved from "who would manage the economy better" to "why Harris lost on inflation." The model ranked it second in a week where 4 issues shifted, so the rule never picked it.</li>
+        <li><strong>Small-sample noise.</strong> Abortion in the week before Election Day had few posts. Its frame-change scores jumped by chance, and the model ranked it first in a week with no real shift.</li>
+        <li><strong>Misleading history.</strong> Abortion in early August really did shift, toward the party platform and IVF. The frame-change features pushed the score up strongly, but the past-weeks features pulled it back down.</li>
+        <li><strong>Possible label errors.</strong> The one packet where I disagreed with the LLM was a shift that built over 2 weeks, which is hard to call either way.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 10. LESSONS AND NEXT STEPS
+         ============================================================ -->
+    <section>
+      <h2>10. What I learned and what I'd do next</h2>
+      <p>The hardest parts were having no labels, having very little data, and scores that ranked issues well within a week but didn't mean the same thing across weeks. Because my part depended on the weekly shift scores, I built and tested the whole modeling pipeline on placeholder data while we waited for them.</p>
+      <ul>
+        <li>Get more rows: use days instead of weeks, or add more issues. 137 rows is too few to separate a real signal from luck.</li>
+        <li>Calibrate the scores so the model can flag zero, one, or several shifts in a week.</li>
+        <li>Add meaning-based features from sentence embeddings or BERTopic, since some shifts kept similar words.</li>
+        <li>Replace keyword tags with a trained classifier, since foreign policy precision was only 0.70.</li>
+        <li>Check the LLM labels with several human labelers, balanced across issues and political sides, and report their agreement.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 11. LIMITS AND ETHICS
+         ============================================================ -->
+    <section>
+      <h2>11. Limits and ethics</h2>
+      <p>X users skew younger, more educated, and more Democratic than U.S. adults, and a small share of users write most posts, so these results describe the conversation on X, not all voters. We did not filter out coordinated or bot accounts. LLM labels may carry bias in how they judge left- and right-leaning framing. And a detected shift only shows that a story changed, not who changed it or why. We used a public research dataset, reported only totals, and did not quote or identify any account.</p>
+      <p>Because no model is clearly better than chance, this is exploratory work, not a tool to use for real decisions.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Team 10: Shay Gooding, Tanisha-Kelly Garrett, Jesse Kim. University of Michigan, Master of Applied Data Science.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

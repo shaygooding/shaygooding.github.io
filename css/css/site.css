@@ -1,0 +1,342 @@
+/* ================================================================
+   SHARED STYLES FOR SHAYGOODING.COM
+   Used by the home page and every write-up page.
+   Change a value in :root once and it updates everywhere.
+   ================================================================ */
+
+:root {
+  --ink: #1C2430;       /* main text: a deep blue-black */
+  --muted: #56606B;     /* dates and secondary text */
+  --paper: #FBFBFA;     /* page background */
+  --teal: #2F5D62;      /* links, buttons, diagram accents */
+  --mist: #E6ECEC;      /* result tag and thumbnail backgrounds */
+  --rule: #DADFE0;      /* thin lines between cards */
+  --baseline: #7A848C;  /* gray for baseline marks in charts */
+
+  --serif: "Spectral", Georgia, serif;
+  --sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --column: 44rem;      /* width of the text column (about 70 characters) */
+}
+
+/* Basic reset so every browser starts the same */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;   /* 17px */
+  line-height: 1.6;
+}
+
+/* Keeps all content in one left-aligned column */
+.page {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; }
+
+a { color: var(--teal); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Clear outline for people who move around with the keyboard */
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ================================================================
+   HOME PAGE: INTRO (name, positioning line, contact row)
+   ================================================================ */
+.intro { padding: 4.5rem 0 2rem; }
+
+.intro h1 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* The positioning line is the headline of the home page */
+.positioning {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+  max-width: 20em;
+}
+
+/* One plain sentence under the headline: career in brief */
+.subline {
+  font-size: 1.1rem;
+  margin: -0.5rem 0 0.9rem;
+  max-width: 38em;
+}
+
+.contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-size: 0.95rem;
+}
+.contact li:first-child { color: var(--muted); }
+
+/* Jump buttons under the contact row: solid, clearly separate buttons */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 1.75rem 0 0;
+}
+.jump a {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  background: var(--teal);
+  color: var(--paper);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.jump a:hover { background: #244A4E; }
+.jump a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Glide to a section instead of jumping, unless the viewer turned off motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Leave a little space above a section's heading after jumping to it */
+.work-section { scroll-margin-top: 1.5rem; }
+
+/* ================================================================
+   HOME PAGE: ABOUT (bio, target roles, skills)
+   ================================================================ */
+.about { padding: 2.5rem 0 1rem; }
+.about p { margin: 0 0 1rem; }
+
+.facts { margin: 1.75rem 0 0; }
+.facts dt { font-weight: 600; font-size: 0.95rem; }
+.facts dd { margin: 0 0 1rem; font-size: 0.95rem; }
+
+/* ================================================================
+   HOME PAGE: PROJECT SECTIONS AND CARDS
+   Each card: diagram on the left, words on the right.
+   No boxes, just space and a thin line between cards.
+   ================================================================ */
+.work-section { padding: 2.5rem 0 1rem; }
+
+.work-section > h2 {
+  font-size: 1.75rem;
+  margin: 0 0 0.35rem;
+}
+.section-note { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.95rem; }
+
+.work {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work .thumb {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.work h3 { font-size: 1.3rem; margin: 0 0 0.2rem; }
+.work h3 a { color: var(--ink); }
+.work .when { margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--muted); }
+.work .desc { margin: 0 0 0.75rem; }
+.work .detail { margin: 0 0 0.4rem; font-size: 0.95rem; }
+.work .detail strong { font-weight: 600; }
+
+/* Case studies: Problem / What I did / Result / My role */
+.work dl { margin: 0.25rem 0 0; font-size: 0.95rem; }
+.work dt { font-weight: 600; }
+.work dd { margin: 0 0 0.5rem; }
+
+/* Result tags: a bold number or word, then a short label */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags li {
+  background: var(--mist);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+}
+.tags b { font-weight: 600; color: var(--teal); margin-right: 0.3em; }
+
+/* Real project images (not drawn diagrams) get a thin frame */
+.work .thumb[src$=".jpg"] { border: 1px solid var(--rule); background: #fff; }
+
+/* Skills and tools: outlined chips, quieter than the result tags,
+   so results read first and skills second */
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.skills li {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* "In progress" note on a card */
+.status {
+  margin: 0.85rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--teal);
+  font-size: 0.9rem;
+}
+.status strong { color: var(--teal); }
+
+.links { margin: 0.85rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.links a { margin-right: 1.25rem; }
+
+/* "Team:" line under a card: credits teammates without crowding "My role" */
+.credit { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--muted); }
+
+.disclosure { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+/* Phones: diagram on top, smaller */
+@media (max-width: 560px) {
+  .work { grid-template-columns: 1fr; gap: 0.9rem; }
+  .work .thumb { width: 8rem; }
+}
+
+/* ================================================================
+   WRITE-UP PAGES (a project report as a web page)
+   ================================================================ */
+.back { display: inline-block; margin: 2rem 0 0; font-size: 0.95rem; }
+
+.report-head { padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
+.report-head h1 {
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+.report-head .when { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.report-head .lede { font-size: 1.15rem; margin: 1.25rem 0 0; }
+
+.report section { padding: 2rem 0 0.5rem; }
+.report h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+.report h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+.report p, .report ul, .report ol { margin: 0 0 1rem; }
+.report li { margin-bottom: 0.35rem; }
+
+/* "My role" box: the one place a write-up uses a tinted background */
+.role-box {
+  background: var(--mist);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.role-box p:last-child { margin-bottom: 0; }
+
+/* Figures: picture plus a short caption that says what to notice */
+figure { margin: 1.5rem 0; }
+figure img, figure svg { width: 100%; height: auto; display: block; }
+figure img { border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Simple tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.best td { font-weight: 600; }
+
+/* Chart text and marks (inline SVG charts) */
+.chart text { font-family: var(--sans); fill: var(--ink); }
+.chart .axis-label { fill: var(--muted); font-size: 12px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .chance { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.chart .model { fill: var(--teal); }
+.chart .model-whisker { stroke: var(--teal); stroke-width: 2; stroke-linecap: round; }
+.chart .base { fill: var(--baseline); }
+.chart .base-whisker { stroke: var(--baseline); stroke-width: 2; stroke-linecap: round; }
+.chart .row:hover .hit { fill: var(--mist); }
+.chart .hit { fill: transparent; }
+
+/* On narrow phones the chart keeps a readable size and scrolls sideways */
+.chart-wrap { overflow-x: auto; }
+.chart-wrap svg { min-width: 520px; }
+
+details { margin: 0.5rem 0 1rem; font-size: 0.95rem; }
+summary { cursor: pointer; color: var(--teal); }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  margin-top: 2rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer p { margin: 0 0 0.5rem; }
+
+/* ================================================================
+   CARD DETAILS: a "Show details" button under each card's picture
+   opens My role, Methods, Result, and links on the right.
+   ================================================================ */
+.work-side { display: flex; flex-direction: column; gap: 0.75rem; align-items: stretch; }
+.work-main { min-width: 0; }
+
+.more-btn {
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--teal);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--teal);
+  font: 600 0.85rem var(--sans);
+  cursor: pointer;
+}
+.more-btn:hover { background: var(--teal); color: var(--paper); }
+.more-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.more-btn[aria-expanded="true"] { background: var(--teal); color: var(--paper); }
+
+.more-body { margin-top: 0.9rem; }
+
+/* Clickable project picture (goes to the write-up) */
+.thumb-link { display: block; }
+.thumb-link:hover .thumb { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Phones: small picture with the button beside it, above the text */
+@media (max-width: 560px) {
+  .work-side { flex-direction: row; align-items: center; }
+  .work-side .thumb, .work-side .thumb-link { width: 8rem; flex: none; }
+}
+
+/* About block inside the intro (above the contact row) */
+.intro .about { padding: 0; margin: 0 0 1.5rem; }
+.intro .about p { margin: 0 0 0.9rem; }
+.intro .facts { margin: 1rem 0 0; }
+.intro .facts dd { margin-bottom: 0; }

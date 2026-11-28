@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Sample diagram: a weekly line with one week flagged as a shift">
+  <!-- Made-up illustration, not real data. A week-by-week line with one flagged shift. -->
+  <rect width="160" height="120" rx="6" fill="#E6ECEC"/>
+  <!-- week ticks -->
+  <g stroke="#DADFE0" stroke-width="1">
+    <path d="M30 20 V96 M50 20 V96 M70 20 V96 M90 20 V96 M110 20 V96 M130 20 V96"/>
+  </g>
+  <path d="M20 96 H142" stroke="#1C2430" stroke-width="1.2"/>
+  <!-- weekly framing share -->
+  <polyline points="20,70 30,66 40,72 50,68 60,71 70,67 80,69 90,40 100,44 110,42 120,46 130,43 140,45"
+            fill="none" stroke="#1C2430" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- flagged week -->
+  <rect x="83" y="22" width="14" height="74" fill="#2F5D62" opacity=".16"/>
+  <circle cx="90" cy="40" r="4.5" fill="#2F5D62"/>
+</svg>
