@@ -8,7 +8,7 @@
   --ink: #1C2430;       /* main text: a deep blue-black */
   --muted: #56606B;     /* dates and secondary text */
   --paper: #FBFBFA;     /* page background */
-  --teal: #2F5D62;      /* links, the career line, diagram accents */
+  --teal: #2F5D62;      /* links, buttons, diagram accents */
   --mist: #E6ECEC;      /* result tag and thumbnail backgrounds */
   --rule: #DADFE0;      /* thin lines between cards */
   --baseline: #7A848C;  /* gray for baseline marks in charts */
@@ -83,23 +83,25 @@ a:focus-visible, summary:focus-visible {
 }
 .contact li:first-child { color: var(--muted); }
 
-/* Jump buttons under the contact row */
+/* Jump buttons under the contact row: solid, clearly separate buttons */
 .jump {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.5rem 0 0;
+  gap: 0.75rem 1rem;
+  margin: 1.75rem 0 0;
 }
 .jump a {
   display: inline-block;
-  padding: 0.5rem 1rem;
-  border: 1.5px solid var(--teal);
-  border-radius: 4px;
+  padding: 0.65rem 1.2rem;
+  background: var(--teal);
+  color: var(--paper);
+  border-radius: 6px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
 }
-.jump a:hover { background: var(--teal); color: var(--paper); }
+.jump a:hover { background: #244A4E; }
+.jump a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Glide to a section instead of jumping, unless the viewer turned off motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -108,95 +110,6 @@ a:focus-visible, summary:focus-visible {
 
 /* Leave a little space above a section's heading after jumping to it */
 .work-section { scroll-margin-top: 1.5rem; }
-
-/* ================================================================
-   HOME PAGE: CAREER ARC
-   A line with one stop per role. Across on wide screens,
-   top to bottom on phones.
-   ================================================================ */
-.arc {
-  list-style: none;
-  margin: 2.5rem 0 0;
-  padding: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1rem;
-}
-
-/* The line itself */
-.arc::before {
-  content: "";
-  position: absolute;
-  top: 0.45rem;
-  left: 0.45rem;
-  /* stop the line at the last dot: one column (minus its share of the gaps) from the right */
-  right: calc((100% - 4rem) / 5 - 0.45rem);
-  height: 2px;
-  background: var(--teal);
-  transform-origin: left center;
-  animation: draw-line 1.2s ease-out 0.2s both;  /* the one animation on the site */
-}
-
-.arc li {
-  position: relative;
-  padding-top: 1.6rem;
-  font-size: 0.85rem;
-  line-height: 1.4;
-}
-
-/* The dot for each stop */
-.arc li::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 2px solid var(--teal);
-  z-index: 1;   /* keeps the dot above the line */
-}
-.arc li.now::before { background: var(--teal); }  /* filled dot = today */
-
-.arc .year { display: block; font-weight: 600; font-size: 0.95rem; }
-.arc .title { display: block; }
-.arc .place { display: block; color: var(--muted); }
-
-@keyframes draw-line {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-@keyframes draw-line-down {
-  from { transform: scaleY(0); }
-  to   { transform: scaleY(1); }
-}
-
-/* Phones: stack the stops and run the line down the left side */
-@media (max-width: 640px) {
-  .arc { grid-template-columns: 1fr; gap: 1.1rem; }
-  .arc::before {
-    top: 0.45rem; bottom: 0.45rem; left: 0.4rem; right: auto;
-    width: 2px; height: auto;
-    transform-origin: top center;
-    animation-name: draw-line-down;
-  }
-  .arc li { padding: 0 0 0 1.9rem; }
-  /* hide the bit of line that would run past the last dot */
-  .arc li.now::after {
-    content: "";
-    position: absolute;
-    left: 0; top: 0.9rem; bottom: -0.5rem;
-    width: 0.9rem;
-    background: var(--paper);
-  }
-}
-
-/* People who turn off motion in their settings get no animation */
-@media (prefers-reduced-motion: reduce) {
-  .arc::before { animation: none; }
-}
 
 /* ================================================================
    HOME PAGE: ABOUT (bio, target roles, skills)
@@ -297,6 +210,9 @@ a:focus-visible, summary:focus-visible {
 
 .links { margin: 0.85rem 0 0; font-size: 0.9rem; color: var(--muted); }
 .links a { margin-right: 1.25rem; }
+
+/* "Team:" line under a card: credits teammates without crowding "My role" */
+.credit { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--muted); }
 
 .disclosure { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--muted); font-style: italic; }
 
