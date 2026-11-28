@@ -33,15 +33,15 @@
        ============================================================ -->
   <header class="report-head">
     <h1>Does community health predict where people move?</h1>
-    <p class="when">University of Michigan, Master of Applied Data Science. Team of 3.</p>
-    <p class="lede">We pulled U.S. Census migration data, cleaned and merged it with three county health datasets, and tested whether people move toward healthier places and away from unhealthy ones. Overall health barely explained migration. But the least healthy counties lost the most residents, and the data hinted at a poverty trap: in the hardest-hit places, worse conditions came with fewer people leaving. This page walks through the whole project.</p>
+    <p class="when">Jan–Feb 2026. University of Michigan, Master of Applied Data Science. Team of 3.</p>
+    <p class="lede">This was an exploratory data analysis (EDA) project: the goal was to collect, clean, and combine the data, explore it, and test relationships with statistics. Building a machine learning model was not part of the assignment. We pulled U.S. Census migration data, cleaned and merged it with three county health datasets, and tested whether people move toward healthier places and away from unhealthy ones. Overall health barely explained migration. But the least healthy counties lost the most residents, and the data hinted at a poverty trap: in the hardest-hit places, worse conditions came with fewer people leaving.</p>
     <ul class="tags">
       <li><b>3,080</b>counties</li>
       <li><b>480K+</b>migration records</li>
       <li><b>74</b>county health measures</li>
     </ul>
     <ul class="skills" aria-label="Skills and tools">
-      <li>Python</li><li>pandas</li><li>Census API</li><li>Data cleaning</li><li>Data merging</li><li>seaborn</li><li>Choropleth maps</li><li>Correlation (Pearson, Spearman)</li><li>ANOVA</li><li>LassoCV</li><li>OLS regression</li><li>Deepnote</li>
+      <li>Exploratory data analysis (EDA)</li><li>Python</li><li>pandas</li><li>Census API</li><li>Data cleaning</li><li>Data merging</li><li>seaborn</li><li>Choropleth maps</li><li>Correlation (Pearson, Spearman)</li><li>ANOVA</li><li>LassoCV</li><li>OLS regression</li><li>Deepnote</li>
     </ul>
     <p class="links"><a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
   </header>
@@ -49,29 +49,11 @@
   <main class="report">
 
     <!-- ============================================================
-         SECTION: PROJECT STEPS AND MY ROLE
+         SECTION: MY ROLE
          ============================================================ -->
     <section>
-      <h2>The project, step by step</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Step</th><th>What happened</th><th>Led by</th></tr></thead>
-          <tbody>
-            <tr><td>1. Question</td><td>Defined why we cared: the reasons behind people's moves</td><td>Shay</td></tr>
-            <tr><td>2. Data</td><td>Census migration flows, County Health Rankings, and county health measures</td><td>Freya, Shay, Ransom (one dataset each)</td></tr>
-            <tr><td>3. Cleaning</td><td>Cleaned and explored each dataset</td><td>Freya, Shay, Ransom (one dataset each)</td></tr>
-            <tr><td>4. Merging</td><td>Joined the datasets by county</td><td>All three</td></tr>
-            <tr><td>5. Exploring</td><td>Distributions of the health scores</td><td>Shay</td></tr>
-            <tr><td>6. Maps</td><td>Where migration and health happen</td><td>Ransom</td></tr>
-            <tr><td>7. Correlation and health groups</td><td>Is health linked to migration, and where?</td><td>Shay</td></tr>
-            <tr><td>8. Regression</td><td>Which health measures drive moving in and out</td><td>Freya</td></tr>
-            <tr><td>9. Report</td><td>Report design and chart formatting</td><td>Shay</td></tr>
-          </tbody>
-        </table>
-      </div>
       <div class="role-box">
-        <p><strong>My role:</strong> I led problem formulation. I collected, cleaned, and explored the County Health Rankings data, including what its score distributions meant. I merged datasets, ran the correlation analysis, and split counties into health groups to compare migration within each. I also set the report's design and formatted the charts.</p>
-        <p>Freya Van de Motter collected and cleaned the Census migration data, set up our shared coding environment and its standards, and led the regression modeling. Ransom MacLeith found the County Health Rankings data, researched past studies, cleaned the county health measures, and built the maps. We met every week and each wrote a fair share of the report.</p>
+        <p><strong>My role:</strong> I framed the research question: why people choose to move. I collected, cleaned, and explored the County Health Rankings data, including what its score distributions mean, and built a shared functions.py module that standardized data loading and cleaning across the team. I then led the statistical analysis: Pearson and Spearman correlation with R-squared, ANOVA across health deciles, and box plots that control for county size.</p>
       </div>
     </section>
 
@@ -109,6 +91,7 @@
     <section>
       <h2>3. Cleaning and merging</h2>
       <p>Each of us cleaned one dataset, then we joined them on each county's 5-digit FIPS code (a standard county ID).</p>
+      <p>To keep everyone consistent, I built a shared functions.py module with standard functions for loading and cleaning data, so all three of us prepared our datasets the same way.</p>
       <h3>County Health Rankings (mine)</h3>
       <ul>
         <li>Dropped 51 state header rows and 70 rows missing scores.</li>
@@ -234,16 +217,15 @@
     </section>
 
     <!-- ============================================================
-         SECTION: 9. LIMITS AND TEAMWORK
+         SECTION: 9. LIMITS
          ============================================================ -->
     <section>
-      <h2>9. Limits and how we worked</h2>
+      <h2>9. Limits</h2>
       <ul>
         <li>This is cross-sectional data, a single snapshot, so it shows patterns, not causes.</li>
         <li>Migration decisions depend on jobs, family, cost, and much more. Health is only one piece.</li>
         <li>The Census leaves out county pairs with no reported moves.</li>
       </ul>
-      <p>We met every week and worked in shared Deepnote notebooks with separate development and main versions, which kept our work reproducible. Next time, we'd use GitHub from the start for safer version control and storing in-between results.</p>
     </section>
 
   </main>

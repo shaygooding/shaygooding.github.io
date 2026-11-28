@@ -48,7 +48,7 @@
 
   <!-- All colors, fonts, and layout rules -->
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="css/site.css?v=6">
+  <link rel="stylesheet" href="css/site.css?v=10">
 </head>
 
 <body>
@@ -60,6 +60,18 @@
   <header class="intro">
     <h1>Shay Gooding</h1>
     <p class="positioning">I use data to understand how people and operations work, turning complex patterns into clear, actionable decisions for leaders.</p>
+    <!-- Career in brief, right under the headline -->
+    <p class="subline">Nine years leading strategy, analytics, and workflow modernization across a 12&#8209;year career in complex, large-scale operations. Finishing a Master of Applied Data Science at the University of Michigan (December 2026) and building with AI.</p>
+
+    <!-- About: most recent work, target roles, and skills -->
+    <div class="about">
+      <p>Most recently, I worked in a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC), where I built a workforce analytics program for 1,000+ employees, led a Jira/Confluence digital transformation that replaced 15 manual trackers, and advised executive leadership on strategic planning.</p>
+      <p>Targeting Strategy &amp; Operations, Chief of Staff, AI Program Manager, Product Data Science, and People Analytics roles (Remote or Houston, TX).</p>
+      <dl class="facts">
+        <dt>Skills</dt>
+        <dd>Strategic planning, Balanced Scorecard, program management, Agile, Jira, Python, SQL, Power BI, Tableau, scikit-learn, LLMs and AI agents, NLP, experiment design, survey design</dd>
+      </dl>
+    </div>
 
     <ul class="contact">
       <li>Houston, TX</li>
@@ -77,32 +89,6 @@
   </header>
 
   <main>
-
-    <!-- ============================================================
-         SECTION: ABOUT
-         ============================================================ -->
-    <section class="about" aria-label="About">
-      <p>
-        9 years leading strategy, analytics, and workflow modernization across a 12-year
-        career in complex, large-scale operations. Finishing a Master of Applied Data Science
-        at the University of Michigan (December 2026) and building with AI.
-      </p>
-      <p>
-        Most recently, I worked in a 3,000-person, $1.6B U.S. Navy ship maintenance
-        organization (SWRMC), where I built a workforce analytics program for 1,000+
-        employees, led a Jira/Confluence digital transformation that replaced 15 manual
-        trackers, and advised executive leadership on strategic planning.
-      </p>
-      <p>
-        Targeting Strategy &amp; Operations, Chief of Staff, AI Program Manager, Product Data
-        Science, and People Analytics roles (Remote or Houston, TX).
-      </p>
-
-      <dl class="facts">
-        <dt>Skills</dt>
-        <dd>Strategic planning, Balanced Scorecard, program management, Agile, Jira, Python, SQL, Power BI, Tableau, scikit-learn, LLMs and AI agents, NLP, experiment design, survey design</dd>
-      </dl>
-    </section>
 
 
     <!-- ============================================================
@@ -123,7 +109,7 @@
                <li><b>NUMBER</b>short label</li>
              </ul>
              <ul class="skills" aria-label="Skills and tools"><li>Tool or method</li></ul>
-             <p class="links"><a href="work/PAGE.html">Write-up</a> <a href="URL">Code</a></p>
+             <p class="links"><a href="URL">Code on GitHub</a></p>
              <p class="credit">Team: who else did what.</p>
            </div>
          </article>
@@ -134,14 +120,15 @@
 
       <!-- CARD: Workforce analytics program and retention study (SWRMC) -->
       <article class="work">
-        <img class="thumb" src="images/workforce-quadrant.svg" alt="Sample diagram: an importance-performance grid with made-up points" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/workforce-quadrant.svg" alt="Sample diagram: an importance-performance grid with made-up points" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-1">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>What keeps employees engaged, and why they stay</h3>
           <p class="when">2017–2025 · Enterprise People Analytics (3,000-person organization)</p>
           <p class="desc">Built a workforce analytics program for 1,000+ employees across 7 divisions, later expanding into a Navy officer retention study and the organization's Stay Project.</p>
-          <p class="detail"><strong>My role:</strong> Designed and launched the program end to end (survey design, statistical modeling, reporting), then led a team to run and scale it across years two and three, briefing senior leaders and audiences of 700+.</p>
-          <p class="detail"><strong>Methods:</strong> Segmentation, correlation, multiple linear regression, importance-performance mapping, and thematic text analysis, with reporting in Tableau and Power BI.</p>
-          <p class="detail"><strong>Result:</strong> Employee satisfaction rose 10% in year one, eNPS (employee Net Promoter Score) increased 16 points over 3 years, and two additional departments adopted the model.</p>
           <ul class="tags">
             <li><b>+16</b>eNPS over 3 years</li>
             <li><b>1,000+</b>employees</li>
@@ -155,21 +142,28 @@
             <li>Tableau</li>
             <li>Power BI</li>
           </ul>
-          <!-- STATUS: update or remove when the dashboards are published -->
-          <p class="status"><strong>In progress:</strong> Rebuilding synthetic Tableau and Power BI versions using modeled data that preserves the statistical patterns without exposing sensitive organizational records.</p>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-1">
+            <p class="detail"><strong>My role:</strong> Designed and launched the program end to end (survey design, statistical modeling, reporting), then led a team to run and scale it across years two and three, briefing senior leaders and audiences of 700+.</p>
+            <p class="detail"><strong>Methods:</strong> Segmentation, correlation, multiple linear regression, importance-performance mapping, and thematic text analysis, with reporting in Tableau and Power BI.</p>
+            <p class="detail"><strong>Result:</strong> Employee satisfaction rose 10% in year one, eNPS (employee Net Promoter Score) increased 16 points over 3 years, and two additional departments adopted the model.</p>
+            <!-- STATUS: update or remove when the dashboards are published -->
+            <p class="status"><strong>In progress:</strong> Rebuilding synthetic Tableau and Power BI versions using modeled data that preserves the statistical patterns without exposing sensitive organizational records.</p>
+          </div>
         </div>
       </article>
 
       <!-- CARD: Capstone -->
       <article class="work">
-        <img class="thumb" src="images/capstone-roc.svg" alt="Sample diagram: two ROC curves above a chance line" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/capstone-roc.svg" alt="Sample diagram: two ROC curves above a chance line" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-2">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>What drives views for kids' YouTube videos</h3>
-          <p class="when">Fall 2026 · University of Michigan Capstone (Team of 4)</p>
+          <p class="when">Oct–Dec 2026 · University of Michigan Capstone (Team of 4)</p>
           <p class="desc">Analyzed 2,020 Cocomelon and Nick Jr. videos to identify what predicts high viewership for children's content strategy.</p>
-          <p class="detail"><strong>My role:</strong> Lead Analyst. Owned predictive modeling, validation design, and robustness testing.</p>
-          <p class="detail"><strong>Methods:</strong> Per-channel logistic regression in Python (scikit-learn) with video-age controls, 95% bootstrap confidence intervals, temporal holdout validation, and ablation/robustness checks.</p>
-          <p class="detail"><strong>Result:</strong> Trained on historical uploads, Nick Jr.'s patterns predicted performance on its newest releases (ROC AUC 0.77), while Cocomelon's performed at chance (0.50).</p>
           <ul class="tags">
             <li><b>0.77</b>ROC AUC on new uploads</li>
             <li><b>2,020</b>videos</li>
@@ -182,23 +176,31 @@
             <li>Bootstrap confidence intervals</li>
             <li>Time-based validation</li>
           </ul>
-          <!-- LINKS: add the write-up page and repo here when ready -->
-          <p class="links">In progress</p>
-          <!-- CREDIT: teammates' parts of the project -->
-          <p class="credit">Team: teammates led data cleaning, topic modeling (BERTopic), competitive analysis, and the Streamlit app.</p>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-2">
+            <p class="detail"><strong>My role:</strong> Lead Analyst. Owned predictive modeling, validation design, and robustness testing.</p>
+            <p class="detail"><strong>Methods:</strong> Per-channel logistic regression in Python (scikit-learn) with video-age controls, 95% bootstrap confidence intervals, temporal holdout validation, and ablation/robustness checks.</p>
+            <p class="detail"><strong>Result:</strong> Trained on historical uploads, Nick Jr.'s patterns predicted performance on its newest releases (ROC AUC 0.77), while Cocomelon's performed at chance (0.50).</p>
+            <!-- LINKS: add the write-up page and repo here when ready -->
+            <p class="links">In progress</p>
+            <!-- CREDIT: teammates' parts of the project -->
+            <p class="credit">Team: teammates led data cleaning, topic modeling (BERTopic), competitive analysis, and the Streamlit app.</p>
+          </div>
         </div>
       </article>
 
       <!-- CARD: Narrative shift study -->
       <article class="work">
-        <img class="thumb" src="images/thumb-narrative-shift.png" alt="Part of a heatmap of weekly narrative shift scores by issue" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <!-- Picture links to the same write-up as the title -->
+          <a class="thumb-link" href="work/narrative-shift.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="images/thumb-narrative-shift.png" alt="Part of a heatmap of weekly narrative shift scores by issue" width="160" height="120"></a>
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-3">Show details</button>
+        </div>
+        <div class="work-main">
           <h3><a href="work/narrative-shift.html">Detecting narrative shifts on X in the 2024 U.S. election</a></h3>
           <p class="when">Aug–Oct 2026 · University of Michigan (Team of 3)</p>
           <p class="desc">Tested whether machine learning models can detect week-over-week shifts in how political issues are framed on X.</p>
-          <p class="detail"><strong>My role:</strong> Proposed the project, designed the research methodology, selected PR-AUC as the evaluation metric, and led supervised modeling and LLM labeling validation.</p>
-          <p class="detail"><strong>Methods:</strong> Analyzed 465,146 posts across 5 issues and 31 weeks. Built a Claude Sonnet labeling pipeline with 3-run majority voting and blind human verification; evaluated logistic regression, gradient-boosted trees, and SVM across 5 time-series folds.</p>
-          <p class="detail"><strong>Result:</strong> Gradient-boosted trees reached 0.38 mean PR-AUC (vs. 0.18 chance), but no model was significantly better than chance.</p>
           <ul class="tags">
             <li><b>0.38</b>PR-AUC vs. 0.18 chance</li>
             <li><b>465K</b>posts</li>
@@ -212,22 +214,30 @@
             <li>PR-AUC</li>
             <li>Time-series cross-validation</li>
           </ul>
-          <!-- LINKS: -->
-          <p class="links"><a href="work/narrative-shift.html">Write-up</a> <a href="https://github.com/kimjesse/Detecting-Narrative-Reframing-on-X-in-the-2024-U.S.-Election">Code on GitHub</a></p>
-          <!-- CREDIT: teammates' parts of the project -->
-          <p class="credit">Team: Jesse Kim led data processing. Tanisha-Kelly Garrett led the unsupervised analysis.</p>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-3">
+            <p class="detail"><strong>My role:</strong> Proposed the project, designed the research methodology, selected PR-AUC as the evaluation metric, and led supervised modeling and LLM labeling validation.</p>
+            <p class="detail"><strong>Methods:</strong> Analyzed 465,146 posts across 5 issues and 31 weeks. Built a Claude Sonnet labeling pipeline with 3-run majority voting and blind human verification; evaluated logistic regression, gradient-boosted trees, and SVM across 5 time-series folds.</p>
+            <p class="detail"><strong>Result:</strong> Gradient-boosted trees reached 0.38 mean PR-AUC (vs. 0.18 chance), but no model was significantly better than chance.</p>
+            <!-- LINKS: -->
+            <p class="links"><a href="https://github.com/kimjesse/Detecting-Narrative-Reframing-on-X-in-the-2024-U.S.-Election">Code on GitHub</a></p>
+            <!-- CREDIT: teammates' parts of the project -->
+            <p class="credit">Team: Jesse Kim led data processing. Tanisha-Kelly Garrett led the unsupervised analysis.</p>
+          </div>
         </div>
       </article>
 
       <!-- CARD: Agentic Analytics Workbench -->
       <article class="work">
-        <img class="thumb" src="images/workbench-agents.svg" alt="Sample diagram: specialist agents passing work through a human approval gate" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/workbench-agents.svg" alt="Sample diagram: specialist agents passing work through a human approval gate" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-4">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>Agentic Analytics Workbench</h3>
-          <p class="when">Oct 2026–Present · Personal Project</p>
+          <p class="when">Nov 2026–Present · Personal Project</p>
           <p class="desc">A multi-agent AI analytics workflow where specialist agents execute analytical steps with built-in human approval gates.</p>
-          <p class="detail"><strong>My role:</strong> Solo creator. Defined the system architecture, agent workflows, and governance rules.</p>
-          <p class="detail"><strong>Methods:</strong> Built in Claude Code with 10 specialist agents (data quality, statistics, modeling, reporting) grounded in a semantic model of trusted metric definitions and Git/GitHub version control.</p>
           <ul class="tags">
             <li><b>10</b>specialist agents</li>
             <li><b>Human-in-the-loop</b>approval gates</li>
@@ -240,27 +250,35 @@
             <li>Semantic model</li>
             <li>Git/GitHub</li>
           </ul>
-          <!-- LINKS: add the repo here when ready -->
-          <p class="links">Write-up coming</p>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-4">
+            <p class="detail"><strong>My role:</strong> Solo creator. Defined the system architecture, agent workflows, and governance rules.</p>
+            <p class="detail"><strong>Methods:</strong> Built in Claude Code with 10 specialist agents (data quality, statistics, modeling, reporting) grounded in a semantic model of trusted metric definitions and Git/GitHub version control.</p>
+            <!-- LINKS: add the repo here when ready -->
+            <p class="links">Write-up coming</p>
+          </div>
         </div>
       </article>
 
       <!-- CARD: Community health and migration (MADS Milestone I) -->
       <article class="work">
-        <img class="thumb" src="images/thumb-health-migration.jpg" alt="Box plots of net migration by health decile for major metro counties" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <!-- Picture links to the same write-up as the title -->
+          <a class="thumb-link" href="work/health-and-migration.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="images/thumb-health-migration.jpg" alt="Box plots of net migration by health decile for major metro counties" width="160" height="120"></a>
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-5">Show details</button>
+        </div>
+        <div class="work-main">
           <h3><a href="work/health-and-migration.html">Does community health predict where people move?</a></h3>
-          <p class="when">2026 · University of Michigan (Team of 3)</p>
-          <p class="desc">Investigated whether county-level health conditions explain domestic migration patterns across the U.S.</p>
-          <p class="detail"><strong>My role:</strong> Framed the research question, cleaned and merged County Health Rankings with Census migration data, ran correlation and group-comparison analyses, and designed the final report.</p>
-          <p class="detail"><strong>Methods:</strong> Joined 480,000+ Census migration records across 3,080 counties; applied Pearson/Spearman correlations, ANOVA across health deciles, and LassoCV/OLS regression in Python (pandas).</p>
-          <p class="detail"><strong>Result:</strong> Overall health explained just 0.2% of migration variance, though the least healthy counties saw the steepest population losses, with some signs of a poverty trap that keeps people from leaving.</p>
+          <p class="when">Jan–Feb 2026 · University of Michigan, EDA project (Team of 3)</p>
+          <p class="desc">An exploratory data analysis (EDA) of whether county-level health conditions explain migration patterns across the U.S.</p>
           <ul class="tags">
             <li><b>3,080</b>counties</li>
             <li><b>480K+</b>migration records</li>
           </ul>
           <!-- SKILLS: tools and methods used on this project -->
           <ul class="skills" aria-label="Skills and tools">
+            <li>Exploratory data analysis (EDA)</li>
             <li>Python</li>
             <li>pandas</li>
             <li>Census API</li>
@@ -268,10 +286,14 @@
             <li>ANOVA</li>
             <li>Regression</li>
           </ul>
-          <!-- LINKS: -->
-          <p class="links"><a href="work/health-and-migration.html">Write-up</a> <a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
-          <!-- CREDIT: teammates' parts of the project -->
-          <p class="credit">Team: Freya Van de Motter led the Census migration data and the regression modeling. Ransom MacLeith led the county health metrics data and the maps.</p>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-5">
+            <p class="detail"><strong>My role:</strong> Framed the research question. Collected, cleaned, and explored the County Health Rankings data, and built a shared functions.py module that standardized data loading and cleaning for the team. Led the statistical analysis: Pearson and Spearman correlation with R-squared, ANOVA across health deciles, and box plots controlling for county size.</p>
+            <p class="detail"><strong>Methods:</strong> Joined 480,000+ Census migration records across 3,080 counties; applied Pearson/Spearman correlations, ANOVA across health deciles, and LassoCV/OLS regression in Python (pandas).</p>
+            <p class="detail"><strong>Result:</strong> Overall health explained just 0.2% of migration variance, though the least healthy counties saw the steepest population losses, with some signs of a poverty trap that keeps people from leaving.</p>
+            <!-- LINKS: -->
+            <p class="links"><a href="https://github.com/freyavdm/health-and-migration">Code on GitHub</a></p>
+          </div>
         </div>
       </article>
     </section>
@@ -303,20 +325,15 @@
 
       <!-- CASE STUDY: Digital transformation -->
       <article class="work">
-        <img class="thumb" src="images/digital-transformation.svg" alt="Sample diagram: fifteen separate trackers merging into one platform" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/digital-transformation.svg" alt="Sample diagram: fifteen separate trackers merging into one platform" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-6">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>One platform instead of 15 trackers</h3>
           <p class="when">2020–2022 · Program Management Office (PMO)</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>A major operational program relied on legacy systems and 15 disconnected manual trackers, leaving executives waiting on daily manual status reports.</dd>
-            <dt>What I did</dt>
-            <dd>Led the digital transformation and Agile development team that migrated workflows onto a unified Jira/Confluence platform. Built automated ETL pipelines with data quality checks and tracked user adoption funnels.</dd>
-            <dt>Result</dt>
-            <dd>Consolidated 70 users onto one platform and gave executives real-time operational visibility in place of daily manual reporting.</dd>
-            <dt>My role</dt>
-            <dd>Product Analytics &amp; Program Lead</dd>
-          </dl>
+          <p class="desc"><strong>Problem:</strong> A major operational program relied on legacy systems and 15 disconnected manual trackers, leaving executives waiting on daily manual status reports.</p>
           <ul class="tags">
             <li><b>15</b>manual trackers replaced</li>
             <li><b>70</b>active users</li>
@@ -331,25 +348,26 @@
             <li>JavaScript</li>
             <li>VBA</li>
           </ul>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-6">
+            <p class="detail"><strong>My role:</strong> Product Analytics &amp; Program Lead</p>
+            <p class="detail"><strong>What I did:</strong> Led the digital transformation and Agile development team that migrated workflows onto a unified Jira/Confluence platform. Built automated ETL pipelines with data quality checks and tracked user adoption funnels.</p>
+            <p class="detail"><strong>Result:</strong> Consolidated 70 users onto one platform and gave executives real-time operational visibility in place of daily manual reporting.</p>
+          </div>
         </div>
       </article>
 
       <!-- CASE STUDY: Innovation program -->
       <article class="work">
-        <img class="thumb" src="images/innovation-funnel.svg" alt="Sample diagram: many ideas narrowing to implemented ideas" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/innovation-funnel.svg" alt="Sample diagram: many ideas narrowing to implemented ideas" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-7">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>An innovation program people actually used</h3>
           <p class="when">2017–2020 · Production Operations (1,000+ employees)</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>Frontline staff spotted operational bottlenecks, but had no structured channel to escalate and implement fixes above their level.</dd>
-            <dt>What I did</dt>
-            <dd>Designed and launched an organization-wide employee innovation program, adapting a proven private-sector program with its creator, and trained 1,000+ staff in Lean process improvement and strategy over two years.</dd>
-            <dt>Result</dt>
-            <dd>Achieved a 75% implementation rate with 700+ frontline improvements implemented. The program later spread to other parts of the Navy.</dd>
-            <dt>My role</dt>
-            <dd>Program Creator &amp; Lead</dd>
-          </dl>
+          <p class="desc"><strong>Problem:</strong> Frontline staff spotted operational bottlenecks, but had no structured channel to escalate and implement fixes above their level.</p>
           <ul class="tags">
             <li><b>700+</b>ideas implemented</li>
             <li><b>75%</b>implementation rate</li>
@@ -361,25 +379,26 @@
             <li>Training</li>
             <li>Change management</li>
           </ul>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-7">
+            <p class="detail"><strong>My role:</strong> Program Creator &amp; Lead</p>
+            <p class="detail"><strong>What I did:</strong> Designed and launched an organization-wide employee innovation program, adapting a proven private-sector program with its creator, and trained 1,000+ staff in Lean process improvement and strategy over two years.</p>
+            <p class="detail"><strong>Result:</strong> Achieved a 75% implementation rate with 700+ frontline improvements implemented. The program later spread to other parts of the Navy.</p>
+          </div>
         </div>
       </article>
 
       <!-- CASE STUDY: Strategic plan and Balanced Scorecard -->
       <article class="work">
-        <img class="thumb" src="images/balanced-scorecard.svg" alt="Sample diagram: a blank Balanced Scorecard with four perspectives" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/balanced-scorecard.svg" alt="Sample diagram: a blank Balanced Scorecard with four perspectives" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-8">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>A strategic plan tied to measurable KPIs</h3>
           <p class="when">2017–2020 · Production Operations</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>A 1,000-person operating department needed a strategic plan aligned with enterprise goals and backed by clear performance metrics.</dd>
-            <dt>What I did</dt>
-            <dd>Authored the department's first data-driven strategic plan, facilitated leadership planning sessions, and built a Balanced Scorecard KPI framework linking leadership goals to operational metrics (later leading a similar rollout at headquarters).</dd>
-            <dt>Result</dt>
-            <dd>Adopted across all 7 of the department's divisions.</dd>
-            <dt>My role</dt>
-            <dd>Strategy &amp; People Analytics Lead</dd>
-          </dl>
+          <p class="desc"><strong>Problem:</strong> A 1,000-person operating department needed a strategic plan aligned with enterprise goals and backed by clear performance metrics.</p>
           <ul class="tags">
             <li><b>7 of 7</b>divisions adopted</li>
             <li><b>First</b>data-driven plan</li>
@@ -391,25 +410,26 @@
             <li>KPI design</li>
             <li>Facilitation</li>
           </ul>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-8">
+            <p class="detail"><strong>My role:</strong> Strategy &amp; People Analytics Lead</p>
+            <p class="detail"><strong>What I did:</strong> Authored the department's first data-driven strategic plan, facilitated leadership planning sessions, and built a Balanced Scorecard KPI framework linking leadership goals to operational metrics (later leading a similar rollout at headquarters).</p>
+            <p class="detail"><strong>Result:</strong> Adopted across all 7 of the department's divisions.</p>
+          </div>
         </div>
       </article>
 
       <!-- CASE STUDY: Ship Sup University -->
       <article class="work">
-        <img class="thumb" src="images/ship-sup-university.svg" alt="Sample diagram: a stepped training path" width="160" height="120">
-        <div>
+        <!-- Left column: picture, then the details button -->
+        <div class="work-side">
+          <img class="thumb" src="images/ship-sup-university.svg" alt="Sample diagram: a stepped training path" width="160" height="120">
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-9">Show details</button>
+        </div>
+        <div class="work-main">
           <h3>Standardized onboarding for complex operations</h3>
           <p class="when">2013–2017 · Ship Maintenance Operations (later named Ship Sup University)</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>New project leads learned through informal checklists and inconsistent tribal knowledge, with each senior expert teaching a different way to solve the same complex problems.</dd>
-            <dt>What I did</dt>
-            <dd>Convened top technical experts and supervisors to codify standard operating best practices, built a structured curriculum, and led cohort training sessions.</dd>
-            <dt>Result</dt>
-            <dd>Trained 45 project leads on one standardized methodology. The program became permanent institutional training (Ship Sup University), and I was named Ship Superintendent of the Year two years running.</dd>
-            <dt>My role</dt>
-            <dd>Program Creator &amp; Lead (Production Controller / Ship Superintendent)</dd>
-          </dl>
+          <p class="desc"><strong>Problem:</strong> New project leads learned through informal checklists and inconsistent tribal knowledge, with each senior expert teaching a different way to solve the same complex problems.</p>
           <ul class="tags">
             <li><b>45</b>project leads trained</li>
             <li><b>1</b>standardized curriculum</li>
@@ -421,6 +441,12 @@
             <li>Stakeholder alignment</li>
             <li>Training</li>
           </ul>
+          <!-- DETAILS: opened by the "Show details" button under the picture -->
+          <div class="more-body" id="more-9">
+            <p class="detail"><strong>My role:</strong> Program Creator &amp; Lead (Production Controller / Ship Superintendent)</p>
+            <p class="detail"><strong>What I did:</strong> Convened top technical experts and supervisors to codify standard operating best practices, built a structured curriculum, and led cohort training sessions.</p>
+            <p class="detail"><strong>Result:</strong> Trained 45 project leads on one standardized methodology. The program became permanent institutional training (Ship Sup University), and I was named Ship Superintendent of the Year two years running.</p>
+          </div>
         </div>
       </article>
     </section>
@@ -437,5 +463,19 @@
   </footer>
 
 </div>
+<!-- "Show details" buttons: each one opens or closes its card's details.
+     Without this script, all details simply stay visible. -->
+<script>
+  document.querySelectorAll('.more-btn').forEach(function (button) {
+    var region = document.getElementById(button.getAttribute('aria-controls'));
+    region.hidden = true;                       // start closed
+    button.addEventListener('click', function () {
+      var opening = region.hidden;
+      region.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      button.textContent = opening ? 'Hide details' : 'Show details';
+    });
+  });
+</script>
 </body>
 </html>
