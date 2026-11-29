@@ -11,8 +11,8 @@
   - Change text: search for "SECTION:" to find each part of the
     page, edit the words between the tags, save, and upload.
   - Add a Data & AI project: search for "DATA PROJECT TEMPLATE".
-  - Add a Strategy & Programs case study: search for
-    "CASE STUDY TEMPLATE".
+  - Add a Strategy & Programs entry: search for
+    "PROGRAM TEMPLATE".
   - Add a link to a card: search for "LINKS:" inside that card.
   - Credit teammates: use the small "Team:" line (search "CREDIT:"),
     and keep "My role" to what I owned.
@@ -48,7 +48,7 @@
 
   <!-- All colors, fonts, and layout rules -->
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="css/site.css?v=10">
+  <link rel="stylesheet" href="css/site.css?v=11">
 </head>
 
 <body>
@@ -301,152 +301,108 @@
     <!-- ============================================================
          SECTION: STRATEGY & PROGRAMS
 
-         CASE STUDY TEMPLATE: copy from <article> to </article>.
+         These are programs I led, so they use a simpler format than
+         the Data & AI cards: no "Show details" button and no skill
+         chips. Each one is a short story plus result tags.
+
+         PROGRAM TEMPLATE: copy from <article> to </article>.
          Diagrams must be made up. Never real Navy documents.
 
-         <article class="work">
-           <img class="thumb" src="images/FILE.svg" alt="Sample diagram: WHAT IT SHOWS" width="160" height="120">
-           <div>
-             <h3>Case study title</h3>
-             <p class="when">Years. Where.</p>
-             <dl>
-               <dt>Problem</dt><dd>...</dd>
-               <dt>What I did</dt><dd>...</dd>
-               <dt>Result</dt><dd>...</dd>
-               <dt>My role</dt><dd>...</dd>
-             </dl>
+         <article class="work program">
+           <div class="work-side">
+             <img class="thumb" src="images/FILE.svg" alt="Sample diagram: WHAT IT SHOWS" width="160" height="120">
+           </div>
+           <div class="work-main">
+             <h3>Program name</h3>
+             <p class="when">My title · Where · Years</p>
+             <p class="story">Why it started, what I did, and how it ended, in a few sentences.</p>
              <ul class="tags"><li><b>NUMBER</b>short label</li></ul>
            </div>
          </article>
          ============================================================ -->
     <section class="work-section" id="strategy">
       <h2>Enterprise Strategy, Transformation &amp; Operations</h2>
-      <p class="section-note">Case studies from a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC). Diagrams are generic illustrations, not real documents.</p>
+      <p class="section-note">Programs I led at a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC). Diagrams are generic illustrations, not real documents.</p>
 
-      <!-- CASE STUDY: Digital transformation -->
-      <article class="work">
-        <!-- Left column: picture, then the details button -->
+      <!-- PROGRAM: Digital transformation -->
+      <article class="work program">
         <div class="work-side">
           <img class="thumb" src="images/digital-transformation.svg" alt="Sample diagram: fifteen separate trackers merging into one platform" width="160" height="120">
-          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-6">Show details</button>
         </div>
         <div class="work-main">
-          <h3>One platform instead of 15 trackers</h3>
-          <p class="when">2020–2022 · Program Management Office (PMO)</p>
-          <p class="desc"><strong>Problem:</strong> A major operational program relied on legacy systems and 15 disconnected manual trackers, leaving executives waiting on daily manual status reports.</p>
+          <h3>Digital transformation program</h3>
+          <p class="when">Product Analytics Lead · Waterfront Operations PMO · 2020–2022</p>
+          <p class="story">I was a team lead in a digital transformation program, building the first phase of a move to a new system for automated maintenance tracking and reporting. Under the legacy system, hundreds of people had their own ways of tracking large, complex maintenance work, mostly in Excel, and built their own reports every week. My team built the new Jira/Confluence platform in Agile sprints, including a project that replaced 15 known manual trackers, and tested it with 70 maintenance experts running real-time maintenance. I automated the data pipelines and executive reporting so leaders saw real-time status instead of daily manual reports, tracked how users adopted the platform, and worked on improving the program's contracting processes.</p>
           <ul class="tags">
-            <li><b>15</b>manual trackers replaced</li>
-            <li><b>70</b>active users</li>
+            <li><b>70</b>maintenance experts in first-phase testing</li>
+            <li><b>15</b>known manual trackers replaced</li>
           </ul>
-          <!-- SKILLS: tools and methods used on this project -->
-          <ul class="skills" aria-label="Skills and tools">
-            <li>Jira</li>
-            <li>Confluence</li>
-            <li>Agile</li>
-            <li>Product analytics</li>
-            <li>ETL pipelines</li>
-            <li>JavaScript</li>
-            <li>VBA</li>
-          </ul>
-          <!-- DETAILS: opened by the "Show details" button under the picture -->
-          <div class="more-body" id="more-6">
-            <p class="detail"><strong>My role:</strong> Product Analytics &amp; Program Lead</p>
-            <p class="detail"><strong>What I did:</strong> Led the digital transformation and Agile development team that migrated workflows onto a unified Jira/Confluence platform. Built automated ETL pipelines with data quality checks and tracked user adoption funnels.</p>
-            <p class="detail"><strong>Result:</strong> Consolidated 70 users onto one platform and gave executives real-time operational visibility in place of daily manual reporting.</p>
-          </div>
         </div>
       </article>
 
-      <!-- CASE STUDY: Innovation program -->
-      <article class="work">
-        <!-- Left column: picture, then the details button -->
+      <!-- PROGRAM: Automated Resource Management Tool (separate effort, same role) -->
+      <article class="work program">
         <div class="work-side">
-          <img class="thumb" src="images/innovation-funnel.svg" alt="Sample diagram: many ideas narrowing to implemented ideas" width="160" height="120">
-          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-7">Show details</button>
+          <img class="thumb" src="images/resource-tool.svg" alt="Sample diagram: team workload bars against a capacity line" width="160" height="120">
         </div>
         <div class="work-main">
-          <h3>An innovation program people actually used</h3>
-          <p class="when">2017–2020 · Production Operations (1,000+ employees)</p>
-          <p class="desc"><strong>Problem:</strong> Frontline staff spotted operational bottlenecks, but had no structured channel to escalate and implement fixes above their level.</p>
+          <h3>Automated Resource Management Tool</h3>
+          <p class="when">Product Analytics Lead · Waterfront Operations PMO · 2020–2022</p>
+          <p class="story">I built a tool that automated workload analysis and predictive capacity forecasting for 200+ employees, cutting the time managers needed to make decisions by 50%.</p>
+          <ul class="tags">
+            <li><b>50%</b>less time for management decisions</li>
+            <li><b>200+</b>employees forecast</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PROGRAM: Strategic plan and Balanced Scorecard -->
+      <article class="work program">
+        <div class="work-side">
+          <img class="thumb" src="images/balanced-scorecard.svg" alt="Sample diagram: a blank Balanced Scorecard with four perspectives" width="160" height="120">
+        </div>
+        <div class="work-main">
+          <h3>Department strategic plan and Balanced Scorecard</h3>
+          <p class="when">Strategy &amp; People Analytics Lead · Production Department · 2017–2020</p>
+          <p class="story">During my leadership rotation at NAVWAR headquarters, I led a team that put a Balanced Scorecard in place. When I showed that work to my department head, he asked me to build one for our department, which had no strategic plan. I wrote the department's first strategic plan, aligned to the command's plan, led the leadership planning sessions, and built a Balanced Scorecard that tied leadership goals to performance measures.</p>
+          <ul class="tags">
+            <li><b>First</b>strategic plan for the department</li>
+            <li><b>7 of 7</b>divisions adopted it</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PROGRAM: Employee innovation program -->
+      <article class="work program">
+        <div class="work-side">
+          <img class="thumb" src="images/innovation-funnel.svg" alt="Sample diagram: many ideas narrowing to implemented ideas" width="160" height="120">
+        </div>
+        <div class="work-main">
+          <h3>Employee innovation program</h3>
+          <p class="when">Program creator and lead · SWRMC · 2017–2020</p>
+          <p class="story">The program set out to cut cost, time, and waste while building engagement. Every employee could suggest ways to make their work faster, easier, or cheaper, then see their ideas acted on and recognized. I found the model in my Lean Enterprise course at San Diego State and worked with its expert for months to adapt it for SWRMC. I trained 1,000+ employees and sailors in Lean and strategy, and ran an awards program for employee ideas.</p>
           <ul class="tags">
             <li><b>700+</b>ideas implemented</li>
             <li><b>75%</b>implementation rate</li>
+            <li><b>Spread</b>to other parts of the Navy</li>
           </ul>
-          <!-- SKILLS: tools and methods used on this project -->
-          <ul class="skills" aria-label="Skills and tools">
-            <li>Program management</li>
-            <li>Process improvement (Lean)</li>
-            <li>Training</li>
-            <li>Change management</li>
-          </ul>
-          <!-- DETAILS: opened by the "Show details" button under the picture -->
-          <div class="more-body" id="more-7">
-            <p class="detail"><strong>My role:</strong> Program Creator &amp; Lead</p>
-            <p class="detail"><strong>What I did:</strong> Designed and launched an organization-wide employee innovation program, adapting a proven private-sector program with its creator, and trained 1,000+ staff in Lean process improvement and strategy over two years.</p>
-            <p class="detail"><strong>Result:</strong> Achieved a 75% implementation rate with 700+ frontline improvements implemented. The program later spread to other parts of the Navy.</p>
-          </div>
         </div>
       </article>
 
-      <!-- CASE STUDY: Strategic plan and Balanced Scorecard -->
-      <article class="work">
-        <!-- Left column: picture, then the details button -->
-        <div class="work-side">
-          <img class="thumb" src="images/balanced-scorecard.svg" alt="Sample diagram: a blank Balanced Scorecard with four perspectives" width="160" height="120">
-          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-8">Show details</button>
-        </div>
-        <div class="work-main">
-          <h3>A strategic plan tied to measurable KPIs</h3>
-          <p class="when">2017–2020 · Production Operations</p>
-          <p class="desc"><strong>Problem:</strong> A 1,000-person operating department needed a strategic plan aligned with enterprise goals and backed by clear performance metrics.</p>
-          <ul class="tags">
-            <li><b>7 of 7</b>divisions adopted</li>
-            <li><b>First</b>data-driven plan</li>
-          </ul>
-          <!-- SKILLS: tools and methods used on this project -->
-          <ul class="skills" aria-label="Skills and tools">
-            <li>Strategic planning</li>
-            <li>Balanced Scorecard</li>
-            <li>KPI design</li>
-            <li>Facilitation</li>
-          </ul>
-          <!-- DETAILS: opened by the "Show details" button under the picture -->
-          <div class="more-body" id="more-8">
-            <p class="detail"><strong>My role:</strong> Strategy &amp; People Analytics Lead</p>
-            <p class="detail"><strong>What I did:</strong> Authored the department's first data-driven strategic plan, facilitated leadership planning sessions, and built a Balanced Scorecard KPI framework linking leadership goals to operational metrics (later leading a similar rollout at headquarters).</p>
-            <p class="detail"><strong>Result:</strong> Adopted across all 7 of the department's divisions.</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- CASE STUDY: Ship Sup University -->
-      <article class="work">
-        <!-- Left column: picture, then the details button -->
+      <!-- PROGRAM: New ship superintendent training (later Ship Sup University) -->
+      <article class="work program">
         <div class="work-side">
           <img class="thumb" src="images/ship-sup-university.svg" alt="Sample diagram: a stepped training path" width="160" height="120">
-          <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-9">Show details</button>
         </div>
         <div class="work-main">
-          <h3>Standardized onboarding for complex operations</h3>
-          <p class="when">2013–2017 · Ship Maintenance Operations (later named Ship Sup University)</p>
-          <p class="desc"><strong>Problem:</strong> New project leads learned through informal checklists and inconsistent tribal knowledge, with each senior expert teaching a different way to solve the same complex problems.</p>
+          <h3>New ship superintendent training program</h3>
+          <p class="when">Program creator and lead, as Production Controller / Ship Superintendent · 2013–2017</p>
+          <p class="story">New ship superintendents followed a formal checklist of topics, but each senior expert taught the topics, and the fixes for well-known problems, differently. I got the most skilled ship superintendents, and then the supervisors, to agree on the best methods. Then I built a curriculum around our biggest lessons learned and ran the training alongside those experts. After I left, the program continued as Ship Sup University.</p>
           <ul class="tags">
-            <li><b>45</b>project leads trained</li>
-            <li><b>1</b>standardized curriculum</li>
+            <li><b>45</b>ship superintendents trained</li>
+            <li><b>1</b>shared curriculum</li>
+            <li><b>Ship Superintendent of the Year</b>2 years running</li>
           </ul>
-          <!-- SKILLS: tools and methods used on this project -->
-          <ul class="skills" aria-label="Skills and tools">
-            <li>Program management</li>
-            <li>Curriculum design</li>
-            <li>Stakeholder alignment</li>
-            <li>Training</li>
-          </ul>
-          <!-- DETAILS: opened by the "Show details" button under the picture -->
-          <div class="more-body" id="more-9">
-            <p class="detail"><strong>My role:</strong> Program Creator &amp; Lead (Production Controller / Ship Superintendent)</p>
-            <p class="detail"><strong>What I did:</strong> Convened top technical experts and supervisors to codify standard operating best practices, built a structured curriculum, and led cohort training sessions.</p>
-            <p class="detail"><strong>Result:</strong> Trained 45 project leads on one standardized methodology. The program became permanent institutional training (Ship Sup University), and I was named Ship Superintendent of the Year two years running.</p>
-          </div>
         </div>
       </article>
     </section>

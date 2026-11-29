@@ -340,3 +340,6 @@ footer p { margin: 0 0 0.5rem; }
 .intro .about p { margin: 0 0 0.9rem; }
 .intro .facts { margin: 1rem 0 0; }
 .intro .facts dd { margin-bottom: 0; }
+
+/* Programs section: a short story paragraph, no details button */
+.program .story { margin: 0 0 0.25rem; font-size: 0.98rem; }
