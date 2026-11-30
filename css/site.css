@@ -346,3 +346,6 @@ footer p { margin: 0 0 0.5rem; }
 
 /* Links that jump to a program should not land under the top edge */
 .program { scroll-margin-top: 1.5rem; }
+
+/* Programs have no picture column, so the text uses the full width */
+.work.program { grid-template-columns: 1fr; }

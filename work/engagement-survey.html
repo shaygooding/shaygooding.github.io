@@ -2,7 +2,7 @@
 <!--
   WRITE-UP PAGE: Workforce engagement survey program
   The real program ran at SWRMC (U.S. Navy). Every chart on this page
-  comes from a SAMPLE report built with synthetic (made-up) data.
+  comes from Shay's RECREATED report, built with synthetic (made-up) data.
   Real results appear only in the "Real results" section and the tags.
   Never put real survey data, names, or units on this page.
   Styles live in ../css/site.css.
@@ -12,16 +12,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Workforce engagement survey | Shay Gooding</title>
-  <meta name="description" content="How Shay Gooding built and ran a yearly employee engagement survey program for 1,000+ employees, shown with a sample report built on synthetic data.">
+  <meta name="description" content="How Shay Gooding built and ran a yearly employee engagement survey program for 1,000+ employees, shown through a recreated report built on synthetic data.">
   <meta property="og:title" content="What keeps employees engaged">
-  <meta property="og:description" content="A yearly engagement survey program for 1,000+ employees, shown with a synthetic-data sample report.">
+  <meta property="og:description" content="A yearly engagement survey program for 1,000+ employees, shown through a recreated report built on synthetic data.">
   <meta property="og:type" content="article">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=12">
+  <link rel="stylesheet" href="../css/site.css?v=13">
 </head>
 
 <body>
@@ -35,7 +35,7 @@
   <header class="report-head">
     <h1>What keeps employees engaged</h1>
     <p class="when">Led 2017–2020, advisor 2020–2024. Workforce engagement program, SWRMC (U.S. Navy).</p>
-    <p class="lede">I built a yearly employee engagement survey program for 1,000+ employees: a way to hear from everyone, find what drives engagement, and show people that leaders acted on what they said. The real survey answers are confidential, so this page shows the work through a full sample report I rebuilt with synthetic (made-up) data.</p>
+    <p class="lede">I built a yearly employee engagement survey program for 1,000+ employees: a way to hear from everyone, find what drives engagement, and show people that leaders acted on what they said. The real survey answers are confidential, so I recreated the full yearly report with synthetic (made-up) data to show the work.</p>
     <ul class="tags">
       <li><b>+26</b>eNPS over 3 years, −14 to +12 (real program)</li>
       <li><b>10%</b>higher satisfaction in year one (real program)</li>
@@ -44,7 +44,7 @@
     <ul class="skills" aria-label="Skills and tools">
       <li>Survey design</li><li>eNPS</li><li>Driver analysis</li><li>Correlation</li><li>Bootstrap intervals</li><li>Factor analysis</li><li>Cronbach's alpha</li><li>Relative importance (dominance) analysis</li><li>Thematic analysis</li><li>Data quality checks</li>
     </ul>
-    <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Full sample report (PDF, 30 pages)</a></p>
+    <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Recreated report (PDF, 30 pages)</a></p>
   </header>
 
   <main class="report">
@@ -54,7 +54,7 @@
          ============================================================ -->
     <section>
       <div class="role-box">
-        <p><strong>Why the sample uses made-up data:</strong> Employee survey answers are confidential. People answer honestly because they trust that nothing they say can be traced back to them, and that trust is what makes a survey worth running. To protect it, the sample report uses synthetic data: no real person, unit, or organization is shown. The data is built to behave like a real department survey (how answers spread across the scale, how strongly questions move together, skipped questions, and data-entry errors), so every chart, method, and finding works the way it would on real results.</p>
+        <p>This recreated sample report uses made-up data to protect sensitive information in the original report: no real person, unit, or organization is shown. The data is built to behave like a real department survey (how answers spread across the scale, how strongly questions move together, skipped questions, and data-entry errors), so every chart, method, and finding works the way it would on real results.</p>
       </div>
       <div class="role-box">
         <p><strong>My role:</strong> I designed and launched the program end to end: the survey, the statistical analysis, and the reports. I presented yearly results to audiences of 700+, then led a team to run and scale the program in years two and three. After I moved to another role, I stayed on for four years as a consultant and advisor to the people running it, and to the new teams who took it over after them.</p>
@@ -66,7 +66,8 @@
          ============================================================ -->
     <section>
       <h2>1. Why it started</h2>
-      <p>The idea came from my own time working there and from my department's strategic plan. It was a traditionally top-down military workplace. We were losing good people, often because of how they were led, and improvements were hard to make stick, sometimes because the decisions sat above our command.</p>
+      <p>I saw room to improve on the enterprise-wide climate surveys we already had. Those surveys gave one command-wide view, so managers in our department couldn't see what was happening at their own level, which made it hard for them to act on the results. The surveys were also time-consuming and frustrating for the workforce.</p>
+      <p>So I proposed three things to my department's leadership. A survey built so we could act on the results. A survey that was quick and easy for the workforce to take. And a way to find the things that drive how people feel about working here, using eNPS (explained below).</p>
       <p>We needed a better way to hear the voice of the people, to get them more engaged, and to show them we were taking action on what they told us.</p>
     </section>
 
@@ -76,7 +77,7 @@
     <section>
       <h2>2. Why eNPS</h2>
       <p>I read reports from successful employee surveys and found the Net Promoter Score (NPS), which companies use to ask customers how likely they are to recommend them. UC San Diego had adapted it for employees as an employee Net Promoter Score (eNPS), paired with an analysis of what drives satisfaction. I built our program from that model.</p>
-      <p>eNPS comes from one question: "How likely are you to recommend your business unit as a place to work to a friend?" on a 0 to 10 scale. People who answer 9 or 10 are promoters, 7 or 8 are passives, and 0 to 6 are detractors. The score is the percent of promoters minus the percent of detractors, from −100 to +100. A second question asks the same thing about the whole organization.</p>
+      <p>eNPS comes from one question: "How likely are you to recommend your business unit as a place to work to a friend?" on a 0 to 10 scale. People who answer 9 or 10 are promoters, 7 or 8 are passives, and 0 to 6 are detractors. The score is the percent of promoters minus the percent of detractors, from −100 to +100. A second question asks the same thing about the whole organization. We started asking at both levels after our first year. The first survey asked only about the command, and that confused people, because they saw the command as a whole as very different from their own department.</p>
     </section>
 
     <!-- ============================================================
@@ -107,12 +108,12 @@
     </section>
 
     <!-- ============================================================
-         SECTION: 5. WHAT THE SAMPLE REPORT SHOWS
+         SECTION: 5. WHAT THE RECREATED REPORT SHOWS
          All charts below use synthetic data.
          ============================================================ -->
     <section>
-      <h2>5. What the sample report shows</h2>
-      <p>These charts come from the 30-page sample report. All numbers are synthetic.</p>
+      <h2>5. What the recreated report shows</h2>
+      <p>These charts come from my 30-page recreation of the yearly report. All numbers are synthetic.</p>
 
       <figure>
         <img src="../images/reports/eng-enps-by-department.png" alt="Bar chart of eNPS by department with the change from last year. Most departments are positive; one is strongly negative." width="1307" height="768" loading="lazy">
@@ -163,7 +164,7 @@
       <p>In the real program, eNPS went from −14 in the first year to −1 in the second (+13 points) and +12 in the third (+26 points in all). For the first time, the department had more promoters than detractors. Employee satisfaction also rose 10% in the first year.</p>
       <p>Some change can come just from measuring something. But alongside the survey, leaders at every level acted on what people said needed to improve, and they talked openly about those actions. I presented what we were doing at all-hands events and met one on one with leadership teams to explain what their results meant and consult on the actions they could take.</p>
       <p>Two other departments adopted the program, and I ran their analytics and presented their findings.</p>
-      <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Read the full sample report (PDF, 30 pages)</a></p>
+      <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Read the full recreated report (PDF, 30 pages)</a></p>
       <!-- STATUS: replace with a link when the Tableau dashboard is published -->
       <p class="status"><strong>In progress:</strong> An interactive Tableau dashboard built on the same synthetic data.</p>
     </section>
@@ -171,7 +172,7 @@
   </main>
 
   <footer>
-    <p>The sample report uses synthetic data. No real person, unit, or organization is shown.</p>
+    <p>The recreated report uses synthetic data. No real person, unit, or organization is shown.</p>
     <p><a href="../index.html">shaygooding.com</a></p>
   </footer>
 
