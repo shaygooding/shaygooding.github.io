@@ -343,3 +343,6 @@ footer p { margin: 0 0 0.5rem; }
 
 /* Programs section: a short story paragraph, no details button */
 .program .story { margin: 0 0 0.25rem; font-size: 0.98rem; }
+
+/* Links that jump to a program should not land under the top edge */
+.program { scroll-margin-top: 1.5rem; }

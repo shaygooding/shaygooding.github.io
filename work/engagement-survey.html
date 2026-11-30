@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Workforce engagement survey program
+  The real program ran at SWRMC (U.S. Navy). Every chart on this page
+  comes from a SAMPLE report built with synthetic (made-up) data.
+  Real results appear only in the "Real results" section and the tags.
+  Never put real survey data, names, or units on this page.
+  Styles live in ../css/site.css.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workforce engagement survey | Shay Gooding</title>
+  <meta name="description" content="How Shay Gooding built and ran a yearly employee engagement survey program for 1,000+ employees, shown with a sample report built on synthetic data.">
+  <meta property="og:title" content="What keeps employees engaged">
+  <meta property="og:description" content="A yearly engagement survey program for 1,000+ employees, shown with a synthetic-data sample report.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=12">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>What keeps employees engaged</h1>
+    <p class="when">Led 2017–2020, advisor 2020–2024. Workforce engagement program, SWRMC (U.S. Navy).</p>
+    <p class="lede">I built a yearly employee engagement survey program for 1,000+ employees: a way to hear from everyone, find what drives engagement, and show people that leaders acted on what they said. The real survey answers are confidential, so this page shows the work through a full sample report I rebuilt with synthetic (made-up) data.</p>
+    <ul class="tags">
+      <li><b>+26</b>eNPS over 3 years, −14 to +12 (real program)</li>
+      <li><b>10%</b>higher satisfaction in year one (real program)</li>
+      <li><b>1,000+</b>employees</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Survey design</li><li>eNPS</li><li>Driver analysis</li><li>Correlation</li><li>Bootstrap intervals</li><li>Factor analysis</li><li>Cronbach's alpha</li><li>Relative importance (dominance) analysis</li><li>Thematic analysis</li><li>Data quality checks</li>
+    </ul>
+    <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Full sample report (PDF, 30 pages)</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: DATA DISCLOSURE
+         ============================================================ -->
+    <section>
+      <div class="role-box">
+        <p><strong>Why the sample uses made-up data:</strong> Employee survey answers are confidential. People answer honestly because they trust that nothing they say can be traced back to them, and that trust is what makes a survey worth running. To protect it, the sample report uses synthetic data: no real person, unit, or organization is shown. The data is built to behave like a real department survey (how answers spread across the scale, how strongly questions move together, skipped questions, and data-entry errors), so every chart, method, and finding works the way it would on real results.</p>
+      </div>
+      <div class="role-box">
+        <p><strong>My role:</strong> I designed and launched the program end to end: the survey, the statistical analysis, and the reports. I presented yearly results to audiences of 700+, then led a team to run and scale the program in years two and three. After I moved to another role, I stayed on for four years as a consultant and advisor to the people running it, and to the new teams who took it over after them.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 1. WHY IT STARTED
+         ============================================================ -->
+    <section>
+      <h2>1. Why it started</h2>
+      <p>The idea came from my own time working there and from my department's strategic plan. It was a traditionally top-down military workplace. We were losing good people, often because of how they were led, and improvements were hard to make stick, sometimes because the decisions sat above our command.</p>
+      <p>We needed a better way to hear the voice of the people, to get them more engaged, and to show them we were taking action on what they told us.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 2. WHY eNPS
+         ============================================================ -->
+    <section>
+      <h2>2. Why eNPS</h2>
+      <p>I read reports from successful employee surveys and found the Net Promoter Score (NPS), which companies use to ask customers how likely they are to recommend them. UC San Diego had adapted it for employees as an employee Net Promoter Score (eNPS), paired with an analysis of what drives satisfaction. I built our program from that model.</p>
+      <p>eNPS comes from one question: "How likely are you to recommend your business unit as a place to work to a friend?" on a 0 to 10 scale. People who answer 9 or 10 are promoters, 7 or 8 are passives, and 0 to 6 are detractors. The score is the percent of promoters minus the percent of detractors, from −100 to +100. A second question asks the same thing about the whole organization.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 3. PART OF THE STRATEGIC PLAN
+         ============================================================ -->
+    <section>
+      <h2>3. Part of the strategic plan</h2>
+      <p>The survey was built into the department's strategic plan, which had a section for our people. I coined the phrase "It all starts with the people": people sat at the base of the strategy map, where the plan starts, building up to on-time, cost-efficient products. Our command mostly talked about on-time delivery of ship maintenance, but it's people who make on-time delivery happen, so we had to start with them and their processes. The survey was how we listened to them and measured whether the plan was working for them. The same people goals also led to the <a href="../index.html#program-innovation">employee innovation program</a>. <a href="../index.html#program-strategic-plan">See the department strategic plan</a>.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 4. HOW THE YEARLY CYCLE WORKED
+         ============================================================ -->
+    <section>
+      <h2>4. How the yearly cycle worked</h2>
+      <p>The survey was the first step of a yearly improvement cycle: understand where we are now, set a target, then take action and measure again.</p>
+      <ol>
+        <li><strong>Run the survey.</strong> 35 statements rated 1 to 5, grouped into 10 areas (like supervisor effectiveness, job resources, and professional development), the two eNPS questions, and open-ended questions.</li>
+        <li><strong>Check the data.</strong> Before any results, I checked for typos, impossible answers, people who gave the same answer to every question, and skipped questions.</li>
+        <li><strong>Build reports down to the smallest unit possible,</strong> while keeping people anonymous: no result is shown for a group with fewer than 10 people.</li>
+        <li><strong>Build a separate comments report</strong> just for each leadership team and their supervisors (more on this below).</li>
+        <li><strong>Review every comment openly in a leadership meeting.</strong> Like a consultant, I offered suggestions, but the decisions always belonged to the leadership team the report was made for.</li>
+        <li><strong>Leaders build a yearly action plan</strong> from their results and share it with their employees. We always recommended an open discussion of the results and comments with their teams, and the action plan was always shared.</li>
+        <li><strong>Measure follow-through next year.</strong> One survey question asks whether people understand the actions being taken. It was always clear which leadership teams had talked with their people and which hadn't.</li>
+      </ol>
+      <h3>The comments report</h3>
+      <p>Comments explain the scores, so they get their own report. The answers to "why did you give that score?" for both eNPS questions are grouped by promoters, passives, and detractors, with each person's score next to their comment. That shows whether a low or high score comes from something leaders can act on. The other open-ended questions, like "What does your business unit do well?", are grouped by theme (training and growth, communication, teamwork, and so on), so managers can work through them without feeling overwhelmed.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 5. WHAT THE SAMPLE REPORT SHOWS
+         All charts below use synthetic data.
+         ============================================================ -->
+    <section>
+      <h2>5. What the sample report shows</h2>
+      <p>These charts come from the 30-page sample report. All numbers are synthetic.</p>
+
+      <figure>
+        <img src="../images/reports/eng-enps-by-department.png" alt="Bar chart of eNPS by department with the change from last year. Most departments are positive; one is strongly negative." width="1307" height="768" loading="lazy">
+        <figcaption><strong>Which teams are doing well?</strong> eNPS by department, with the change from last year. Gray arrows mark changes that could be chance. With 40 to 100 people, eNPS can swing 20 to 30 points on luck alone, so each change gets a likely range from resampling the answers 2,000 times (bootstrap). Synthetic data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/reports/eng-strengths-opportunities.png" alt="Quadrant chart placing each area by its mean score and its correlation with recommending the business unit. Supervisor effectiveness, continuous improvement, and professional development fall in the primary opportunities corner." width="1342" height="820" loading="lazy">
+        <figcaption><strong>Where should leaders focus first?</strong> Each area is placed by how well it scores (up) and how closely it moves with recommending your unit (across). Areas that score low but matter most land in the bottom-right corner: these are the Primary Opportunities for next year's action plan. Synthetic data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/reports/eng-area-results.png" alt="Stacked bar chart showing the full spread of answers from strongly disagree to strongly agree for each of 10 areas, with the mean score and change from last year." width="1540" height="969" loading="lazy">
+        <figcaption><strong>How do people feel about each area?</strong> The full spread of answers for each area, not just the average, with the change from last year. Synthetic data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/reports/eng-comments-themes.png" alt="Two bar charts of comment themes: things that need to improve (left, led by supervisors and leadership) and things done well (right, also led by supervisors and leadership)." width="2024" height="647" loading="lazy">
+        <figcaption><strong>What did people write about?</strong> Comments sorted into themes: what needs to improve (left) and what's done well (right). Themes show what people chose to write about, not how common a problem is. Synthetic data.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../images/reports/eng-relative-importance.png" alt="Bar chart of each area's share of the explained differences in recommending the business unit, led by workplace satisfaction, continuous improvement, and supervisor effectiveness." width="770" height="569" loading="lazy">
+        <figcaption><strong>Do the priorities hold up?</strong> All areas tested together in one model, with each area's fair share of what explains recommending your unit (relative importance, also called dominance analysis). The order matches the simpler correlation ranking, so the priorities aren't a side effect of the method. Synthetic data.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 6. METHODS
+         ============================================================ -->
+    <section>
+      <h2>6. Methods</h2>
+      <ul>
+        <li><strong>Anonymity first.</strong> Any group with fewer than 10 people is combined with a nearby unit or left out. Executive results aren't shown when the group is too small.</li>
+        <li><strong>Data checks.</strong> Typos (like 43 on a 1 to 5 scale) and in-between answers (like 3.5) are set to blank, because the intended answer can't be known. Skipped questions are left blank, never guessed or counted as neutral.</li>
+        <li><strong>Drivers.</strong> For each question and area, the correlation (Pearson r) with the eNPS question shows what moves together with recommending your unit. It shows a relationship, not proof of cause.</li>
+        <li><strong>Real changes vs. chance.</strong> Year-over-year changes come with a 95% bootstrap range. If the range includes zero, the change could be chance.</li>
+        <li><strong>Do the questions measure what they should?</strong> Factor analysis (how answers move together) puts each question in its own area, and Cronbach's alpha (0 to 1) shows each area's questions agree closely enough to average.</li>
+        <li><strong>Model checks.</strong> A multiple regression with all areas together explains 74% of the differences in the eNPS question (synthetic data), with checks for overlap between areas (VIF), straight-line relationships, and prediction errors.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 7. REAL RESULTS
+         ============================================================ -->
+    <section>
+      <h2>7. Real results</h2>
+      <p>In the real program, eNPS went from −14 in the first year to −1 in the second (+13 points) and +12 in the third (+26 points in all). For the first time, the department had more promoters than detractors. Employee satisfaction also rose 10% in the first year.</p>
+      <p>Some change can come just from measuring something. But alongside the survey, leaders at every level acted on what people said needed to improve, and they talked openly about those actions. I presented what we were doing at all-hands events and met one on one with leadership teams to explain what their results meant and consult on the actions they could take.</p>
+      <p>Two other departments adopted the program, and I ran their analytics and presented their findings.</p>
+      <p class="links"><a href="../files/workforce-engagement-sample-report.pdf">Read the full sample report (PDF, 30 pages)</a></p>
+      <!-- STATUS: replace with a link when the Tableau dashboard is published -->
+      <p class="status"><strong>In progress:</strong> An interactive Tableau dashboard built on the same synthetic data.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>The sample report uses synthetic data. No real person, unit, or organization is shown.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

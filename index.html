@@ -48,7 +48,7 @@
 
   <!-- All colors, fonts, and layout rules -->
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="css/site.css?v=11">
+  <link rel="stylesheet" href="css/site.css?v=12">
 </head>
 
 <body>
@@ -118,37 +118,40 @@
       <h2>Data &amp; AI Projects</h2>
       <p class="section-note">Applied machine learning, NLP, multi-agent AI, and people analytics.</p>
 
-      <!-- CARD: Workforce analytics program and retention study (SWRMC) -->
+      <!-- CARD: Workforce engagement survey program (SWRMC) -->
       <article class="work">
         <!-- Left column: picture, then the details button -->
         <div class="work-side">
-          <img class="thumb" src="images/workforce-quadrant.svg" alt="Sample diagram: an importance-performance grid with made-up points" width="160" height="120">
+          <!-- Picture links to the same write-up as the title -->
+          <a class="thumb-link" href="work/engagement-survey.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="images/thumb-engagement-survey.png" alt="Quadrant chart of engagement areas from the synthetic sample report" width="160" height="120"></a>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-1">Show details</button>
         </div>
         <div class="work-main">
-          <h3>What keeps employees engaged, and why they stay</h3>
-          <p class="when">2017–2025 · Enterprise People Analytics (3,000-person organization)</p>
-          <p class="desc">Built a workforce analytics program for 1,000+ employees across 7 divisions, later expanding into a Navy officer retention study and the organization's Stay Project.</p>
+          <h3><a href="work/engagement-survey.html">What keeps employees engaged</a></h3>
+          <p class="when">Led 2017–2020, advisor 2020–2024 · Enterprise People Analytics (3,000-person organization)</p>
+          <p class="desc">Built a yearly employee engagement survey (eNPS) for 1,000+ employees across 7 divisions as the people measure in my department's <a href="#program-strategic-plan">strategic plan</a>, showing leaders what drives engagement so they could act on it.</p>
           <ul class="tags">
-            <li><b>+16</b>eNPS over 3 years</li>
+            <li><b>+26</b>eNPS over 3 years (−14 to +12)</li>
             <li><b>1,000+</b>employees</li>
           </ul>
           <!-- SKILLS: tools and methods used on this project -->
           <ul class="skills" aria-label="Skills and tools">
             <li>Survey design</li>
+            <li>Strategic planning</li>
             <li>Segmentation</li>
             <li>Regression</li>
             <li>Driver analysis</li>
+            <li>eNPS</li>
             <li>Tableau</li>
-            <li>Power BI</li>
           </ul>
           <!-- DETAILS: opened by the "Show details" button under the picture -->
           <div class="more-body" id="more-1">
-            <p class="detail"><strong>My role:</strong> Designed and launched the program end to end (survey design, statistical modeling, reporting), then led a team to run and scale it across years two and three, briefing senior leaders and audiences of 700+.</p>
-            <p class="detail"><strong>Methods:</strong> Segmentation, correlation, multiple linear regression, importance-performance mapping, and thematic text analysis, with reporting in Tableau and Power BI.</p>
-            <p class="detail"><strong>Result:</strong> Employee satisfaction rose 10% in year one, eNPS (employee Net Promoter Score) increased 16 points over 3 years, and two additional departments adopted the model.</p>
-            <!-- STATUS: update or remove when the dashboards are published -->
-            <p class="status"><strong>In progress:</strong> Rebuilding synthetic Tableau and Power BI versions using modeled data that preserves the statistical patterns without exposing sensitive organizational records.</p>
+            <p class="detail"><strong>My role:</strong> Designed and launched the program end to end (survey design, statistical modeling, reporting), then led a team to run and scale it across years two and three, briefing senior leaders and audiences of 700+. After I moved to another role, I stayed on for four years as a consultant and advisor to the people running it, and to the new teams who took it over after them.</p>
+            <p class="detail"><strong>Methods:</strong> Segmentation, correlation, multiple linear regression, importance-performance mapping, and thematic analysis of comments, with survey reports in Tableau.</p>
+            <p class="detail"><strong>Result:</strong> Employee satisfaction rose 10% in year one, eNPS (employee Net Promoter Score) rose from −14 to +12 over 3 years (+26 points), the first time the department had more promoters than detractors, and two additional departments adopted the model.</p>
+            <!-- Sample report: synthetic data, so no real survey answers are shown -->
+            <p class="status"><strong>Sample report:</strong> I rebuilt the full yearly report with synthetic data, so the work can be shown without exposing any real employee answers. A Tableau dashboard version is in progress.</p>
+            <p class="links"><a href="files/workforce-engagement-sample-report.pdf">Full sample report (PDF)</a></p>
           </div>
         </div>
       </article>
@@ -357,14 +360,14 @@
       </article>
 
       <!-- PROGRAM: Department strategic plan -->
-      <article class="work program">
+      <article class="work program" id="program-strategic-plan">
         <div class="work-side">
           <img class="thumb" src="images/balanced-scorecard.svg" alt="Sample diagram: a blank Balanced Scorecard with four perspectives" width="160" height="120">
         </div>
         <div class="work-main">
           <h3>Department strategic plan</h3>
           <p class="when">Strategy &amp; People Analytics Lead · Production Department · 2017–2020</p>
-          <p class="story">During my leadership rotation at NAVWAR headquarters, I led a team that developed a Balanced Scorecard strategy map. When I returned to my home command, I created and implemented my department's first strategic plan, built on a hybrid of the Balanced Scorecard method and the NAVSEA strategic plan (NAVSEA is SWRMC's parent command). I led the leadership planning sessions and built a Balanced Scorecard that tied leadership goals to performance measures.</p>
+          <p class="story">During my leadership rotation at NAVWAR headquarters, I led a team that developed a Balanced Scorecard strategy map. When I returned to my home command, I created and implemented my department's first strategic plan, built on a hybrid of the Balanced Scorecard method and the NAVSEA strategic plan (NAVSEA is SWRMC's parent command). I led the leadership planning sessions and built a Balanced Scorecard that tied leadership goals to performance measures. Our command mostly measured on-time delivery, but people make on-time delivery happen. So our people sat at the base of the strategy map, where the plan starts, building up to the department's on-time, cost-efficient products. I summed it up in the motto I coined, "It all starts with the people," and wrote and directed a short strategy and culture film to present the plan at a command all-hands. To act on it, I built a yearly <a href="work/engagement-survey.html">employee engagement survey</a> to hear from every employee and measure progress, and brought in the <a href="#program-innovation">employee innovation program</a> so people could fix the processes they worked in.</p>
           <ul class="tags">
             <li><b>First</b>strategic plan for the department</li>
             <li><b>7 of 7</b>divisions adopted it</li>
@@ -373,7 +376,7 @@
       </article>
 
       <!-- PROGRAM: Employee innovation program -->
-      <article class="work program">
+      <article class="work program" id="program-innovation">
         <div class="work-side">
           <img class="thumb" src="images/innovation-funnel.svg" alt="Sample diagram: many ideas narrowing to implemented ideas" width="160" height="120">
         </div>
