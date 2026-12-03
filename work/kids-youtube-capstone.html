@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: What drives views for kids' YouTube videos (Capstone, in progress)
+  Sources: team project doc, revised report outline, and Shay's analysis notebook (Part 3: Modeling).
+  Styles live in ../css/site.css.
+  Voice: professional and technical. No plain-language glosses in parentheses.
+  Rules: 4-person team; Shay is Lead Analyst and owns modeling and evaluation. Don't describe
+  teammates' work in detail. Use 0.77 for the Nick Jr. temporal holdout, never 0.82.
+  Results are associations, not causes. Completion date: Dec 15, 2026.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What drives views for kids' YouTube videos | Shay Gooding</title>
+  <meta name="description" content="University of Michigan capstone (in progress): per-channel logistic regression on 2,020 Cocomelon and Nick Jr. videos to identify what is associated with above-median performance.">
+  <meta property="og:title" content="What drives views for kids' YouTube videos">
+  <meta property="og:description" content="Content strategy analysis of Cocomelon and Nick Jr.: data, content groups, interpretable models, stability checks, and a temporal holdout.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=13">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>What drives views for kids' YouTube videos</h1>
+    <p class="when">Oct to Dec 2026. University of Michigan, Master of Applied Data Science capstone. Team of 4.</p>
+    <p class="status"><strong>In progress:</strong> this project is scheduled for completion by December 15, 2026. The modeling and evaluation described here are complete; the competitive analysis, Streamlit app, and final report are still being finalized, and results may be refined before submission.</p>
+    <p class="lede">Studios are watching YouTube-native kids franchises like Cocomelon grow, with no clear playbook for responding. We framed the project as an internal data science team at Paramount, using Nick Jr. as the use case and Cocomelon as the category leader, and asked three questions: what is associated with above-normal performance on each channel, which patterns are shared and which are channel-specific, and where Nick Jr. may have whitespace to grow.</p>
+    <ul class="tags">
+      <li><b>2,020</b>videos</li>
+      <li><b>0.82 / 0.84</b>CV ROC AUC (Cocomelon / Nick Jr.)</li>
+      <li><b>0.77</b>ROC AUC on new Nick Jr. uploads</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Python</li><li>pandas</li><li>scikit-learn</li><li>Logistic regression</li><li>Bootstrap confidence intervals</li><li>Time-based validation</li><li>BERTopic</li><li>Streamlit</li>
+    </ul>
+    <p class="links"><a href="https://github.com/mikesol23/siads699-capstone-youtube-kids">Code on GitHub</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: MY ROLE
+         ============================================================ -->
+    <section>
+      <div class="role-box">
+        <p><strong>My role:</strong> Lead Analyst on a four-person team. I own the supervised modeling and evaluation: the per-channel logistic regression models, the evaluation design and metric choices, the age control, the stability checks, the temporal holdout, and the failure analysis. Teammates lead data preparation, content grouping, the competitive analysis, and the app.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 1. BACKGROUND
+         ============================================================ -->
+    <section>
+      <h2>1. Background</h2>
+      <p>The capstone builds on two earlier milestone projects. The first was an exploratory analysis of five kids' YouTube channels comparing personality-led and educational content. The second was a single-channel deep dive on Cocomelon that established the cleaning steps, feature set, and logistic regression pipeline. The capstone reuses that pipeline with attribution and extends it in three ways: a second channel, a cross-channel comparison, and a decision-support app for a content team.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 2. DATA
+         ============================================================ -->
+    <section>
+      <h2>2. Data collection and cleaning</h2>
+      <p>The data is public YouTube video metadata collected with Apify for both channels. The two histories differ substantially: Cocomelon's uploads run from February 2015 to May 2026 (about 11 years), while Nick Jr.'s run from January 2024 to August 2026 (about 2.5 years).</p>
+      <ul>
+        <li>Standardized both files to the same schema: snake_case columns, parsed dates, duration converted to minutes, and an ISO-formatted extraction timestamp so video age is never negative.</li>
+        <li>Dropped videos without an upload date and one Nick Jr. video with no view count, then removed Shorts under 60 seconds.</li>
+        <li>Final dataset: 2,020 videos (Cocomelon 1,158; Nick Jr. 862), stacked into one model-ready table with identical columns.</li>
+      </ul>
+      <p><strong>Performance metric.</strong> Watch time is not public, so the outcome is average daily views since upload.</p>
+      <p><strong>Features.</strong> Upload day of week, upload season, uploads per week, duration bucket (1–2, 2–5, 5–15, 15–45, 45–90, and 90+ minutes), and content group.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 3. EDA
+         ============================================================ -->
+    <section>
+      <h2>3. Exploratory analysis</h2>
+      <p>Three findings from exploration shaped the modeling design:</p>
+      <ul>
+        <li><strong>Scale gap.</strong> Cocomelon's median daily views are about 20 times Nick Jr.'s (30,210 vs. 1,466). Raw view counts cannot be compared across channels, so performance has to be defined within each channel.</li>
+        <li><strong>Franchise concentration.</strong> PAW Patrol appears in 518 of 862 Nick Jr. titles (60%). 64% of PAW Patrol videos perform above the channel median, compared with 28% of Nick Jr.'s other videos.</li>
+        <li><strong>Recency inflation.</strong> Newer videos accumulate views faster, so they look like high performers regardless of content: 38 of 39 videos under 30 days old were above their channel's median.</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/cap-eda-overview.png" alt="Three panels: distribution of average daily views on a log scale, with Cocomelon about an order of magnitude higher than Nick Jr.; video counts by duration bucket, with Cocomelon concentrated at 2 to 5 minutes and Nick Jr. spread across longer formats; upload counts by season for both channels" width="1791" height="541" loading="lazy">
+        <figcaption>Daily views on a log scale, video counts by duration, and uploads by season. Cocomelon concentrates on short songs; Nick Jr. publishes more long-form compilations.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 4. CONTENT GROUPS
+         ============================================================ -->
+    <section>
+      <h2>4. Content groups</h2>
+      <p>The team first clustered titles from both channels together with BERTopic (mpnet sentence embeddings, UMAP, and KMeans with k = 10), after stripping channel branding. Every cluster was almost entirely one channel: Cocomelon titles are built around song names, and Nick Jr. titles around shows and characters. A shared taxonomy would have blurred both, so content groups are defined per channel:</p>
+      <ul>
+        <li><strong>Cocomelon:</strong> six content pillars carried over from the earlier milestone's keyword mapping: Vehicles, Educational Learning, Educational Routines, Special Events, Character Stories, and Compilations.</li>
+        <li><strong>Nick Jr.:</strong> seven show groups assigned with ordered keyword rules informed by the clusters: PAW Patrol, Blaze, Rubble &amp; Crew, New Series, Multi-Show Compilations, Noggin Learning &amp; Wellness, and Other Shows &amp; Promos. Labels were spot-checked against titles.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 5. TARGET AND AGE CONTROL
+         ============================================================ -->
+    <section>
+      <h2>5. Target definition and age control</h2>
+      <p>A video is a <strong>high performer</strong> if its average daily views are at or above its own channel's median. This produces a balanced 50/50 target in each channel (579/579 for Cocomelon, 431/431 for Nick Jr.) and makes the channels comparable despite the scale gap. A stricter top-25% cutoff is used later as a stability check.</p>
+      <p>Video age confounds a views-per-day target, and features tied to upload timing can act as proxies for age. Upload day is moderately associated with age for Cocomelon (Cramér's V = 0.38) and weakly for Nick Jr. (0.11). Two controls address this:</p>
+      <ul>
+        <li>Videos under 30 days old are excluded from modeling.</li>
+        <li>Upload year is added as a categorical control. Cocomelon's high-performer rate is non-monotonic in age, so a linear age term would misfit it. Upload year is not actionable, so its coefficients are excluded from reported results.</li>
+      </ul>
+      <figure>
+        <img src="../images/reports/cap-age-effect.png" alt="Two line charts. Left: Cocomelon high-performer rate by upload year, rising from about 20 percent in 2015 to over 90 percent in 2018 and 2019, falling to about 17 percent in 2024, then rising to 86 percent in 2026. Right: Nick Jr. high-performer rate by upload quarter, rising from 35 percent in early 2024 to 93 percent in the third quarter of 2026." width="1391" height="441" loading="lazy">
+        <figcaption>High-performer rate by upload year (Cocomelon) and quarter (Nick Jr.). The rate moves strongly with upload timing, which is why the models control for age.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 6. MODELING
+         ============================================================ -->
+    <section>
+      <h2>6. Modeling approach</h2>
+      <p>Each channel gets its own L2-regularized logistic regression. Logistic regression was chosen because the goal is interpretable feature effects that a content team can act on, and because the training sets are small (802 Cocomelon and 584 Nick Jr. videos). Separate models were required because content groups and high-performer cutoffs are channel-specific; a single combined model would mix two unrelated sets of topic categories.</p>
+      <ul>
+        <li><strong>Pipeline:</strong> one-hot encoding for categorical features, standard scaling for numeric features, and a 70/30 stratified train-test split.</li>
+        <li><strong>Tuning:</strong> the regularization strength C is tuned separately for each channel with 5-fold grid search, rather than reusing the earlier milestone's Cocomelon-only value.</li>
+        <li><strong>Uncertainty:</strong> L2-regularized coefficients have no closed-form standard errors, so 95% percentile intervals come from 500 bootstrap resamples of the training set. A finding counts only if its interval excludes zero.</li>
+        <li><strong>Topic ablation:</strong> each model is refit without the content group at the same C to measure how much content adds.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 7. EVALUATION DESIGN
+         ============================================================ -->
+    <section>
+      <h2>7. Evaluation design</h2>
+      <p>The models are judged on ROC AUC and precision, chosen for how a content strategy team would use the results.</p>
+      <ul>
+        <li><strong>ROC AUC is the primary metric.</strong> The team will use the coefficients to choose content, and those coefficients only matter if the features separate high from low performers. ROC AUC is threshold-independent and stays comparable when the high-performer rate shifts, as it does in the temporal holdout and the stricter cutoff.</li>
+        <li><strong>Precision is the secondary metric.</strong> The costliest error for a content team is a false positive: the model flags a content type as a winner, the team invests in more of it, and it underperforms. Favoring precision accepts lower recall; a missed breakout costs an opportunity, while a false positive costs budget.</li>
+        <li><strong>Accuracy and F1 are reported for reference only.</strong> Accuracy depends on the 0.5 threshold, and F1 rewards an all-positive classifier (F1 0.65–0.66 at recall 1.0).</li>
+        <li><strong>Baseline:</strong> an all-positive classifier, with ROC AUC 0.50 and precision equal to the high-performer rate.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 8. RESULTS
+         ============================================================ -->
+    <section>
+      <h2>8. Results</h2>
+      <p>Both models clearly beat the baseline. Test ROC AUC is close to cross-validated ROC AUC, so there is no sign of overfitting.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th class="num">CV ROC AUC</th><th class="num">CV precision</th><th class="num">Test ROC AUC</th></tr></thead>
+          <tbody>
+            <tr class="best"><td>Cocomelon (5 features + age control)</td><td class="num">0.818 ± 0.026</td><td class="num">0.767 ± 0.050</td><td class="num">0.842</td></tr>
+            <tr class="best"><td>Nick Jr. (5 features + age control)</td><td class="num">0.839 ± 0.039</td><td class="num">0.791 ± 0.038</td><td class="num">0.814</td></tr>
+            <tr><td>Nick Jr. without content group</td><td class="num">0.786 ± 0.039</td><td class="num">0.805 ± 0.063</td><td class="num">0.733</td></tr>
+            <tr><td>All-positive baseline</td><td class="num">0.500</td><td class="num">0.485–0.496</td><td class="num">0.500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Most of the gain over runs without the age control (CV ROC AUC 0.67 to 0.82 for Cocomelon, 0.79 to 0.84 for Nick Jr.) comes from the upload-year control. The scores are therefore a fairer test of the actionable features, not better forecasts. Content group matters far more for Nick Jr.: removing it lowers CV ROC AUC by 0.053, compared with 0.006 for Cocomelon.</p>
+
+      <figure>
+        <img src="../images/reports/cap-coefficients-v2.png" alt="Dot-and-whisker coefficient charts for both channels. Cocomelon: Vehicles content, 2 to 5 minutes, 5 to 15 minutes, and summer uploads are positive; 15 to 45 minutes and Special Events are negative. Nick Jr.: PAW Patrol and Saturday uploads are strongly positive; Tuesday uploads are strongly negative." width="1650" height="930" loading="lazy">
+        <figcaption>Significant coefficients (log-odds) with 95% bootstrap intervals. Compare direction across channels, not magnitude, since the channels use different regularization strengths.</figcaption>
+      </figure>
+
+      <h3>What is associated with performance</h3>
+      <ul>
+        <li><strong>Cocomelon</strong> performs as a short-song channel. Vehicles content (+0.76) and 2–5 and 5–15 minute videos (+0.64, +0.62) outperform; Special Events (−0.71) and 15–45 minute videos (−0.31) underperform; summer uploads are modestly positive (+0.30).</li>
+        <li><strong>Nick Jr.</strong> is driven by PAW Patrol (+1.82, its strongest effect). Saturday uploads (+1.23) outperform and Tuesday uploads (−1.32) underperform, but these are programming-slot effects rather than day effects: 103 of 129 Saturday uploads are 90+ minute PAW Patrol compilations, and 120 of 130 Tuesday uploads are 5–15 minute clips. Upload day, duration, and franchise are confounded (Cramér's V 0.40–0.51).</li>
+        <li><strong>Long-form content</strong> is channel-specific. Nick Jr.'s 90+ minute videos have its highest high-performer rate in every upload year (87%, 87%, and 95%), but all 158 of them are PAW Patrol, so the format and the franchise are one finding.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 9. STABILITY CHECKS
+         ============================================================ -->
+    <section>
+      <h2>9. Stability checks</h2>
+      <p>Each finding is screened by four checks, and each model by a fifth. A result is reported as a finding only if it holds across the checks that apply to it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check</th><th>What it tests</th></tr></thead>
+          <tbody>
+            <tr><td>95% bootstrap CI (500 resamples)</td><td>Sampling variation in the training set</td></tr>
+            <tr><td>Second C value</td><td>Sensitivity to regularization strength</td></tr>
+            <tr><td>With vs. without the age control</td><td>Whether a feature is a proxy for video age</td></tr>
+            <tr><td>Top-25% cutoff</td><td>Dependence on the median definition of a high performer</td></tr>
+            <tr><td>Temporal holdout</td><td>Whether the model predicts newer uploads</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Pass every check:</strong> Cocomelon Vehicles, 2–5 and 5–15 minutes, and summer (positive), 15–45 minutes and Special Events (negative); Nick Jr. PAW Patrol and Saturday (positive) and Tuesday (negative).</li>
+        <li><strong>Weaker findings:</strong> Cocomelon Thursday, winter, and 45–90 minutes, and Nick Jr. Wednesday, 2–5 minutes, New Series, and Blaze lose significance at the top-25% cutoff or a second C value.</li>
+        <li><strong>Age proxies removed:</strong> Cocomelon's positive Tuesday effect and the uploads-per-week effect disappear once age is controlled.</li>
+      </ul>
+
+      <h3>Temporal holdout</h3>
+      <p>The random 70/30 split mixes upload dates across train and test. To test whether past patterns predict new uploads, the question a content team actually needs answered, each model was trained on the oldest 80% of videos and tested on the newest 20%. The high-performer cutoff and C were set using past videos only.</p>
+      <ul>
+        <li><strong>Nick Jr. generalizes:</strong> test ROC AUC 0.77, between 0.77 and 0.80 at every C in the grid. Precision is 0.99, but against a 0.77 base rate, so ROC AUC is the main evidence.</li>
+        <li><strong>Cocomelon does not:</strong> test ROC AUC 0.50, at chance. Its findings describe its 11-year back catalog, not what will work next.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 10. FAILURE ANALYSIS
+         ============================================================ -->
+    <section>
+      <h2>10. Failure analysis</h2>
+      <p>The four most confident false positives and false negatives on each channel's test set fell into four error classes:</p>
+      <ul>
+        <li><strong>Near-median misses.</strong> A small difference in views flips the binary label, for example PAW Patrol compilations at 1,057–1,408 daily views against a 1,466 median. A regression on log daily views would avoid this.</li>
+        <li><strong>Upload-year effect.</strong> For Cocomelon, the year coefficient can outweigh differences between videos from the same year.</li>
+        <li><strong>Group-level topic penalty.</strong> One coefficient per content group misses breakout videos in low-rated groups. All four Nick Jr. false negatives beat the median by 1.4 to 2.6 times, which is also a possible whitespace lead.</li>
+        <li><strong>Format not captured.</strong> Game-style videos split between a false positive and a false negative, pointing to a format feature as a next step.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 11. REMAINING WORK
+         ============================================================ -->
+    <section>
+      <h2>11. Competitive whitespace and the app (in progress)</h2>
+      <p>The final stage compares how much of each channel's catalog a content type makes up against how often it performs, flagging content groups and durations as overinvested, whitespace, table stakes, or low priority. The model outputs feed this analysis and a Streamlit app with a channel deep-dive view and a competitive whitespace view, so a content team can explore the findings directly. Both are due with the final report by December 15, 2026.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 12. LIMITS AND ETHICS
+         ============================================================ -->
+    <section>
+      <h2>12. Limitations and ethics</h2>
+      <ul>
+        <li>The data is observational, so coefficients are associations, not the causal effect of changing a video's topic, length, or upload day.</li>
+        <li>The channels cover very different time spans (11 vs. 2.5 years), and Cocomelon's patterns do not predict its newest uploads.</li>
+        <li>Nick Jr.'s upload day, duration, and franchise are confounded, so day and format effects cannot be separated.</li>
+        <li>Some groups are small, and the median split treats near-median videos as opposites.</li>
+        <li>Views per day come from a single data pull and decay as videos age; a cleaner design would use views at a fixed age, which requires repeated pulls.</li>
+        <li>YouTube autoplay may inflate views for long compilations, and views are not a measure of quality.</li>
+      </ul>
+      <p>The groups affected include children, parents, creators, and studios. Optimizing for views is not the same as optimizing for what is good for children: long autoplay compilations can raise views by raising screen time. The findings are intended to inform content strategy, not to maximize viewing time.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>University of Michigan, Master of Applied Data Science capstone. Team of 4.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
