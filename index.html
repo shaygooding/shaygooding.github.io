@@ -230,35 +230,39 @@
         </div>
       </article>
 
-      <!-- CARD: Agentic Analytics Workbench -->
+      <!-- CARD: Claude Analytics Agents (formerly Agentic Analytics Workbench) -->
       <article class="work">
         <!-- Left column: picture, then the details button -->
         <div class="work-side">
-          <img class="thumb" src="images/workbench-agents.svg" alt="Sample diagram: specialist agents passing work through a human approval gate" width="160" height="120">
+          <!-- Picture links to the same write-up as the title -->
+          <a class="thumb-link" href="work/claude-analytics-agents.html" tabindex="-1" aria-hidden="true"><img class="thumb" src="images/thumb-claude-analytics-agents-v2.png" alt="Part of a Kaplan-Meier survival chart by contract type from the telco churn demo" width="160" height="120"></a>
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-4">Show details</button>
         </div>
         <div class="work-main">
-          <h3>Agentic Analytics Workbench</h3>
+          <h3><a href="work/claude-analytics-agents.html">Claude Analytics Agents</a></h3>
           <p class="when">Oct 2026–Present · Personal Project</p>
-          <p class="desc">A multi-agent AI analytics workflow where specialist agents execute analytical steps with built-in human approval gates.</p>
+          <p class="desc">A 10-agent Claude Code system that takes an analysis from a short request to a reviewed, reproducible report, with independent review and responsible-AI gates and human approval at every commit and push.</p>
           <ul class="tags">
+            <li><b>23 min</b>agent time, churn demo</li>
+            <li><b>All</b>numbers matched by outside recalculation</li>
             <li><b>10</b>specialist agents</li>
-            <li><b>Human-in-the-loop</b>approval gates</li>
           </ul>
           <!-- SKILLS: tools and methods used on this project -->
           <ul class="skills" aria-label="Skills and tools">
             <li>Claude Code</li>
-            <li>AI agents</li>
             <li>Multi-agent systems</li>
-            <li>Semantic model</li>
+            <li>Python</li>
+            <li>Survival analysis</li>
+            <li>DuckDB</li>
+            <li>Quarto</li>
             <li>Git/GitHub</li>
           </ul>
           <!-- DETAILS: opened by the "Show details" button under the picture -->
           <div class="more-body" id="more-4">
-            <p class="detail"><strong>My role:</strong> Solo creator. Defined the system architecture, agent workflows, and governance rules.</p>
-            <p class="detail"><strong>Methods:</strong> Built in Claude Code with 10 specialist agents (data quality, statistics, modeling, reporting) grounded in a semantic model of trusted metric definitions and Git/GitHub version control.</p>
-            <!-- LINKS: add the repo here when ready -->
-            <p class="links">Write-up coming</p>
+            <p class="detail"><strong>My role:</strong> Sole designer and builder. Defined the architecture, agent roles, skills, review gates, and cost controls.</p>
+            <p class="detail"><strong>Methods:</strong> Ten Claude Code subagents (Opus, Sonnet, and Haiku matched to each role) follow versioned skills for profiling, modeling, survival analysis, visualization, and reporting. Work is scoped as GitHub issues, reports are rendered from Quarto, and reviewer and rai agents gate every deliverable.</p>
+            <p class="detail"><strong>Result:</strong> Ran a Kaplan-Meier churn analysis of 7,043 IBM Telco customers end to end in 23 minutes of agent time; an outside recalculation matched every reported number, and the privacy gate caught real customer IDs before they reached a public repository. A second project's DuckDB revenue pipeline passed 75 of 75 reconciliation checks.</p>
+            <p class="links"><a href="work/claude-analytics-agents.html">Read the write-up</a> <a href="https://github.com/shaygooding/claude-analytics-agents">Code on GitHub</a> <a href="files/telco-churn-demo-report.pdf">Demo report (PDF)</a></p>
           </div>
         </div>
       </article>

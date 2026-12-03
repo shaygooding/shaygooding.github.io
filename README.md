@@ -1,6 +1,6 @@
 # shaygooding.com
 
-My portfolio site. Plain HTML and CSS, hosted free on GitHub Pages.
+My portfolio site. HTML and CSS, hosted free on GitHub Pages.
 
 ## Files
 
@@ -9,7 +9,7 @@ My portfolio site. Plain HTML and CSS, hosted free on GitHub Pages.
 - `work/`: one write-up page per project (a project report as a web page).
 - `images/`: the small diagrams on the project cards. They are made-up illustrations, never real Navy documents or data.
 - `images/reports/`: figures copied from project reports for the write-up pages.
-- `CNAME`: tells GitHub Pages to serve the site at www.shaygooding.com. Do not delete it.
+- `CNAME`: tells GitHub Pages to serve the site at www.shaygooding.com.
 
 ## Rules for the content
 
