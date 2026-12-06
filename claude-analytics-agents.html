@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Claude Analytics Agents (formerly Agentic Analytics Workbench)
+  Sources: "Claude Analytics Agents: Portfolio Write-up" and
+  "Telco Churn Demo: Portfolio Write-up" (Dec 2026), plus the demo report PDF.
+  Styles live in ../css/site.css.
+  Voice: professional and technical. No plain-language glosses in parentheses.
+  Rules: never mention Microsoft Fabric. Results are associations, not causes.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Analytics Agents | Shay Gooding</title>
+  <meta name="description" content="A 10-agent Claude Code system that turns an analytical business question into an automated, reviewed, reproducible report, with human approval of every plan, commit, and push.">
+  <meta property="og:title" content="Claude Analytics Agents">
+  <meta property="og:description" content="Multi-agent data science and analytics system with review and responsible-AI gates. Demo: Kaplan-Meier churn analysis of 7,043 customers in 23 minutes of agent time.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=13">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- ============================================================
+       SECTION: TITLE AND SUMMARY
+       ============================================================ -->
+  <header class="report-head">
+    <h1>Claude Analytics Agents</h1>
+    <p class="when">Oct 2026 to Dec 2026. Personal project.</p>
+    <p class="lede">A multi-agent system for end-to-end data science and analytics: a team of 10 Claude Code subagents that turns an analytical business question into an automated, reviewed, reproducible report, with a human approving every plan, commit, and push. Each agent owns one role and follows versioned standards for profiling, modeling, survival analysis, visualization, and reporting. Independent review and responsible-AI agents gate all work before it reaches the public repository.</p>
+    <ul class="tags">
+      <li><b>10</b>specialist agents</li>
+      <li><b>23 min</b>agent time, churn demo</li>
+      <li><b>75 of 75</b>reconciliation checks passed</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Claude Code</li><li>Multi-agent systems</li><li>Python</li><li>Survival analysis</li><li>Kaplan-Meier</li><li>DuckDB</li><li>Quarto</li><li>Git/GitHub</li><li>Responsible AI</li>
+    </ul>
+    <p class="links"><a href="https://github.com/shaygooding/claude-analytics-agents">Code on GitHub</a> <a href="https://github.com/shaygooding/claude-analytics-agents/tree/main/demos/telco-churn">Telco churn demo</a> <a href="../files/telco-churn-demo-report.pdf">Demo report (PDF)</a></p>
+  </header>
+
+  <main class="report">
+
+    <!-- ============================================================
+         SECTION: MY ROLE
+         ============================================================ -->
+    <section>
+      <div class="role-box">
+        <p><strong>My role:</strong> Defined the architecture, agent roles, skills, review gates, and cost controls, and I approve every plan, commit, and push.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 1. OVERVIEW
+         ============================================================ -->
+    <section>
+      <h2>1. Overview</h2>
+      <p>Agentic coding tools can produce an analysis quickly, but speed is only useful if the result can be trusted. The system is built around that constraint: every number in a deliverable must trace to a script and a saved results table, the agent that produces work never grades it, and nothing is published without human approval.</p>
+      <p>The design was inspired by a multi-agent analytics example by Ryan Bouchard built on <a href="https://github.com/github/squad">Squad</a>. This version uses only Claude Code subagents and Claude models; a Squad version is planned.</p>
+      <p>Two projects have been run through it so far. A Kaplan-Meier churn analysis of 7,043 IBM Telco customers produced a reviewed report in 23 minutes of agent time, and an independent recalculation outside the system matched every reported number. A revenue intelligence pipeline on more than 1 million retail transactions passed all 75 reconciliation checks, with revenue totals matching the source to the penny.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 2. WORKFLOW
+         ============================================================ -->
+    <section>
+      <h2>2. Workflow</h2>
+      <p>The main Claude Code session acts as coordinator. It routes work to specialist agents rather than doing domain work itself, and spawns only the agents a task requires. Every project follows the same seven stages in order.</p>
+
+      <!-- DIAGRAM: seven stages with the two human checkpoints -->
+      <figure class="chart-wrap">
+        <svg class="chart" viewBox="0 0 640 214" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">Claude Analytics Agents workflow</title>
+          <desc id="flow-desc">Scope, then human plan approval, then intake, analyze, and visualize. Second row: write, review, then human approval of commit and push, then retro.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F5D62"/></marker>
+          </defs>
+          <g font-size="13" text-anchor="middle">
+            <!-- Row 1 -->
+            <rect x="4" y="20" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="54" y="42" font-weight="600">1. Scope</text><text x="54" y="60" class="axis-label">lead</text>
+            <rect x="134" y="20" width="110" height="52" rx="6" fill="#fff" stroke="#2F5D62" stroke-width="1.5" stroke-dasharray="4 3"/><text x="189" y="42" font-weight="600">You approve</text><text x="189" y="60" class="axis-label">the plan</text>
+            <rect x="274" y="20" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="324" y="42" font-weight="600">2. Intake</text><text x="324" y="60" class="axis-label">data-intake</text>
+            <rect x="404" y="20" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="454" y="42" font-weight="600">3. Analyze</text><text x="454" y="60" class="axis-label">statistician, modeler</text>
+            <rect x="534" y="20" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="584" y="42" font-weight="600">4. Visualize</text><text x="584" y="60" class="axis-label">viz</text>
+            <line x1="104" y1="46" x2="132" y2="46" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="244" y1="46" x2="272" y2="46" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="374" y1="46" x2="402" y2="46" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="504" y1="46" x2="532" y2="46" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M584,72 L584,96 L104,96 L104,118" fill="none" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <!-- Row 2 -->
+            <rect x="54" y="120" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="104" y="142" font-weight="600">5. Write</text><text x="104" y="160" class="axis-label">writer</text>
+            <rect x="184" y="120" width="110" height="52" rx="6" fill="#E6ECEC"/><text x="239" y="142" font-weight="600">6. Review</text><text x="239" y="160" class="axis-label">reviewer, rai</text>
+            <rect x="324" y="120" width="140" height="52" rx="6" fill="#fff" stroke="#2F5D62" stroke-width="1.5" stroke-dasharray="4 3"/><text x="394" y="142" font-weight="600">You approve</text><text x="394" y="160" class="axis-label">commit, push, merge</text>
+            <rect x="494" y="120" width="100" height="52" rx="6" fill="#E6ECEC"/><text x="544" y="142" font-weight="600">7. Retro</text><text x="544" y="160" class="axis-label">scribe</text>
+            <line x1="154" y1="146" x2="182" y2="146" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="294" y1="146" x2="322" y2="146" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="464" y1="146" x2="492" y2="146" stroke="#2F5D62" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="320" y="204" class="axis-label">Fixes found in review return to the agent that owns the work.</text>
+          </g>
+        </svg>
+        <figcaption>From GitHub issue to merged pull request, with two human checkpoints (dashed).</figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>Scope.</strong> The lead writes the project README and <code>PLAN.md</code> and scopes the work as a GitHub issue. For plans involving two or more agents or any model, the reviewer runs a devil's-advocate pass first. Work stops until the plan is approved.</li>
+        <li><strong>Intake.</strong> data-intake profiles the data and writes <code>DATA_NOTES.md</code>.</li>
+        <li><strong>Analyze.</strong> The statistician and/or modeler run the planned analysis and save result tables. Analysis finishes before charting begins.</li>
+        <li><strong>Visualize.</strong> viz builds charts from saved results and runs visual QA on each.</li>
+        <li><strong>Write.</strong> The writer assembles the report from saved, approved artifacts only. Reports are authored in Quarto and rendered to Word with a shared reference template, so every report has the same page setup, fonts, and table style. Reviewers check the rendered file page by page, not just the source. A shared helper then exports the approved Word file to PDF so the report reads directly on GitHub.</li>
+        <li><strong>Review.</strong> The reviewer checks facts and methods; rai checks privacy and fairness. Fixes go back to the owning agent.</li>
+        <li><strong>Retro.</strong> Lessons become approved updates to agents, skills, and team memory.</li>
+      </ol>
+      <p>Work is complete when the analysis is saved, every delivered chart has passed QA, the report follows the standard structure, the reviewer marks it "Ready to share," and rai has no blocking findings.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 3. THE TEAM
+         ============================================================ -->
+    <section>
+      <h2>3. The agent team</h2>
+      <p>Each agent owns one stage and hands saved outputs to the next, so every number in a deliverable traces back to a file. Model size is matched to the judgment a role requires.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Agent</th><th>Model</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td>lead</td><td>Opus</td><td>Scopes the request (README, <code>PLAN.md</code>, GitHub issue), routes work, owns the delivery checklist</td></tr>
+            <tr><td>data-intake</td><td>Haiku</td><td>Loads, profiles, cleans, and joins data; writes <code>DATA_NOTES.md</code></td></tr>
+            <tr><td>statistician</td><td>Opus</td><td>Descriptive statistics, cohorts, A/B tests, survival analysis, inference</td></tr>
+            <tr><td>modeler</td><td>Opus</td><td>Prediction, classification, segmentation, clustering</td></tr>
+            <tr><td>viz</td><td>Sonnet</td><td>Sole owner of final charts and visual QA</td></tr>
+            <tr><td>writer</td><td>Sonnet</td><td>Reports and slides assembled from approved artifacts only</td></tr>
+            <tr><td>reviewer</td><td>Opus</td><td>Traces numbers to code, audits methods, flags overstated claims, and runs devil's-advocate plan reviews; never fixes work itself</td></tr>
+            <tr><td>rai</td><td>Sonnet</td><td>Privacy, fairness, secrets, and misleading content before anything leaves the repository</td></tr>
+            <tr><td>git</td><td>Haiku</td><td>Status, commit messages, branches, <code>.gitignore</code>; never acts without explicit approval</td></tr>
+            <tr><td>scribe</td><td>Haiku</td><td>Merges approved decisions and records lessons in team memory</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The model tiers are a starting point under active testing. Token usage and output quality are measured per role, and a role moves to a smaller model when it holds quality at lower cost.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 4. SKILLS AND MEMORY
+         ============================================================ -->
+    <section>
+      <h2>4. Skills and team memory</h2>
+      <p>Skills are the system's written standards: each defines how a task must be done and what must be true before the output moves on. They are versioned in the repository, so a lesson from one project changes how every later project runs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Skill</th><th>What it enforces</th></tr></thead>
+          <tbody>
+            <tr><td><code>issue-scoping</code></td><td>Converts a short request into a GitHub issue with agreed definitions, workstreams, and acceptance criteria</td></tr>
+            <tr><td><code>data-profiler</code></td><td>Data dictionary for every new dataset: types, missingness, category values, ranges, likely ID columns, and quality warnings, with ID values withheld</td></tr>
+            <tr><td><code>kaplan-meier-survival</code></td><td>Time-to-event analysis with correct right-censoring: survival curves, median time-to-event, log-rank tests, and effect sizes</td></tr>
+            <tr><td><code>ml-evaluation</code></td><td>Staged model evaluation: objective and error costs, split design, single use of the test set, and failure analysis</td></tr>
+            <tr><td><code>visualization-standards</code></td><td>House chart style, with factors ordered by effect size</td></tr>
+            <tr><td><code>chart-vision-qa</code></td><td>Inspects rendered charts and pages for clipped labels, overlaps, misleading axes, and unreadable sizes</td></tr>
+            <tr><td><code>report-standards</code></td><td>Report structure, technical or client reader settings, assemble-never-recompute rule, and final-file checks</td></tr>
+            <tr><td><code>retro</code></td><td>Turns rejections, failures, and rework into approved updates to agents, skills, and memory</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <code>ml-evaluation</code> method-selection and failure-analysis guides draw on my University of Michigan MADS coursework in machine learning and model evaluation. Because that material is not licensed for redistribution, those guides stay local; the public skill cites published sources instead (Riley, 2019; Husain, 2024).</p>
+      <p>Team memory lives in the repository under <code>team/</code>: standing decisions every agent reads before starting, a proposal inbox merged by scribe after approval, reusable lessons, the current focus, the responsible-AI policy with an audit trail of findings, and retrospective notes.</p>
+      <p>The repository is organized in three layers: a <strong>foundation</strong> of operating rules, agents, core skills, shared helpers, and memory; <strong>method skills</strong>, one per technique; and <strong>domain packs</strong>, planned next, holding knowledge for a specific kind of data or client.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 5. DESIGN DECISIONS
+         ============================================================ -->
+    <section>
+      <h2>5. Design decisions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Decision</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td>A person approves each plan, and nothing is committed or pushed without explicit approval</td><td>Agents cannot change scope or publish on their own</td></tr>
+            <tr><td>Work is scoped as a GitHub issue, done on a branch, and merged by pull request</td><td>Every change has a written scope, a reviewable diff, and a public record</td></tr>
+            <tr><td>Definitions are locked in the issue before analysis</td><td>Outcome, cohort, and time-window choices cannot drift after results are seen</td></tr>
+            <tr><td>Reports assemble saved results and never recompute</td><td>Every number traces to a script and a results table</td></tr>
+            <tr><td>Reviewers never fix work; fixes return to the owner</td><td>The agent that did the work never grades it</td></tr>
+            <tr><td>Repeatable steps are scripts, and raw data is read-only</td><td>Results rebuild from source with one command</td></tr>
+            <tr><td>Every number states its denominator, group, window, and missing-data treatment</td><td>Rates and averages cannot be read out of context</td></tr>
+            <tr><td>Raw and processed data stay out of git</td><td>Size, reproducibility, and client privacy</td></tr>
+            <tr><td>Factors are ranked by effect size, not test statistics</td><td>A larger χ² is stronger evidence of a difference, not evidence of a larger difference</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Cost controls.</strong> After an early run consumed about 91% of a five-hour usage window in under an hour, I adopted standing rules to control cost without lowering quality: full review for new analysis, data, or code and light review for documentation; a two-round cap on revisions before work returns to me; short issues with all questions batched into one message; large changes split so each finishes within one usage window; and per-session usage logged in <code>COST_LOG.md</code> so model-tier changes are judged on measured cost.</p>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 6. DEMO: TELCO CHURN
+         ============================================================ -->
+    <section>
+      <h2>6. Demo: telco churn survival analysis</h2>
+      <p>The demo tested whether the system could complete a realistic analysis quickly and correctly. It used the <a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn">IBM Telco Customer Churn</a> sample dataset: 7,043 customers and 21 columns from a fictional telecom company. The question: how long do customers stay, and does retention differ by contract type and internet service?</p>
+      <p>From a four-sentence prompt, the lead created the GitHub issue, batched its questions into one message, and delegated: data-intake profiled the raw file, the statistician fit Kaplan-Meier estimates with churn as the event and active customers right-censored at tenure, viz produced and QA-checked the charts, the writer drafted the report from saved results, and the reviewer and rai re-ran every script and checked privacy. Nothing was committed until I approved it, and I made every push myself.</p>
+
+      <h3>Results</h3>
+      <p>The run took 40 minutes 20 seconds from prompt to finished analysis: 23 minutes 23 seconds of agent work and 16 minutes 57 seconds waiting on my answers, logged separately. I then spent a couple of hours reviewing and refining the output into the final report; those refinements are now system defaults.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Group</th><th class="num">Customers</th><th class="num">12 mo</th><th class="num">60 mo</th><th class="num">Median tenure</th></tr></thead>
+          <tbody>
+            <tr><td>Month-to-month</td><td class="num">3,875</td><td class="num">70.3%</td><td class="num">29.7%</td><td class="num">35 mo (32–38)</td></tr>
+            <tr><td>One year</td><td class="num">1,473</td><td class="num">99.1%</td><td class="num">83.2%</td><td class="num">Not reached</td></tr>
+            <tr><td>Two year</td><td class="num">1,695</td><td class="num">100.0%</td><td class="num">98.6%</td><td class="num">Not reached</td></tr>
+            <tr><td>Fiber optic</td><td class="num">3,096</td><td class="num">78.4%</td><td class="num">51.8%</td><td class="num">65 mo (60–67)</td></tr>
+            <tr><td>DSL</td><td class="num">2,421</td><td class="num">86.8%</td><td class="num">76.1%</td><td class="num">Not reached</td></tr>
+            <tr><td>No internet service</td><td class="num">1,526</td><td class="num">93.5%</td><td class="num">90.5%</td><td class="num">Not reached</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ranked by effect size, contract type shows the larger gap: 60-month survival differs by 68.9 percentage points between two-year and month-to-month contracts (95% CI 66.0–71.8), versus 38.7 points between no internet service and fiber optic (95% CI 35.8–41.5). Both log-rank tests were significant at p &lt; 0.001. The report presents these as associations, not causes, and states the main limitation: churn flags cover only the most recent month's leavers, so the data is left-truncated and survival levels are likely an upper bound.</p>
+
+      <figure>
+        <img src="../images/reports/cam-km-contract.png" alt="Kaplan-Meier survival curves by contract type over 72 months of tenure, with number at risk. Month-to-month falls to about 30 percent by 60 months; one year about 83 percent; two year about 99 percent." width="1299" height="779" loading="lazy">
+        <figcaption>Kaplan-Meier survival by contract type, with 95% confidence bands and number at risk. Estimates beyond 60 months rest on few customers.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/reports/cam-km-internet.png" alt="Kaplan-Meier survival curves by internet service over 72 months of tenure. Fiber optic falls to about 52 percent by 60 months; DSL about 76 percent; no internet service about 90 percent." width="1299" height="779" loading="lazy">
+        <figcaption>Kaplan-Meier survival by internet service.</figcaption>
+      </figure>
+      <p class="links"><a href="../files/telco-churn-demo-report.pdf">Read the full demo report (PDF, 2 pages)</a></p>
+
+      <h3>Independent verification</h3>
+      <p>Every internal check came from AI agents reviewing AI agents, so I added an external check. A separate script, written from scratch and run on IBM's own copy of the data, matched all 28 survival estimates, both medians and their 95% confidence intervals, both log-rank statistics, and the number-at-risk labels on the charts.</p>
+
+      <h3>What the review gates caught</h3>
+      <ul>
+        <li><strong>An overclaiming title.</strong> The reviewer rejected a report title calling contract "the strongest sign" of tenure, since a two-factor comparison cannot support that claim.</li>
+        <li><strong>A double-rounding error.</strong> One cell showed 91.6% instead of 91.7%. After the fix, the reviewer also blocked the new "round once" rule until its example matched the stored value exactly.</li>
+      </ul>
+
+      <h3>Problems and fixes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Fix</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>The previous issue used about 91% of a usage window in under an hour</td><td>Shorter issues, smaller models for routine roles, batched questions, one full review at the end</td><td>23 minutes of agent time with no revision loops; usage not yet measured, so the saving is unproven</td></tr>
+            <tr><td>The lead hinted at known data problems in the issue, compromising a blind test of the profiler</td><td>Removed the hints before profiling</td><td>Confirmed the profiler missed the blank values; on well-known datasets, model prior knowledge can substitute for real profiling</td></tr>
+            <tr><td>The run started on a stale branch, and a revised p-value was not updated in a chart</td><td>Branched from current main; added both checks to team lessons</td><td>Clean pull request; chart and report agree</td></tr>
+            <tr><td>The first report reduced text to 10 pt, kept internal notes, and used an unstyled table</td><td>Report rules and a styled Word template saved as defaults</td><td>Two-page report at 11 pt; future reports start in this format</td></tr>
+            <tr><td>Quarto and the survival library were missing mid-run</td><td>Installed and pinned versions in the README</td><td>One-command rebuild of all outputs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 7. REVENUE INTELLIGENCE PIPELINE
+         ============================================================ -->
+    <section>
+      <h2>7. Second test: revenue intelligence pipeline</h2>
+      <p>On the UCI Online Retail II dataset (1,067,371 transaction lines), the system built a bronze, silver, and gold pipeline in DuckDB for retention, cohort, and churn analysis.</p>
+      <ul>
+        <li>Bronze loaded every row in the source profile, and the gold tables passed 75 of 75 reconciliation checks, with revenue totals matching the source to the penny.</li>
+        <li>Definitions were locked before analysis. The churn window was set at 120 days because a 90-day window covered only 76.6% of observed inter-purchase gaps, below the 80% threshold.</li>
+        <li>The earliest cohort was excluded from funnel metrics because its prior purchases fall before the data window.</li>
+        <li>The reviewer caught five errors before an early commit, which became standing rules: trace every number to its source, write commit messages from the issue text, and never edit quotations.</li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         SECTION: 8. LESSONS AND NEXT STEPS
+         ============================================================ -->
+    <section>
+      <h2>8. Lessons and next steps</h2>
+      <ul>
+        <li><strong>Agents checking agents is not independent validation.</strong> Every internal check came from the same model family, so a shared error could pass all of them. External recalculation on a separate copy of the data is now part of how I validate results.</li>
+        <li><strong>Default tool output is a privacy risk.</strong> The fix belongs in the shared skill, not the single file, so every future project inherits it.</li>
+        <li><strong>Prior knowledge can stand in for profiling.</strong> On a well-known dataset, the lead described quality issues it had not yet inspected. Accuracy tests need data the model has not memorized.</li>
+        <li><strong>Instructions apply wherever they live.</strong> A writing preference intended for one person leaked into every deliverable because it sat in shared instructions. Output standards are now defined by audience, and personal preferences stay outside the repository.</li>
+        <li><strong>Cleanup steps can fail too.</strong> Automated Word checks left hidden processes running because the cleanup call itself errored, and testing showed Word stayed open after a normal quit in two of three runs. A shared helper now records the process it starts and stops only that process if it does not exit.</li>
+      </ul>
+      <p><strong>Next:</strong> build the next version on Squad; measure usage before and after each issue to quantify cost reductions; pre-answer the lead's standard questions in the prompt to remove wait time; test the profiler on less familiar data; close the remaining profiler privacy gap for ID-like, email, and phone columns (issue #7); and add domain packs with data catalogs, standard metrics, and report templates for e-commerce and workforce-survey analysis.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Data: IBM Telco Customer Churn sample (via Kaggle); UCI Online Retail II.</p>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

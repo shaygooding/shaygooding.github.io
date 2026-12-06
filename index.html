@@ -65,11 +65,11 @@
 
     <!-- About: most recent work, target roles, and skills -->
     <div class="about">
-      <p>Most recently, I worked in a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC), where I built a workforce analytics program for 1,000+ employees, led a Jira/Confluence digital transformation that replaced 15 manual trackers, and advised executive leadership on strategic planning.</p>
+      <p>Most recently, I worked in a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC), where I built a workforce analytics program for 1,000+ employees, was a team lead in a digital transformation program that redesigned critical ship maintenance workflows onto one automated Jira/Confluence platform, and co-led command strategic planning with the executive team.</p>
       <p>Targeting Strategy &amp; Operations, Chief of Staff, AI Program Manager, Product Data Science, and People Analytics roles (Remote or Houston, TX).</p>
       <dl class="facts">
         <dt>Skills</dt>
-        <dd>Strategic planning, Balanced Scorecard, program management, Agile, Jira, Python, SQL, Power BI, Tableau, scikit-learn, LLMs and AI agents, NLP, experiment design, survey design</dd>
+        <dd>Strategic planning, Balanced Scorecard, program management, workflow redesign, Agile, Jira, Python, SQL, DuckDB, Power BI, Tableau, scikit-learn, survival analysis, LLMs and multi-agent systems, NLP, experiment design, survey design and analysis</dd>
       </dl>
     </div>
 
@@ -181,7 +181,7 @@
           </ul>
           <!-- DETAILS: opened by the "Show details" button under the picture -->
           <div class="more-body" id="more-2">
-            <p class="detail"><strong>My role:</strong> Lead Analyst. Owned predictive modeling, validation design, and robustness testing.</p>
+            <p class="detail"><strong>My role:</strong> Supervised modeling lead. Owned the supervised models, validation design, and robustness testing.</p>
             <p class="detail"><strong>Methods:</strong> Per-channel logistic regression in Python (scikit-learn) with video-age controls, 95% bootstrap confidence intervals, temporal holdout validation, and ablation/robustness checks.</p>
             <p class="detail"><strong>Result:</strong> Trained on historical uploads, Nick Jr.'s patterns predicted performance on its newest releases (ROC AUC 0.77), while Cocomelon's performed at chance (0.50).</p>
             <!-- LINKS: team repo (work in progress); add the write-up page when ready -->
@@ -240,8 +240,8 @@
         </div>
         <div class="work-main">
           <h3><a href="work/claude-analytics-agents.html">Claude Analytics Agents</a></h3>
-          <p class="when">Oct 2026–Present · Personal Project</p>
-          <p class="desc">A 10-agent Claude Code system that takes an analysis from a short request to a reviewed, reproducible report, with independent review and responsible-AI gates and human approval at every commit and push.</p>
+          <p class="when">Oct–Dec 2026 · Personal Project</p>
+          <p class="desc">A 10-agent Claude Code system that turns an analytical business question into an automated, reviewed, reproducible report, with independent reviewer and responsible-AI audits and human-in-the-loop approval of every plan, commit, and push.</p>
           <ul class="tags">
             <li><b>23 min</b>agent time, churn demo</li>
             <li><b>All</b>numbers matched by outside recalculation</li>
@@ -261,7 +261,7 @@
           <div class="more-body" id="more-4">
             <p class="detail"><strong>My role:</strong> Defined the architecture, agent roles, skills, review gates, and cost controls, and I approve every plan, commit, and push.</p>
             <p class="detail"><strong>Methods:</strong> Ten Claude Code subagents (Opus, Sonnet, and Haiku matched to each role) follow versioned skills for profiling, modeling, survival analysis, visualization, and reporting. Work is scoped as GitHub issues, reports are rendered from Quarto, and reviewer and rai agents gate every deliverable.</p>
-            <p class="detail"><strong>Result:</strong> Ran a Kaplan-Meier churn analysis of 7,043 IBM Telco customers end to end in 23 minutes of agent time; an outside recalculation matched every reported number, and the privacy gate caught real customer IDs before they reached a public repository. A second project's DuckDB revenue pipeline passed 75 of 75 reconciliation checks.</p>
+            <p class="detail"><strong>Result:</strong> Validated in two demos: a Kaplan-Meier churn study of 7,043 IBM Telco customers ran end to end in 23 minutes of agent time and matched an independent recalculation on all survival estimates and confidence intervals, and a DuckDB revenue pipeline of 1.07M+ retail transactions passed 75 of 75 reconciliation checks.</p>
             <p class="links"><a href="work/claude-analytics-agents.html">Read the write-up</a> <a href="https://github.com/shaygooding/claude-analytics-agents">Code on GitHub</a> <a href="files/telco-churn-demo-report.pdf">Demo report (PDF)</a></p>
           </div>
         </div>
@@ -328,12 +328,25 @@
       <h2>Enterprise Strategy, Transformation &amp; Operations</h2>
       <p class="section-note">Programs I led at a 3,000-person, $1.6B U.S. Navy ship maintenance organization (SWRMC).</p>
 
+      <!-- PROGRAM: Command strategy and analytics (Executive Office) -->
+      <article class="work program" id="program-command-strategy">
+        <div class="work-main">
+          <h3>Command strategy and analytics</h3>
+          <p class="when">Strategy &amp; Analytics Lead · Executive Office · 2022–2025</p>
+          <p class="story">I co-led the command's strategic planning process with the executive command team. For the executive staff's strategic planning offsite, I designed surveys and built dashboards, and I created the command's strategy walls, covering the overall strategy plus value streams for each area of the organization, along with the 2024 strategic plan brochure. I led the command's survey work: consulting every department on survey design, analysis, and reporting, leading the SurveyMonkey license acquisition and training program, and leading the analysis of a SenseMaker narrative survey with The Cynefin Co.'s consultants for the Executive Director. I also partnered with HR to replace manual hiring reports with Power BI dashboards that tracked each step of the hiring pipeline and flagged where requests stalled, and led the analysis for a Navy officer retention study presented to a Navy admiral.</p>
+          <ul class="tags">
+            <li><b>$1.6B</b>ship maintenance portfolio</li>
+            <li><b>Every</b>department supported on survey design and analysis</li>
+          </ul>
+        </div>
+      </article>
+
       <!-- PROGRAM: Digital transformation -->
       <article class="work program">
         <div class="work-main">
           <h3>Digital transformation program</h3>
           <p class="when">Product Analytics Lead · Waterfront Operations PMO · 2020–2022</p>
-          <p class="story">I was a team lead in a digital transformation program, building the first phase of a move to a new system for automated maintenance tracking and reporting. Under the legacy system, hundreds of people had their own ways of tracking large, complex maintenance work, mostly in Excel, and built their own reports every week. My team built the new Jira/Confluence platform in Agile sprints, including a project that replaced 15 known manual trackers, and tested it with 70 maintenance experts running real-time maintenance. I automated the data pipelines and executive reporting so leaders saw real-time status instead of daily manual reports, tracked how users adopted the platform, and worked on improving the program's contracting processes.</p>
+          <p class="story">I was a team lead in a digital transformation program that redesigned critical ship maintenance workflows, including operations and contracting processes, and moved them off legacy systems onto one automated Jira/Confluence platform. My team built the first phase: automated maintenance tracking and reporting. Under the legacy system, hundreds of people had their own ways of tracking large, complex maintenance work, mostly in Excel, and built their own reports every week. My team built the new Jira/Confluence platform in Agile sprints, including a project that replaced 15 known manual trackers, and tested it with 70 maintenance experts running real-time maintenance. I automated the data pipelines and executive reporting so leaders saw real-time status instead of daily manual reports, and tracked how users adopted the platform.</p>
           <ul class="tags">
             <li><b>70</b>maintenance experts in first-phase testing</li>
             <li><b>15</b>known manual trackers replaced</li>
@@ -362,7 +375,6 @@
           <p class="story">During my leadership rotation at NAVWAR headquarters, I led a team that developed a Balanced Scorecard strategy map. When I returned to my home command, I created and implemented my department's first strategic plan, built on a hybrid of the Balanced Scorecard method and the NAVSEA strategic plan (NAVSEA is SWRMC's parent command). I led the leadership planning sessions and built a Balanced Scorecard that tied leadership goals to performance measures. Our command mostly measured on-time delivery, but people make on-time delivery happen. So our people sat at the base of the strategy map, where the plan starts, building up to the department's on-time, cost-efficient products. I summed it up in the motto I coined, "It all starts with the people," and wrote and directed a short strategy and culture film to present the plan at a command all-hands. To act on it, I built a yearly <a href="work/engagement-survey.html">employee engagement survey</a> to hear from every employee and measure progress, and brought in the <a href="#program-innovation">employee innovation program</a> so people could fix the processes they worked in.</p>
           <ul class="tags">
             <li><b>First</b>strategic plan for the department</li>
-            <li><b>7 of 7</b>divisions adopted it</li>
           </ul>
         </div>
       </article>
@@ -403,9 +415,9 @@
        SECTION: FOOTER
        ============================================================== -->
   <footer>
-    <p>Master of Applied Data Science, University of Michigan (December 2026). B.A. in Economics, San Diego State University (2016).</p>
+    <p>Master of Applied Data Science, University of Michigan (December 2026, GPA 3.87). B.A. in Economics, San Diego State University (2016).</p>
     <p>Certificates: Business Intelligence Analysis, UC San Diego (2020); Lean Enterprise, San Diego State University (2017).</p>
-    <p>Updated November 2026.</p>
+    <p>Updated December 2026.</p>
   </footer>
 
 </div>
