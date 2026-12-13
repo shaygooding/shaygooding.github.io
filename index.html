@@ -48,7 +48,7 @@
 
   <!-- All colors, fonts, and layout rules -->
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="css/site.css?v=13">
+  <link rel="stylesheet" href="css/site.css?v=14">
 </head>
 
 <body>
@@ -78,7 +78,7 @@
     </div>
 
     <ul class="contact">
-      <li>Houston, TX</li>
+      <li>Richmond, TX</li>
       <li><a href="mailto:shay@shaygooding.com">shay@shaygooding.com</a></li>
       <li><a href="https://www.linkedin.com/in/shaygooding/">LinkedIn</a></li>
       <li><a href="https://github.com/shaygooding">GitHub</a></li>
@@ -168,9 +168,9 @@
           <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-2">Show details</button>
         </div>
         <div class="work-main">
-          <h3><a href="work/kids-youtube-capstone.html">What drives views for kids' YouTube videos</a> (in progress)</h3>
+          <h3><a href="work/kids-youtube-capstone.html">What drives views for kids' YouTube videos</a></h3>
           <p class="when">Oct–Dec 2026 · University of Michigan Capstone (Team of 4)</p>
-          <p class="desc">Analyzed 2,020 Cocomelon and Nick Jr. videos to identify what predicts high viewership for children's content strategy.</p>
+          <p class="desc">Analyzed 2,020 Cocomelon and Nick Jr. videos to identify what is associated with above-normal views, and where Nick Jr. has room to grow, for a kids' content strategy team.</p>
           <ul class="tags">
             <li><b>0.77</b>ROC AUC on new uploads</li>
             <li><b>2,020</b>videos</li>
@@ -185,13 +185,13 @@
           </ul>
           <!-- DETAILS: opened by the "Show details" button under the picture -->
           <div class="more-body" id="more-2">
-            <p class="detail"><strong>My role:</strong> Supervised modeling lead. Owned the supervised models, validation design, and robustness testing.</p>
+            <p class="detail"><strong>My role:</strong> Supervised modeling lead. Owned the supervised models, evaluation design, robustness checks, and temporal holdout, and designed the team's poster.</p>
             <p class="detail"><strong>Methods:</strong> Per-channel logistic regression in Python (scikit-learn) with video-age controls, 95% bootstrap confidence intervals, temporal holdout validation, and ablation/robustness checks.</p>
-            <p class="detail"><strong>Result:</strong> Trained on historical uploads, Nick Jr.'s patterns predicted performance on its newest releases (ROC AUC 0.77), while Cocomelon's performed at chance (0.50).</p>
-            <!-- LINKS: team repo (work in progress); add the write-up page when ready -->
-            <p class="links"><a href="work/kids-youtube-capstone.html">Read the write-up</a> <a href="https://github.com/mikesol23/siads699-capstone-youtube-kids">Code on GitHub</a></p>
+            <p class="detail"><strong>Result:</strong> PAW Patrol and the long Saturday compilation slot stand out for Nick Jr.; Vehicles and 2–15 minute songs stand out for Cocomelon. Trained on older uploads, Nick Jr.'s patterns predicted its newest releases (ROC AUC 0.77), while Cocomelon's performed at chance (0.50), so its findings describe its back catalog.</p>
+            <!-- LINKS: write-up, final report and poster (completed Dec 13, 2026), team repo -->
+            <p class="links"><a href="work/kids-youtube-capstone.html">Read the write-up</a> <a href="files/kids-youtube-capstone-report.pdf">Final report (PDF)</a> <a href="files/kids-youtube-capstone-poster.pdf">Poster (PDF)</a> <a href="https://github.com/mikesol23/siads699-capstone-youtube-kids">Code on GitHub</a></p>
             <!-- CREDIT: teammates' parts of the project -->
-            <p class="credit">Team: teammates led data cleaning, topic modeling (BERTopic), competitive analysis, and the Streamlit app.</p>
+            <p class="credit">Team: Iris Lin led data cleaning and feature engineering, Michael Solieman led topic modeling (BERTopic) and content groups, and Jason Falk led the whitespace analysis and recommendations.</p>
           </div>
         </div>
       </article>
@@ -337,9 +337,15 @@
         <div class="work-main">
           <h3>Command strategy and analytics</h3>
           <p class="when">Strategy &amp; Analytics Lead · Executive Office · 2022–2025</p>
-          <p class="story">I co-led the command's strategic planning process with the executive command team. For the executive staff's strategic planning offsite, I designed surveys and built dashboards, and I created the command's strategy walls, covering the overall strategy plus value streams for each area of the organization, along with the 2024 strategic plan brochure. I led the command's survey work: consulting every department on survey design, analysis, and reporting, leading the SurveyMonkey license acquisition and training program, and leading the analysis of a SenseMaker narrative survey with The Cynefin Co.'s consultants for the Executive Director. I also partnered with HR to replace manual hiring reports with Power BI dashboards that tracked each step of the hiring pipeline and flagged where requests stalled, and led the analysis for a Navy officer retention study presented to a Navy admiral.</p>
+          <p class="story">I was the command's strategy and analytics lead, advising executive leadership on programs, performance, and workforce priorities.</p>
+          <ul class="highlights">
+            <li><strong>Strategic planning:</strong> Co-led the command's strategic planning process with the executive command team; designed surveys and dashboards for the executive offsite and turned the results into the command's strategy walls (overall strategy plus value streams for each area of the organization) and 2024 strategic plan brochure.</li>
+            <li><strong>Hiring pipeline:</strong> Partnered with HR to replace manual hiring reports with Power BI dashboards tracking each step of the hiring pipeline; flagged where requests stalled so managers could clear bottlenecks.</li>
+            <li><strong>Retention:</strong> Led the analysis for a Navy officer retention study on why people stay or leave; presented findings to a Navy admiral.</li>
+            <li><strong>Survey practice:</strong> Advised every department on survey design, analysis, and reporting; led the SurveyMonkey license acquisition and training program, and led the command's SenseMaker narrative survey analysis with The Cynefin Co.'s consultants for the Executive Director.</li>
+          </ul>
           <ul class="tags">
-            <li><b>$1.6B</b>ship maintenance portfolio</li>
+            <li><b>Admiral-level</b>retention findings briefed</li>
             <li><b>Every</b>department supported on survey design and analysis</li>
           </ul>
         </div>
@@ -350,7 +356,12 @@
         <div class="work-main">
           <h3>Digital transformation program</h3>
           <p class="when">Product Analytics Lead · Waterfront Operations PMO · 2020–2022</p>
-          <p class="story">I was a team lead in a digital transformation program that redesigned critical ship maintenance workflows, including operations and contracting processes, and moved them off legacy systems onto one automated Jira/Confluence platform. My team built the first phase: automated maintenance tracking and reporting. Under the legacy system, hundreds of people had their own ways of tracking large, complex maintenance work, mostly in Excel, and built their own reports every week. My team built the new Jira/Confluence platform in Agile sprints, including a project that replaced 15 known manual trackers, and tested it with 70 maintenance experts running real-time maintenance. I automated the data pipelines and executive reporting so leaders saw real-time status instead of daily manual reports, and tracked how users adopted the platform.</p>
+          <p class="story">I was a team lead in a digital transformation program that moved critical ship maintenance workflows, including operations and contracting processes, off legacy systems and onto one automated Jira/Confluence platform. Before, hundreds of people tracked large, complex maintenance work in their own spreadsheets, mostly in Excel, and rebuilt their own reports every week.</p>
+          <ul class="highlights">
+            <li>Built the first phase (automated maintenance tracking and reporting) in Agile sprints, including a project that replaced 15 known manual trackers.</li>
+            <li>Tested it with 70 maintenance experts running real-time maintenance, and tracked adoption across the platform.</li>
+            <li>Automated data pipelines and executive reporting, so leaders saw real-time status instead of daily manual reports.</li>
+          </ul>
           <ul class="tags">
             <li><b>70</b>maintenance experts in first-phase testing</li>
             <li><b>15</b>known manual trackers replaced</li>
