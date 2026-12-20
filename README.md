@@ -1,6 +1,6 @@
 # shaygooding.com
 
-My portfolio site. Plain HTML and CSS, hosted free on GitHub Pages.
+My portfolio site. Plain HTML and CSS, hosted free on GitHub Pages. 
 
 ## Files
 
