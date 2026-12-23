@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  WRITE-UP PAGE: Recruiting dashboards (Power BI)
+  Text sits in the normal column; dashboards use <figure class="wide">.
+  Status notes in the two in-progress screenshots are blurred.
+  Never post a screenshot that shows real names, RPA numbers, or notes.
+  Styles live in ../css/site.css.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recruiting pipeline dashboards in Power BI | Shay Gooding</title>
+  <meta name="description" content="Three Power BI dashboards by Shay Gooding that show where hiring requests stall, how long they take, and how performance changed year over year.">
+  <meta property="og:title" content="Where does hiring get stuck?">
+  <meta property="og:description" content="Three Power BI dashboards that track hiring requests across 10 process steps against an 80-day standard.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
+  <link rel="stylesheet" href="../css/site.css?v=15">
+</head>
+
+<body>
+<div class="page">
+
+  <a class="back" href="../index.html#data-ai">Back to all projects</a>
+
+  <!-- SECTION: TITLE AND SUMMARY -->
+  <header class="report-head">
+    <h1>Where does hiring get stuck?</h1>
+    <p class="when">Strategy &amp; Analytics Lead, Executive Office, SWRMC (U.S. Navy) · Power BI</p>
+    <p class="lede">An Executive Director needed to understand why the hiring process was not meeting its 80-day standard. I interviewed the director, hiring managers, and process experts, mapped each of the 10 process steps, and built three Power BI dashboards that track every hiring request, called a Request for Personnel Action (RPA), from start to finish.</p>
+    <ul class="tags">
+      <li><b>10+ hours</b>of spreadsheet work saved weekly</li>
+      <li><b>10</b>process steps measured against standard</li>
+      <li><b>3</b>linked dashboards</li>
+    </ul>
+    <ul class="skills" aria-label="Skills and tools">
+      <li>Power BI</li><li>DAX</li><li>SQL</li><li>Data modeling</li><li>Requirements gathering</li><li>KPI design</li><li>Process analysis</li><li>People analytics</li>
+    </ul>
+  </header>
+
+  <main class="report">
+
+    <!-- SECTION: ROLE AND DATA NOTE -->
+    <section>
+      <div class="role-box">
+        <p><strong>My role:</strong> Lead Analyst. I interviewed the Executive Director, managers, supervisors, and HR experts to define requirements, and mapped the hiring process. I agreed on how each KPI would be calculated and recommended additional ones. I then wrote SQL to pull, clean, and standardize the data, built the data model, DAX measures, and dashboard design, and checked the results against the source records.</p>
+        <p><strong>About the screenshots:</strong> Departments, staff, and selectees appear under generic labels, and status notes are blurred. Select any dashboard to open it full screen.</p>
+      </div>
+    </section>
+
+    <!-- SECTION: 1. THE QUESTION -->
+    <section>
+      <h2>1. The question behind the dashboards</h2>
+      <p>I started with the decisions the dashboards needed to support. Leaders knew the process was missing its deadlines, but they needed to see which requests were late, which step was delaying them, and who could move them forward. Each dashboard answers one part of that:</p>
+      <ul>
+        <li><strong>In progress:</strong> What is open right now, and where is it stuck?</li>
+        <li><strong>Year to date:</strong> How long did completed requests take?</li>
+        <li><strong>Year over year:</strong> Are we improving?</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: 2. IN PROGRESS -->
+    <section>
+      <h2>2. What is open, and where is it stuck?</h2>
+      <p>This is the working view for hiring managers and HR. Bars split each department's requests into past due, close to deadline (within two weeks), and everything else. The panel on the right compares the average days spent in each process step with that step's standard.</p>
+      <figure class="wide">
+        <a href="../images/reports/rec-open-overview.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-open-overview.png" alt="In-progress recruiting dashboard: 128 open requests, 52 past due, average age 93 days, requests by department, and average days per process step against standard." width="1672" height="941" loading="lazy"></a>
+        <figcaption><strong>All open requests.</strong> 52 of 128 open requests are past the 80-day deadline. Step 8 is the clearest bottleneck: it averages 88 days, nearly nine times its standard, and only 7% of requests clear it on time.</figcaption>
+      </figure>
+
+      <p>Every table and chart works as a filter. Selecting a department, manager, or HR contact updates the whole page, so a review meeting can go from the overall picture to one person's workload in a click.</p>
+      <figure class="wide">
+        <a href="../images/reports/rec-open-filtered.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-open-filtered.png" alt="The same dashboard filtered to one HR contact: 51 requests, 23 past due, and Step 8 averaging 104 days." width="1675" height="940" loading="lazy"></a>
+        <figcaption><strong>Filtered to one HR contact.</strong> Of 51 requests, 23 are past due. Step 8 averages 104 days with none on time, so the same bottleneck shows up in this workload too.</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- SECTION: 3. YEAR TO DATE -->
+    <section>
+      <h2>3. How long did completed requests take?</h2>
+      <p>An average hides the requests that wait the longest. This page pairs monthly counts with box plots, which show the middle half of requests, the full range, and each individual request as a dot.</p>
+      <figure class="wide">
+        <a href="../images/reports/rec-completed-overview.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-completed-overview.png" alt="Year-to-date dashboard: 98 completed requests, 41 on time and 57 past due, with monthly bars and box plots of request age." width="1628" height="912" loading="lazy"></a>
+        <figcaption><strong>All departments, January to July.</strong> 41 of 98 completed requests (42%) met the 80-day standard. The slowest took more than 250 days.</figcaption>
+      </figure>
+
+      <figure class="wide">
+        <a href="../images/reports/rec-completed-filtered.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-completed-filtered.png" alt="Year-to-date dashboard filtered to one department: 8 completed, 2 on time, 6 past due, with a tooltip showing box plot statistics." width="1628" height="917" loading="lazy"></a>
+        <figcaption><strong>Filtered to one department.</strong> 2 of 8 requests (25%) finished on time. Tooltips give the median, quartiles, and range for each month. With counts this small, the individual requests say more than the averages.</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- SECTION: 4. YEAR OVER YEAR -->
+    <section>
+      <h2>4. Are we improving?</h2>
+      <p>Cumulative lines compare each month with the same point in the prior year. Splitting completed requests into on time and past due matters here, because the total alone looks like good news.</p>
+      <figure class="wide">
+        <a href="../images/reports/rec-yoy-overview.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-yoy-overview.png" alt="Three cumulative line charts comparing 2023 and 2024: all completed, on-time, and past-due requests by month." width="1240" height="890" loading="lazy"></a>
+        <figcaption><strong>All departments, 2023 and 2024.</strong> Through July, completed requests rose from 65 to 98 (+51%). On-time completions barely moved (39 to 41), while past-due completions more than doubled (26 to 57). The on-time rate fell from 60% to 42%.</figcaption>
+      </figure>
+
+      <figure class="wide">
+        <a href="../images/reports/rec-yoy-filtered.png" aria-label="Open this dashboard full screen"><img src="../images/reports/rec-yoy-filtered.png" alt="The same three charts filtered to one department." width="1240" height="892" loading="lazy"></a>
+        <figcaption><strong>Filtered to one department.</strong> Volume through July was close to the prior year (8 compared with 7), but 6 of the 8 were past due, compared with 2 of 7 the year before.</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- SECTION: 5. RESULT -->
+    <section>
+      <h2>5. What changed</h2>
+      <ul>
+        <li><strong>Less manual reporting.</strong> The automated dashboards saved hiring managers 10+ hours of spreadsheet work each week.</li>
+        <li><strong>Stalled requests stand out.</strong> Managers can see which requests are late or close to the deadline, and which step is holding them.</li>
+        <li><strong>One shared view.</strong> Leaders, managers, and HR contacts work from the same numbers, from the overall trend down to a single request.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><a href="../index.html">shaygooding.com</a></p>
+  </footer>
+
+</div>
+
+<!-- Full-screen viewer. Without this script, a click opens the picture by itself. -->
+<dialog class="viewer" aria-label="Dashboard, full screen"><button type="button">Close</button><img src="" alt=""></dialog>
+<script>
+  var viewer = document.querySelector('.viewer');
+  if (viewer.showModal) {
+    document.querySelectorAll('figure.wide a').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var big = viewer.querySelector('img');
+        big.src = link.href;                          // the same picture, larger
+        big.alt = link.querySelector('img').alt;
+        viewer.showModal();                           // Esc also closes it
+      });
+    });
+    viewer.addEventListener('click', function () { viewer.close(); });
+  }
+</script>
+</body>
+</html>

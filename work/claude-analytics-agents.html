@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claude Analytics Agents | Shay Gooding</title>
-  <meta name="description" content="A 10-agent Claude Code system that takes an analysis from a short request to a reviewed, reproducible report, with human approval at every commit and push.">
+  <meta name="description" content="A 10-agent Claude Code system that turns an analytical business question into an automated, reviewed, reproducible report, with human approval of every plan, commit, and push.">
   <meta property="og:title" content="Claude Analytics Agents">
   <meta property="og:description" content="Multi-agent data science and analytics system with review and responsible-AI gates. Demo: Kaplan-Meier churn analysis of 7,043 customers in 23 minutes of agent time.">
   <meta property="og:type" content="article">
@@ -34,8 +34,8 @@
        ============================================================ -->
   <header class="report-head">
     <h1>Claude Analytics Agents</h1>
-    <p class="when">Oct 2026 to present. Personal project.</p>
-    <p class="lede">A multi-agent system for end-to-end data science and analytics: a team of 10 Claude Code subagents that takes an analysis from a short request to a reviewed, reproducible deliverable, with a human approving every plan, commit, and push. Each agent owns one role and follows versioned standards for profiling, modeling, survival analysis, visualization, and reporting. Independent review and responsible-AI agents gate all work before it reaches the public repository.</p>
+    <p class="when">Oct 2026 to Dec 2026. Personal project.</p>
+    <p class="lede">A multi-agent system for end-to-end data science and analytics: a team of 10 Claude Code subagents that turns an analytical business question into an automated, reviewed, reproducible report, with a human approving every plan, commit, and push. Each agent owns one role and follows versioned standards for profiling, modeling, survival analysis, visualization, and reporting. Independent review and responsible-AI agents gate all work before it reaches the public repository.</p>
     <ul class="tags">
       <li><b>10</b>specialist agents</li>
       <li><b>23 min</b>agent time, churn demo</li>
@@ -237,7 +237,6 @@
 
       <h3>What the review gates caught</h3>
       <ul>
-        <li><strong>Customer IDs headed for a public repository.</strong> The profiling skill printed example values for every column, including three real customer IDs, in a data dictionary bound for the public repo. rai flagged it as a blocker. The fix went into the shared skill, so every future project withholds ID columns; the same change began counting blank strings as missing, surfacing 11 values the profiler had missed.</li>
         <li><strong>An overclaiming title.</strong> The reviewer rejected a report title calling contract "the strongest sign" of tenure, since a two-factor comparison cannot support that claim.</li>
         <li><strong>A double-rounding error.</strong> One cell showed 91.6% instead of 91.7%. After the fix, the reviewer also blocked the new "round once" rule until its example matched the stored value exactly.</li>
       </ul>
