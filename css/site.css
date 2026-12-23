@@ -355,19 +355,54 @@ footer p { margin: 0 0 0.5rem; }
 .work.program { grid-template-columns: 1fr; }
 
 /* ================================================================
-   WIDE FIGURES (dashboard screenshots)
-   The text stays in the narrow column; the picture spreads past it
-   on both sides, up to 76rem, and never wider than the screen.
-   Use: <figure class="wide">
+   WIDE PAGES (home page and every write-up)
+   Text and pictures share one wide column with the same edges.
+   Use: <div class="page page-wide">
    ================================================================ */
-figure.wide {
-  width: min(76rem, calc(100vw - 3.5rem));
-  margin: 2rem 0 2.5rem 50%;
-  transform: translateX(-50%);
+.page-wide { max-width: 74rem; }
+.page-wide .report-head .lede { font-size: 1.25rem; }
+.page-wide .report p, .page-wide .report li { font-size: 1.125rem; }
+.page-wide figcaption { font-size: 1rem; }
+.page-wide .report h2 { font-size: 1.7rem; }
+.page-wide .report h3 { font-size: 1.3rem; }
+
+/* Drawn charts (SVG) stop growing before their labels get oversized */
+.page-wide .chart-wrap svg { max-width: 56rem; }
+
+/* Small or tall pictures: caption sits beside the picture.
+   Use: <figure class="beside"> */
+figure.beside {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.75rem; align-items: center;
 }
+figure.beside figcaption { margin: 0; }
+
+/* Two related pictures in one row. Use: <div class="pair"> */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin: 1.5rem 0; align-items: start; }
+.pair figure { margin: 0; }
+
+/* Side-by-side blocks, so wide text stays easy to read */
+.side-by-side { display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; }
+.side-by-side.even { grid-template-columns: 1fr 1fr; }
+.side-by-side .role-box { margin: 0; padding: 1.25rem 1.5rem; }
+.report .three-up {
+  list-style: none; padding: 0; margin: 1.25rem 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.three-up li { border-top: 2px solid var(--teal); padding-top: 0.75rem; }
+.three-up strong { display: block; }
+
+/* Dashboard pictures: full width of the column, click to enlarge */
+figure.wide { margin: 1.5rem 0 2.5rem; }
 figure.wide a { display: block; cursor: zoom-in; }
 figure.wide a:hover img { outline: 2px solid var(--teal); outline-offset: 2px; }
-figure.wide figcaption { max-width: 41.5rem; margin: 0.75rem auto 0; }
+
+/* Tablets and phones: stack the side-by-side blocks */
+@media (max-width: 800px) {
+  .side-by-side, .side-by-side.even, .report .three-up,
+  figure.beside, .pair { grid-template-columns: 1fr; }
+  figure.beside { gap: 0.75rem; }
+}
 
 /* Full-screen view that opens when a dashboard is clicked */
 .viewer {
@@ -383,7 +418,36 @@ figure.wide figcaption { max-width: 41.5rem; margin: 0.75rem auto 0; }
 }
 .viewer button:hover, .viewer button:focus-visible { background: #fff; color: var(--ink); }
 
-/* Phones: the picture simply fills the column */
-@media (max-width: 560px) {
-  figure.wide { width: 100%; margin: 1.5rem 0; transform: none; }
+/* ================================================================
+   WIDE HOME PAGE
+   Larger project pictures on the left, words on the right. Programs
+   use the same two columns: title and results left, story right.
+   ================================================================ */
+.home .intro { padding-top: 3.5rem; }
+.home .positioning { max-width: none; text-wrap: balance; }
+.home .subline { max-width: none; font-size: 1.2rem; }
+.home .about p { font-size: 1.0625rem; }
+
+.home .work { grid-template-columns: 21rem 1fr; gap: 2.25rem; padding: 2.25rem 0; }
+.home .work h3 { font-size: 1.5rem; }
+.home .work .thumb { border: 1px solid var(--rule); background: #fff; }
+.home .more-btn { align-self: flex-start; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+
+.home .work.program { grid-template-columns: 1fr; }
+.home .program .work-main { display: grid; grid-template-columns: 21rem 1fr; column-gap: 2.25rem; }
+.home .program .story, .home .program .highlights { font-size: 1.0625rem; }
+.home .program .tags { margin-top: 0; }
+
+/* Tablets: smaller pictures */
+@media (max-width: 900px) {
+  .home .work { grid-template-columns: 14rem 1fr; gap: 1.5rem; }
+  .home .program .work-main { grid-template-columns: 14rem 1fr; column-gap: 1.5rem; }
+}
+/* Phones: everything stacks, picture first and full width */
+@media (max-width: 600px) {
+  .home .work { grid-template-columns: 1fr; gap: 1rem; }
+  .home .work-side { flex-direction: column; align-items: stretch; }
+  .home .work-side .thumb, .home .work-side .thumb-link { width: 100%; }
+  .home .program .work-main { display: block; }
+  .home .program .tags { margin-bottom: 0.9rem; }
 }

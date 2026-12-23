@@ -22,11 +22,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=14">
+  <link rel="stylesheet" href="../css/site.css?v=17">
 </head>
 
 <body>
-<div class="page">
+<div class="page page-wide">
 
   <a class="back" href="../index.html#data-ai">Back to all projects</a>
 
@@ -180,7 +180,7 @@
       </div>
       <p>Most of the gain over runs without the age control (CV ROC AUC 0.67 to 0.82 for Cocomelon, 0.79 to 0.84 for Nick Jr.) comes from the upload-year control. The scores are therefore a fairer test of the actionable features, not better forecasts. Content group matters far more for Nick Jr.: removing it lowers CV ROC AUC by 0.053, compared with 0.006 for Cocomelon.</p>
 
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/cap-coefficients-final.png" alt="Bar charts of coefficients that held across every check. Cocomelon: Vehicles (+0.76), 2 to 5 minutes (+0.64), 5 to 15 minutes (+0.62), and summer (+0.30) are positive; 15 to 45 minutes (-0.31), 1 to 2 minutes (-0.63), and Special Events (-0.71) are negative. Nick Jr.: PAW Patrol (+1.82) and Saturday (+1.23) are positive; Tuesday (-1.32) is negative." width="1281" height="1187" loading="lazy">
         <figcaption>Coefficients (log-odds) that held across every applicable check, with 95% bootstrap intervals. Compare direction across channels, not magnitude, since the channels use different regularization strengths (C = 0.316 for Cocomelon, C = 1 for Nick Jr.).</figcaption>
       </figure>
@@ -245,7 +245,7 @@
     <section>
       <h2>11. Competitive whitespace and recommendations</h2>
       <p>The team's whitespace analysis compared each content group's share of its channel's catalog with its high-performer rate. On Cocomelon, Vehicles comes closest to whitespace: about 10% of the catalog with a 62% high-performer rate, though like Cocomelon's other findings it mostly reflects the back catalog. On Nick Jr., PAW Patrol is 56% of the catalog with a 68% high-performer rate, and no other group clears 50%. Only 15 of 862 Nick Jr. titles are songs, which makes short songs a possible opening the data cannot yet test.</p>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/cap-whitespace.png" alt="Scatter plot of catalog share against high-performer rate by content group. Cocomelon Vehicles sits near 10 percent share with a 62 percent rate; Educational Learning is near 46 percent share and 55 percent rate. Nick Jr. PAW Patrol is near 56 percent share and 68 percent rate; Blaze, New Series, Rubble and Crew, and other Nick Jr. groups fall below 50 percent." width="1438" height="1103" loading="lazy">
         <figcaption>Catalog share vs. high-performer rate by content group. Dashed lines mark a 50% high-performer rate and a 10% catalog share.</figcaption>
       </figure>

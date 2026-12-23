@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   WRITE-UP PAGE: Recruiting dashboards (Power BI)
-  Text sits in the normal column; dashboards use <figure class="wide">.
+  Text and dashboards share one wide column (class="page page-wide").
   Status notes in the two in-progress screenshots are blurred.
   Never post a screenshot that shows real names, RPA numbers, or notes.
   Styles live in ../css/site.css.
@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=15">
+  <link rel="stylesheet" href="../css/site.css?v=17">
 </head>
 
 <body>
-<div class="page">
+<div class="page page-wide">
 
   <a class="back" href="../index.html#data-ai">Back to all projects</a>
 
@@ -47,9 +47,13 @@
 
     <!-- SECTION: ROLE AND DATA NOTE -->
     <section>
+      <div class="side-by-side">
       <div class="role-box">
         <p><strong>My role:</strong> Lead Analyst. I interviewed the Executive Director, managers, supervisors, and HR experts to define requirements, and mapped the hiring process. I agreed on how each KPI would be calculated and recommended additional ones. I then wrote SQL to pull, clean, and standardize the data, built the data model, DAX measures, and dashboard design, and checked the results against the source records.</p>
+      </div>
+      <div class="role-box">
         <p><strong>About the screenshots:</strong> Departments, staff, and selectees appear under generic labels, and status notes are blurred. Select any dashboard to open it full screen.</p>
+      </div>
       </div>
     </section>
 
@@ -57,7 +61,7 @@
     <section>
       <h2>1. The question behind the dashboards</h2>
       <p>I started with the decisions the dashboards needed to support. Leaders knew the process was missing its deadlines, but they needed to see which requests were late, which step was delaying them, and who could move them forward. Each dashboard answers one part of that:</p>
-      <ul>
+      <ul class="three-up">
         <li><strong>In progress:</strong> What is open right now, and where is it stuck?</li>
         <li><strong>Year to date:</strong> How long did completed requests take?</li>
         <li><strong>Year over year:</strong> Are we improving?</li>
@@ -116,7 +120,7 @@
     <!-- SECTION: 5. RESULT -->
     <section>
       <h2>5. What changed</h2>
-      <ul>
+      <ul class="three-up">
         <li><strong>Less manual reporting.</strong> The automated dashboards saved hiring managers 10+ hours of spreadsheet work each week.</li>
         <li><strong>Stalled requests stand out.</strong> Managers can see which requests are late or close to the deadline, and which step is holding them.</li>
         <li><strong>One shared view.</strong> Leaders, managers, and HR contacts work from the same numbers, from the overall trend down to a single request.</li>

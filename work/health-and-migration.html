@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=5">
+  <link rel="stylesheet" href="../css/site.css?v=17">
 </head>
 
 <body>
-<div class="page">
+<div class="page page-wide">
 
   <a class="back" href="../index.html#data-ai">Back to all projects</a>
 
@@ -126,7 +126,7 @@
     <section>
       <h2>4. Exploring the data</h2>
       <p>Before testing anything, I looked at how the two health scores are spread out. I reshaped the data into one long column (a "tidy" format) so both scores could share one density chart.</p>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/mig-score-distributions.jpg" alt="Overlapping histograms of health z-scores and community conditions z-scores across counties. Health is wider with a long left tail; community conditions is narrower." width="700" height="612" loading="lazy">
         <figcaption>Health scores (orange) spread wider than community scores (blue), with a long tail of very unhealthy counties.</figcaption>
       </figure>
@@ -151,7 +151,7 @@
         <img src="../images/reports/mig-health-map.jpg" alt="U.S. county map of health z-scores, with poor health concentrated in the Mississippi Delta, Appalachia, and the rural South" width="980" height="511" loading="lazy">
         <figcaption>Health by county (blue is healthier). Unlike migration, health has clear regions: good health in the upper Midwest, Rockies, and coasts; poor health in the Mississippi Delta, Central Appalachia, and around some Native American reservations.</figcaption>
       </figure>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/mig-health-migration-map.jpg" alt="U.S. county map coloring counties by health group and migration group. Dark red, meaning poor health and low migration, clusters in the rural Southeast." width="749" height="476" loading="lazy">
         <figcaption>Health and migration together. Each county is split into thirds on both. Dark red is poor health with people leaving; dark blue is good health with people arriving; tan is middle health. Poor health with people leaving clusters in the rural Southeast, while good health with people arriving is scattered.</figcaption>
       </figure>

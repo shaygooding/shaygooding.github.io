@@ -21,11 +21,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=13">
+  <link rel="stylesheet" href="../css/site.css?v=17">
 </head>
 
 <body>
-<div class="page">
+<div class="page page-wide">
 
   <a class="back" href="../index.html#data-ai">Back to all projects</a>
 
@@ -53,11 +53,13 @@
          SECTION: DATA DISCLOSURE
          ============================================================ -->
     <section>
+      <div class="side-by-side even">
       <div class="role-box">
         <p>This recreated sample report uses made-up data to protect sensitive information in the original report: no real person, unit, or organization is shown. The data is built to behave like a real department survey (how answers spread across the scale, how strongly questions move together, skipped questions, and data-entry errors), so every chart, method, and finding works the way it would on real results.</p>
       </div>
       <div class="role-box">
         <p><strong>My role:</strong> I designed and launched the program end to end: the survey, the statistical analysis, and the reports. I presented yearly results to audiences of 700+, then led a team to run and scale the program in years two and three. After I moved to another role, I stayed on for four years as a consultant and advisor to the people running it, and to the new teams who took it over after them.</p>
+      </div>
       </div>
     </section>
 
@@ -135,7 +137,7 @@
         <figcaption><strong>What did people write about?</strong> Comments sorted into themes: what needs to improve (left) and what's done well (right). Themes show what people chose to write about, not how common a problem is. Synthetic data.</figcaption>
       </figure>
 
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/eng-relative-importance.png" alt="Bar chart of each area's share of the explained differences in recommending the business unit, led by workplace satisfaction, continuous improvement, and supervisor effectiveness." width="770" height="569" loading="lazy">
         <figcaption><strong>Do the priorities hold up?</strong> All areas tested together in one model, with each area's fair share of what explains recommending your unit (relative importance, also called dominance analysis). The order matches the simpler correlation ranking, so the priorities aren't a side effect of the method. Synthetic data.</figcaption>
       </figure>

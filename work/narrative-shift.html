@@ -22,11 +22,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers load the newest styles. Raise it when site.css changes. -->
-  <link rel="stylesheet" href="../css/site.css?v=5">
+  <link rel="stylesheet" href="../css/site.css?v=17">
 </head>
 
 <body>
-<div class="page">
+<div class="page page-wide">
 
   <a class="back" href="../index.html#data-ai">Back to all projects</a>
 
@@ -117,7 +117,7 @@
         <img src="../images/reports/ns-lda-issue-topics.jpg" alt="Five small bar charts showing the top words of the LDA topics for foreign policy, economy, immigration, democracy, and abortion" width="1100" height="249" loading="lazy">
         <figcaption>Top words in the 5 LDA topics that matched our issues. Immigration, economy, and foreign policy are clear. Abortion is mixed with court words, and democracy is weak.</figcaption>
       </figure>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/ns-lda-topic-shares.jpg" alt="Bar chart of the share of posts where each of 20 LDA topics is the strongest. Issue topics each cover only about 4 to 7 percent of posts." width="900" height="553" loading="lazy">
         <figcaption>Share of posts where each topic is the strongest one. Each issue topic leads for only about 4% to 7% of posts. The rest are candidates, parties, debates, and reactions.</figcaption>
       </figure>
@@ -140,7 +140,7 @@
         <img src="../images/reports/ns-weekly-shift-heatmap.png" alt="Heatmap of weekly narrative shift scores for 5 issues from May to November 2024. Abortion and democracy are darkest overall." width="1190" height="350" loading="lazy">
         <figcaption>Weekly shift score by issue (darker means more reframing).</figcaption>
       </figure>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/ns-weekly-shift-lines.jpg" alt="Five line charts of weekly shift score by issue, each with its average and top 3 weeks marked" width="900" height="819" loading="lazy">
         <figcaption>The same scores as lines, with each issue's top 3 weeks marked. Peaks line up with events like the June 27 debate and Biden leaving the race on July 21, but some, like abortion in October, match no clear event.</figcaption>
       </figure>
@@ -300,6 +300,7 @@
         <li><strong>The noise floor helped a little.</strong> The raw shift score was almost the same in shift and no-shift weeks (0.315 vs. 0.308). After subtracting the noise floor, shift weeks stood out more.</li>
       </ul>
 
+      <div class="pair">
       <figure>
         <img src="../images/reports/ns-permutation-importance.png" alt="Bar chart of the drop in PR-AUC when each feature group is shuffled. Frame-change scores have the largest drop, then volume; past weeks and topic mix are near zero. All error bars are wide." width="690" height="340" loading="lazy">
         <figcaption>How much the score drops when each feature group is shuffled. Frame-change scores matter most, then volume, but every error bar crosses zero, so no group was reliably important across folds.</figcaption>
@@ -309,10 +310,11 @@
         <img src="../images/reports/ns-gbt-sensitivity.png" alt="Line chart of PR-AUC by test fold for 12 gradient-boosted tree settings in gray and the main model in blue. All lines rise and fall together." width="690" height="390" loading="lazy">
         <figcaption>Test score by fold for all 12 tuning settings (gray) and the main model (blue). The lines move together, so which weeks were tested mattered as much as the settings. Fold 4's spike comes from a fold with only one shift.</figcaption>
       </figure>
+      </div>
 
       <h3>The tradeoff: catching more shifts vs. false alarms</h3>
       <p>Flagging more issues per week catches more real shifts (recall) but adds false alarms (lower precision). Flagging 2 per week doubled recall from 0.29 to 0.59 with no loss in precision (0.25), the best balance. That's the better choice if missing a shift costs more than an extra false alarm. I kept 1 per week as the main rule because I chose it before seeing these results.</p>
-      <figure>
+      <figure class="beside">
         <img src="../images/reports/ns-precision-recall.png" alt="Precision vs. recall for gradient-boosted trees and the shift-score baseline as shifts predicted per week goes from 1 to 5. The model stays above the baseline and the 18 percent shift rate up to 3 per week." width="589" height="390" loading="lazy">
         <figcaption>Precision and recall as the number of shifts flagged per week goes from 1 to 5. The model (blue) stays above the baseline (gray) and the 18% shift rate up to 3 per week.</figcaption>
       </figure>
